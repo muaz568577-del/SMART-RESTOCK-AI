@@ -3,6 +3,13 @@
 // without touching the UI.
 export const DUMMYJSON_BASE_URL = 'https://dummyjson.com';
 
+export interface DummyReview {
+  rating: number;
+  comment: string;
+  date: string;
+  reviewerName: string;
+}
+
 export interface DummyProduct {
   id: number;
   title: string;
@@ -16,6 +23,13 @@ export interface DummyProduct {
   thumbnail: string;
   discountPercentage: number;
   sku: string;
+  tags: string[];
+  reviews: DummyReview[];
+  availabilityStatus: string;
+  warrantyInformation: string;
+  shippingInformation: string;
+  returnPolicy: string;
+  minimumOrderQuantity: number;
 }
 
 export interface DummyCategory {
@@ -44,6 +58,13 @@ interface RawProduct {
   thumbnail?: string;
   discountPercentage?: number;
   sku?: string;
+  tags?: string[];
+  reviews?: DummyReview[];
+  availabilityStatus?: string;
+  warrantyInformation?: string;
+  shippingInformation?: string;
+  returnPolicy?: string;
+  minimumOrderQuantity?: number;
 }
 
 interface RawList {
@@ -69,6 +90,13 @@ function mapProduct(raw: RawProduct): DummyProduct {
     thumbnail,
     discountPercentage: typeof raw.discountPercentage === 'number' ? raw.discountPercentage : 0,
     sku: raw.sku ?? '',
+    tags: Array.isArray(raw.tags) ? raw.tags.filter(Boolean) : [],
+    reviews: Array.isArray(raw.reviews) ? raw.reviews : [],
+    availabilityStatus: raw.availabilityStatus ?? '',
+    warrantyInformation: raw.warrantyInformation ?? '',
+    shippingInformation: raw.shippingInformation ?? '',
+    returnPolicy: raw.returnPolicy ?? '',
+    minimumOrderQuantity: typeof raw.minimumOrderQuantity === 'number' ? raw.minimumOrderQuantity : 1,
   };
 }
 
@@ -102,6 +130,41 @@ export async function searchProducts(query: string): Promise<DummyProduct[]> {
 }
 
 // Client-side helpers kept here so pages stay thin.
+// All selectors use only real API fields — no invented sales or growth numbers.
+
+export function originalPrice(p: DummyProduct): number {
+  if (p.discountPercentage <= 0) return p.price;
+  return p.price / (1 - p.discountPercentage / 100);
+}
+
+// Flash sale = products with a real API discount, biggest discount first.
+export function getFlashSaleProducts(products: DummyProduct[], minDiscount = 8): DummyProduct[] {
+  return products
+    .filter((p) => p.discountPercentage >= minDiscount && p.stock > 0)
+    .sort((a, b) => b.discountPercentage - a.discountPercentage);
+}
+
+// "Trending / growing" = highest rated products (rating is the only live
+// popularity signal DummyJSON gives; reviews count is included when present).
+export function getTrendingProducts(products: DummyProduct[], limit = 10): DummyProduct[] {
+  return [...products]
+    .filter((p) => p.stock > 0)
+    .sort((a, b) => b.rating - a.rating || b.reviews.length - a.reviews.length || b.discountPercentage - a.discountPercentage)
+    .slice(0, limit);
+}
+
+export type SortKey = 'featured' | 'price-asc' | 'price-desc' | 'rating' | 'discount';
+
+export function sortProducts(products: DummyProduct[], sort: SortKey): DummyProduct[] {
+  const list = [...products];
+  switch (sort) {
+    case 'price-asc': return list.sort((a, b) => a.price - b.price);
+    case 'price-desc': return list.sort((a, b) => b.price - a.price);
+    case 'rating': return list.sort((a, b) => b.rating - a.rating);
+    case 'discount': return list.sort((a, b) => b.discountPercentage - a.discountPercentage);
+    default: return list;
+  }
+}
 export function filterByCategory(products: DummyProduct[], category: string): DummyProduct[] {
   if (category === 'all') return products;
   return products.filter((p) => p.category === category);

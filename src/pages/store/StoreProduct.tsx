@@ -19,6 +19,8 @@ export default function StoreProduct() {
     ? all.filter((p) => p.category === product.category && p.id !== product.id).slice(0, 4)
     : [];
 
+  const bn = lang === 'bn';
+
   if (isLoading) {
     return (
       <StoreLayout>
@@ -116,6 +118,16 @@ export default function StoreProduct() {
 
           <p className="mt-4 text-[13px] leading-relaxed text-[#4a5560]">{product.description}</p>
 
+          {product.tags.length ? (
+            <div className="mt-3 flex flex-wrap gap-1.5">
+              {product.tags.map((tag) => (
+                <span key={tag} className="rounded-full bg-[#eef7f5] px-2 py-0.5 text-[10.5px] font-medium text-[#0b7a6b]">
+                  #{tag}
+                </span>
+              ))}
+            </div>
+          ) : null}
+
           <div className="mt-4 flex items-center gap-3">
             <span className="text-[12px] text-[#4a5560]">{lang === 'bn' ? 'সংখ্যা' : 'Qty'}</span>
             <div className="inline-flex items-center rounded-lg border border-[#dfe3e8]">
@@ -146,11 +158,41 @@ export default function StoreProduct() {
           </div>
 
           <ul className="mt-5 space-y-1.5 border-t border-[#eef1f5] pt-4 text-[12px] text-[#4a5560]">
-            <li>• {lang === 'bn' ? 'ডেমো স্টোর, ডেলিভারি হয় না' : 'Demo store, no delivery'}</li>
-            <li>• {lang === 'bn' ? 'পণ্য তথ্য DummyJSON API থেকে আনা হয়েছে' : 'Product data comes from the DummyJSON API'}</li>
+            {product.availabilityStatus ? <li>• {product.availabilityStatus}</li> : null}
+            {product.warrantyInformation ? (
+              <li>• {bn ? 'ওয়ারেন্টি' : 'Warranty'}: {product.warrantyInformation}</li>
+            ) : null}
+            {product.shippingInformation ? (
+              <li>• {bn ? 'ডেলিভারি' : 'Shipping'}: {product.shippingInformation}</li>
+            ) : null}
+            {product.returnPolicy ? <li>• {product.returnPolicy}</li> : null}
+            <li>• {bn ? 'ডেমো স্টোর, ডেলিভারি হয় না' : 'Demo store, no delivery'}</li>
+            <li>• {bn ? 'পণ্য তথ্য DummyJSON API থেকে আনা হয়েছে' : 'Product data comes from the DummyJSON API'}</li>
           </ul>
         </div>
       </div>
+
+      {product.reviews.length ? (
+        <section className="mt-6">
+          <h2 className="text-[15px] font-bold text-[#1b1f23]">
+            {bn ? 'ক্রেতাদের মতামত' : 'Customer reviews'} ({product.reviews.length})
+          </h2>
+          <div className="mt-3 grid gap-3 sm:grid-cols-3">
+            {product.reviews.slice(0, 6).map((r, i) => (
+              <div key={i} className="store-card p-3">
+                <p className="text-[12px] text-[#f5a623]" aria-label={`${r.rating}/5`}>
+                  {'★'.repeat(Math.max(0, Math.min(5, Math.round(r.rating))))}
+                  <span className="ml-1 text-[10.5px] text-[#8a929c]">{r.rating.toFixed(1)}</span>
+                </p>
+                <p className="mt-1.5 line-clamp-3 text-[12px] leading-snug text-[#4a5560]">“{r.comment}”</p>
+                <p className="mt-2 truncate text-[10.5px] text-[#8a929c]">
+                  {r.reviewerName} · {r.date ? r.date.slice(0, 10) : ''}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+      ) : null}
 
       {related.length ? (
         <section className="mt-6">
