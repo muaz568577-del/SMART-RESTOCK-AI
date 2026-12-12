@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "demo:data": "node backend/generate_demo.mjs",
     "backend": "node backend/server.mjs",
-    "test:backend": "node --test backend/tests/",
+        "test:backend": "node --test backend/tests/",
+    "supabase:seed": "node backend/seed_supabase.mjs",
     "typecheck": "tsc -b"
   },
   "dependencies": {

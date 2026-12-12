@@ -57,12 +57,40 @@ Rules kept everywhere:
 
 ## Supabase (optional)
 
-1. Create a project and run `supabase/schema.sql` in the SQL editor.
-2. Copy `.env.example` to `.env.local` and set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`.
-3. Keep `VITE_DEMO_MODE=false` for live data, `true` to force demo data offline.
+Free plan, no card needed. The app has two data paths:
 
-Only the anon key goes in the browser. The `service_role` key stays in the worker.
+- **Demo** — `data/demo/*.json`, works offline. UI shows a "Demo" badge.
+- **Live** — reads Supabase via `src/lib/api.ts` (`getDataset`). If anything fails (no keys, no run, empty store), it falls back to demo and logs the reason in the console.
 
+### Connect it (5 steps)
+
+1. Create the project: [Supabase dashboard](https://supabase.com/dashboard) → New project. Pick a name and a strong DB password, then wait for "Restore ready".
+2. Run the schema: **SQL Editor → New query**, paste all of [`supabase/schema.sql`](supabase/schema.sql), then **Run**.
+3. Load test rows: **SQL Editor → New query**, paste all of [`supabase/seed.sql`](supabase/seed.sql), then **Run**. (`npm run supabase:seed` rebuilds it from `data/demo/*.json`.)
+4. Copy the keys: **Project Settings → API** → `Project URL` and `anon public` key.
+5. Create `.env.local` in the project root (never commit it):
+
+   ```text
+   VITE_SUPABASE_URL=https://<project-ref>.supabase.co
+   VITE_SUPABASE_ANON_KEY=<anon public key>
+   VITE_DEMO_MODE=false
+   ```
+
+Then restart the app (`npm run dev`). The dashboard badge switches from "Demo" to live.
+
+> Seed data is the same synthetic data as demo mode, loaded into your project so you can test the live path. It is safe to re-run: it deletes old demo rows first.
+
+### Check
+
+- **Table Editor** → `products`, `sales`, `forecast_runs`, `latest_recommendations`. If a table is empty, re-run `supabase/seed.sql`.
+- **SQL Editor** check:
+
+  ```sql
+  select store_type, count(*) as products from products group by 1;
+  select * from latest_recommendations limit 3;
+  ```
+
+Only the anon key goes in the browser. The `service_role` key stays in the worker and must never be committed.
 ## Data notes
 
 - Demo history: 1 Dec 2025 to 11 Dec 2026, three stores, seeded so results do not drift.

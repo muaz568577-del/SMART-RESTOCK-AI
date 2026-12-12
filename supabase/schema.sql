@@ -4,11 +4,14 @@
 create extension if not exists pgcrypto;
 
 create table if not exists products (
-  id uuid primary key default gen_random_uuid(),
+  id text primary key,  -- product ids come as text ('ss-001' offline, uuid-as-text online)
   sku text unique not null,
   name text not null,
   name_bn text,
   category text,
+  category_bn text,
+  unit text not null default 'unit',
+  unit_bn text not null default 'ইউনিট',
   store_type text not null check (store_type in ('supershop', 'onlineseller', 'small-business')),
   price numeric(12,2) not null check (price >= 0),
   cost numeric(12,2) not null check (cost >= 0),
@@ -22,7 +25,7 @@ create table if not exists products (
 
 create table if not exists sales (
   id bigint generated always as identity primary key,
-  product_id uuid not null references products(id) on delete cascade,
+  product_id text not null references products(id) on delete cascade,
   qty integer not null check (qty between 0 and 100000),
   unit_price numeric(12,2),
   sold_at date not null,
@@ -33,7 +36,7 @@ create table if not exists sales (
 create index if not exists sales_product_date_idx on sales (product_id, sold_at);
 
 create table if not exists forecast_runs (
-  id uuid primary key default gen_random_uuid(),
+  id text primary key,  -- 'demo-supershop' etc.; gen_random_uuid() cast to text also fits
   store_type text,
   status text not null default 'running' check (status in ('running', 'success', 'failed')),
   model_version text,
@@ -43,8 +46,8 @@ create table if not exists forecast_runs (
 );
 
 create table if not exists forecasts (
-  run_id uuid references forecast_runs(id) on delete cascade,
-  product_id uuid references products(id) on delete cascade,
+  run_id text references forecast_runs(id) on delete cascade,
+  product_id text references products(id) on delete cascade,
   date date not null,
   yhat numeric not null,
   lower numeric,
@@ -54,8 +57,8 @@ create table if not exists forecasts (
 );
 
 create table if not exists recommendations (
-  run_id uuid references forecast_runs(id) on delete cascade,
-  product_id uuid references products(id) on delete cascade,
+  run_id text references forecast_runs(id) on delete cascade,
+  product_id text references products(id) on delete cascade,
   status text not null check (status in ('urgent', 'warn', 'ok')),
   stock_class text not null check (stock_class in ('fast', 'healthy', 'slow', 'dead')),
   days_of_cover numeric,
@@ -66,13 +69,17 @@ create table if not exists recommendations (
   excess_cash numeric default 0,
   reason_bn text,
   reason_en text,
+  shortage_units numeric default 0,
+  excess_units numeric default 0,
+  last_sale_age integer default 0,
   inputs_json jsonb,
+  daily_forecast jsonb not null default '[]'::jsonb,
   primary key (run_id, product_id)
 );
 
 create table if not exists model_metrics (
-  run_id uuid references forecast_runs(id) on delete cascade,
-  product_id uuid references products(id) on delete cascade,
+  run_id text references forecast_runs(id) on delete cascade,
+  product_id text references products(id) on delete cascade,
   model text not null,
   wape numeric,
   bias numeric,
@@ -82,7 +89,7 @@ create table if not exists model_metrics (
 );
 
 create table if not exists events (
-  id uuid primary key default gen_random_uuid(),
+  id text primary key,
   name text not null,
   name_bn text,
   start_date date not null,
@@ -93,7 +100,7 @@ create table if not exists events (
 );
 
 create table if not exists upload_batches (
-  id uuid primary key default gen_random_uuid(),
+  id text primary key,
   store_type text,
   filename text,
   status text not null default 'pending' check (status in ('pending', 'processed', 'failed')),
@@ -101,7 +108,7 @@ create table if not exists upload_batches (
 );
 
 create table if not exists csv_staging (
-  batch_id uuid references upload_batches(id) on delete cascade,
+  batch_id text references upload_batches(id) on delete cascade,
   row_no integer,
   d date not null,
   product text not null,
@@ -112,18 +119,31 @@ create table if not exists csv_staging (
   category text
 );
 
--- Views: the frontend only ever reads the latest successful run.
+-- Views: the frontend only ever reads the latest successful run for its store type.
+-- latest_run exposes store_type so the reader can pick the right run per store.
 create or replace view latest_run with (security_invoker = true) as
-select id from forecast_runs where status = 'success' order by finished_at desc limit 1;
+select id, store_type from forecast_runs where status = 'success' order by finished_at desc;
 
 create or replace view latest_recommendations with (security_invoker = true) as
-select r.* from recommendations r join latest_run l on r.run_id = l.id;
+select r.* from recommendations r
+  join forecast_runs fr on fr.id = r.run_id and fr.status = 'success'
+  join latest_run l on l.id = (
+    select id from latest_run where store_type is not distinct from fr.store_type limit 1
+  );
 
 create or replace view latest_forecasts with (security_invoker = true) as
-select f.* from forecasts f join latest_run l on f.run_id = l.id;
+select f.* from forecasts f
+  join forecast_runs fr on fr.id = f.run_id and fr.status = 'success'
+  join latest_run l on l.id = (
+    select id from latest_run where store_type is not distinct from fr.store_type limit 1
+  );
 
 create or replace view latest_metrics with (security_invoker = true) as
-select m.* from model_metrics m join latest_run l on m.run_id = l.id;
+select m.* from model_metrics m
+  join forecast_runs fr on fr.id = m.run_id and fr.status = 'success'
+  join latest_run l on l.id = (
+    select id from latest_run where store_type is not distinct from fr.store_type limit 1
+  );
 
 -- Row Level Security: anon can read, and can only add a demo order.
 alter table products enable row level security;
@@ -181,10 +201,10 @@ create trigger sales_decrement_stock after insert on sales
 for each row execute function apply_sale_to_stock();
 
 -- Seed events. Eid changes every year, so store the real dates.
-insert into events (name, name_bn, start_date, end_date, uplift_pct, n_observations) values
-  ('Eid al-Fitr 2025', 'ঈদুল ফিতর ২০২৫', '2025-03-31', '2025-04-02', null, 0),
-  ('Pohela Boishakh 2025', 'পহেলা বৈশাখ ২০২৫', '2025-04-14', '2025-04-14', null, 0),
-  ('Eid al-Fitr 2026', 'ঈদুল ফিতর ২০২৬', '2026-03-20', '2026-03-22', 47.6, 1),
-  ('Pohela Boishakh 2026', 'পহেলা বৈশাখ ২০২৬', '2026-04-14', '2026-04-14', 12.4, 1),
-  ('Eid al-Fitr 2027', 'ঈদুল ফিতর ২০২৭', '2027-03-10', '2027-03-12', null, 0)
-on conflict do nothing;
+insert into events (id, name, name_bn, start_date, end_date, uplift_pct, n_observations) values
+  ('eid-2025-03', 'Eid al-Fitr 2025', 'ঈদুল ফিতর ২০২৫', '2025-03-31', '2025-04-02', null, 0),
+  ('boishakh-2025', 'Pohela Boishakh 2025', 'পহেলা বৈশাখ ২০২৫', '2025-04-14', '2025-04-14', null, 0),
+  ('eid-2026-03', 'Eid al-Fitr 2026', 'ঈদুল ফিতর ২০২৬', '2026-03-20', '2026-03-22', 47.6, 1),
+  ('boishakh-2026', 'Pohela Boishakh 2026', 'পহেলা বৈশাখ ২০২৬', '2026-04-14', '2026-04-14', 12.4, 1),
+  ('eid-2027-03', 'Eid al-Fitr 2027', 'ঈদুল ফিতর ২০২৭', '2027-03-10', '2027-03-12', null, 0)
+on conflict (id) do nothing;
