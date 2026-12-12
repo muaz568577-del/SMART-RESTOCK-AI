@@ -7,3 +7,4 @@ dist
 *.tsbuildinfo
 .freebuff
 .cloud-attachments
+/freebuff-sites-build/
