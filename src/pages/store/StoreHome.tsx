@@ -164,10 +164,12 @@ export default function StoreHome() {
                     ) : null}
                   </div>
                   <div className="p-2.5">
-                    <p className="line-clamp-2 min-h-[34px] text-[12.5px] font-medium leading-snug text-[#1b1f23]">{p.title}</p>
+                    <p className="truncate text-[10px] uppercase tracking-wide text-[#0f9d8a]">{p.category}</p>
+                    <p className="mt-0.5 line-clamp-2 min-h-[34px] text-[12.5px] font-medium leading-snug text-[#1b1f23]">{p.title}</p>
                     {p.brand ? (
                       <p className="mt-0.5 truncate text-[10.5px] text-[#8a929c]">{p.brand}</p>
                     ) : null}
+                    <p className="mt-1 line-clamp-2 min-h-[28px] text-[10.5px] leading-snug text-[#8a929c]">{p.description}</p>
                     <p className="mt-1 flex items-baseline gap-1.5">
                       <span className="text-[14px] font-bold text-[#1b1f23]">${p.price.toFixed(2)}</span>
                       {p.discountPercentage > 0 ? (

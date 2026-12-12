@@ -7,6 +7,7 @@ import { kpis, rowsOf } from '../lib/derive';
 import { formatDate, number, taka } from '../lib/format';
 import type { StoreKey } from '../types';
 import { GlassCard } from '../components/ui';
+import ScrollStory from '../components/ScrollStory';
 
 const CONFIG = {
   supershop: {
@@ -87,6 +88,8 @@ export default function Landing({ forcedType }: { forcedType?: StoreKey }) {
           <Link to="/app" onClick={start} className="btn btn-primary btn-sm hidden sm:inline-flex">{t('land.seeDemo')}</Link>
         </div>
       </header>
+
+      <ScrollStory />
 
       <main className="relative z-10 mx-auto w-full max-w-6xl px-4 pb-16 sm:px-6">
         {/* Hero */}
