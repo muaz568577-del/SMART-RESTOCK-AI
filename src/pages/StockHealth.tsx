@@ -3,10 +3,10 @@ import { Link } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
 import { useStoreData } from '../lib/hooks';
 import { rowsOf } from '../lib/derive';
-import { CLASS_ICON, STOCK_CLASS_ORDER, classRuleText } from '../lib/stockRules';
+import { STOCK_CLASS_ORDER, classRuleText } from '../lib/stockRules';
 import { days, number, taka } from '../lib/format';
 import type { StockClass } from '../types';
-import { CardSkeleton, EmptyState, ErrorState, GlassCard, InfoDot, PageHeader } from '../components/ui';
+import { CardSkeleton, EmptyState, ErrorState, GlassCard, InfoDot, PageHeader, StockClassIcon } from '../components/ui';
 
 export default function StockHealth() {
   const { t, lang } = useApp();
@@ -33,11 +33,14 @@ export default function StockHealth() {
             <div className="flex items-start justify-between">
               <div>
                 <p className="flex items-center gap-1.5 text-[13px] font-semibold">
-                  <span aria-hidden="true">{CLASS_ICON[cls]}</span>
+                  <StockClassIcon cls={cls} size={14} />
                   {t(`class.${cls}`)}
                 </p>
                 <p className="mt-0.5 text-[11px] text-[var(--muted)]">
-                  {number(rows.length, lang)} {lang === 'bn' ? 'টি পণ্য' : 'products'} · {number((rows.length / total) * 100, lang)}%
+                  {t('stk.count', {
+                    n: number(rows.length, lang),
+                    pct: number((rows.length / total) * 100, lang),
+                  })}
                 </p>
               </div>
               <InfoDot text={classRuleText(cls, lang)} label={t('stk.rule')} />
@@ -58,7 +61,7 @@ export default function StockHealth() {
                       <span className="tag tag-warn shrink-0">{taka(r.rec.excess_cash, lang)}</span>
                     ) : (
                       <span className="tag tag-neutral shrink-0">
-                        {number(Math.round(r.rec.days_of_cover), lang)} {lang === 'bn' ? 'দিন' : 'd'}
+                        {number(Math.round(r.rec.days_of_cover), lang)} {t('land.dayUnit')}
                       </span>
                     )}
                   </div>
@@ -78,10 +81,8 @@ export default function StockHealth() {
       <GlassCard className="p-4 sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="text-[15px] font-semibold">{lang === 'bn' ? 'অচল ও ধীর পণ্যের তালিকা' : 'Dead and slow products'}</h2>
-            <p className="mt-0.5 text-[12px] text-[var(--muted)]">
-              {lang === 'bn' ? 'এগুলোতে টাকা আটকে আছে। ছাড় দিন বা অর্ডার বন্ধ রাখুন।' : 'Cash is tied up here. Give a discount or pause reordering.'}
-            </p>
+            <h2 className="text-[15px] font-semibold">{t('stk.deadSlowTitle')}</h2>
+            <p className="mt-0.5 text-[12px] text-[var(--muted)]">{t('stk.deadSlowHint')}</p>
           </div>
           <Link to="/app/money-at-risk" className="btn btn-ghost btn-sm">
             {t('nav.moneyAtRisk')}
@@ -92,11 +93,11 @@ export default function StockHealth() {
             <thead>
               <tr>
                 <th>{t('common.product')}</th>
-                <th>{lang === 'bn' ? 'শ্রেণি' : 'Class'}</th>
+                <th>{t('stk.classCol')}</th>
                 <th className="text-right">{t('restock.stock')}</th>
-                <th className="text-right">{lang === 'bn' ? 'শেষ বিক্রি' : 'Last sale'}</th>
+                <th className="text-right">{t('stk.lastSaleCol')}</th>
                 <th className="text-right">{t('mar.stuckCash')}</th>
-                <th>{lang === 'bn' ? 'পরামর্শ' : 'Action'}</th>
+                <th>{t('stk.actionCol')}</th>
               </tr>
             </thead>
             <tbody>

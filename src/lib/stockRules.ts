@@ -1,4 +1,5 @@
 import type { StockClass } from '../types';
+import { translate } from '../i18n';
 
 // Mirrors backend/engine/stockclass.mjs. If the two differ, the UI lies.
 export const STOCK_RULES: Record<Exclude<StockClass, never>, { coverDays?: number; minDaily?: number; lastSaleDays?: number; topShare?: number }> = {
@@ -13,21 +14,12 @@ export const STOCK_CLASS_ORDER: StockClass[] = ['fast', 'healthy', 'slow', 'dead
 export function classRuleText(cls: StockClass, lang: 'bn' | 'en'): string {
   switch (cls) {
     case 'dead':
-      return lang === 'bn' ? 'স্টক আছে কিন্তু ৬০+ দিন বিক্রি হয়নি' : 'Stock on hand but no sale in 60+ days';
+      return translate('stk.rule.dead', lang);
     case 'slow':
-      return lang === 'bn' ? '৬০ দিনের বেশি স্টক, বা দিনে ০.১ ইউনিটের কম বিক্রি' : 'Over 60 days of cover, or under 0.1 units a day';
+      return translate('stk.rule.slow', lang);
     case 'fast':
-      return lang === 'bn' ? 'শেষ ২৮ দিনের বিক্রয়ে শীর্ষ ২০%' : 'Top 20% by sales in the last 28 days';
+      return translate('stk.rule.fast', lang);
     default:
-      return lang === 'bn' ? 'বাকি সব পণ্য' : 'Every other product';
+      return translate('stk.rule.healthy', lang);
   }
 }
-
-export const CLASS_ICON: Record<StockClass, string> = {
-  fast: '⚡',
-  healthy: '✅',
-  slow: '🐢',
-  dead: '🪦',
-};
-
-export const STATUS_ICON = { urgent: '🔴', warn: '🟡', ok: '🟢' } as const;

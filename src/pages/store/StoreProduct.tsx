@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Check, Minus, Plus, ShoppingCart, Star } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { useDummyProduct, useDummyCatalog } from '../../lib/hooks';
 import { StoreLayout } from './StoreLayout';
@@ -7,7 +8,7 @@ import { ProductImage } from '../../components/ProductImage';
 
 export default function StoreProduct() {
   const { id } = useParams();
-  const { lang, addToCart } = useApp();
+  const { addToCart, t } = useApp();
   const { product, isLoading, error } = useDummyProduct(id);
   const { products: all } = useDummyCatalog();
   const [qty, setQty] = useState(1);
@@ -18,8 +19,6 @@ export default function StoreProduct() {
   const related = product
     ? all.filter((p) => p.category === product.category && p.id !== product.id).slice(0, 4)
     : [];
-
-  const bn = lang === 'bn';
 
   if (isLoading) {
     return (
@@ -33,10 +32,10 @@ export default function StoreProduct() {
     return (
       <StoreLayout>
         <div className="store-card p-8 text-center">
-          <p className="text-[14px] font-semibold">{lang === 'bn' ? 'পণ্য পাওয়া যায়নি।' : 'Product not found.'}</p>
+          <p className="text-[14px] font-semibold">{t('store.notFound')}</p>
           <p className="mt-1 text-[11.5px] text-[#8a929c]">{error?.message}</p>
-          <Link to="/store" className="mt-3 inline-flex text-[12.5px] text-[#0f9d8a]">
-            {lang === 'bn' ? 'স্টোরে ফিরুন' : 'Back to store'}
+          <Link to="/store" className="btn btn-secondary btn-sm mt-3">
+            {t('store.backToStore')}
           </Link>
         </div>
       </StoreLayout>
@@ -49,7 +48,7 @@ export default function StoreProduct() {
     <StoreLayout>
       <nav className="mb-3 flex items-center gap-1.5 text-[11.5px] text-[#8a929c]">
         <Link to="/store" className="text-[#0f9d8a] no-underline">
-          {lang === 'bn' ? 'হোম' : 'Home'}
+          {t('store.homeTab')}
         </Link>
         <span>/</span>
         <span>{product.category}</span>
@@ -72,9 +71,10 @@ export default function StoreProduct() {
               {gallery.map((img, i) => (
                 <button
                   key={i}
+                  type="button"
                   onClick={() => setActiveImage(i)}
                   className={`h-16 w-16 shrink-0 overflow-hidden rounded-lg border ${i === activeImage ? 'border-[#0f9d8a]' : 'border-[#e2e6eb]'}`}
-                  aria-label={`Image ${i + 1}`}
+                  aria-label={t('store.imageAlt', { n: i + 1 })}
                 >
                   <ProductImage src={img} fallback={product.thumbnail} alt={`${product.title} ${i + 1}`} className="h-full w-full object-cover" />
                 </button>
@@ -88,7 +88,7 @@ export default function StoreProduct() {
           <h1 className="mt-1 text-[22px] font-bold leading-tight text-[#1b1f23]">{product.title}</h1>
           {product.brand ? (
             <p className="mt-1 text-[12px] text-[#4a5560]">
-              {lang === 'bn' ? 'ব্র্যান্ড' : 'Brand'}: {product.brand}
+              {t('store.brand')}: {product.brand}
             </p>
           ) : null}
           <p className="mt-2 flex items-baseline gap-2">
@@ -105,14 +105,10 @@ export default function StoreProduct() {
             ) : null}
           </p>
           <p className="mt-1 flex items-center gap-1 text-[12px] text-[#0f9d8a]">
-            <span aria-hidden="true">★</span>
+            <Star size={12} strokeWidth={2} fill="#f5a623" className="text-[#f5a623]" aria-hidden="true" />
             {product.rating.toFixed(1)}
             <span className="text-[#8a929c]">
-              · {product.stock > 0
-                ? `${lang === 'bn' ? 'স্টকে আছে' : 'In stock'} (${product.stock})`
-                : lang === 'bn'
-                ? 'স্টক নেই'
-                : 'Out of stock'}
+              · {product.stock > 0 ? t('store.inStockCount', { n: product.stock }) : t('store.outOfStock')}
             </span>
           </p>
 
@@ -129,45 +125,61 @@ export default function StoreProduct() {
           ) : null}
 
           <div className="mt-4 flex items-center gap-3">
-            <span className="text-[12px] text-[#4a5560]">{lang === 'bn' ? 'সংখ্যা' : 'Qty'}</span>
+            <span className="text-[12px] text-[#4a5560]">{t('store.qty')}</span>
             <div className="inline-flex items-center rounded-lg border border-[#dfe3e8]">
-              <button className="h-9 w-9 text-[16px] text-[#4a5560]" onClick={() => setQty((q) => Math.max(1, q - 1))} aria-label="−">
-                −
+              <button
+                type="button"
+                className="grid h-9 w-9 place-items-center text-[#4a5560] transition hover:bg-[#f3f5f7]"
+                onClick={() => setQty((q) => Math.max(1, q - 1))}
+                aria-label="-"
+              >
+                <Minus size={14} strokeWidth={2} aria-hidden="true" />
               </button>
               <span className="num w-10 text-center text-[13px] font-semibold text-[#1b1f23]">{qty}</span>
-              <button className="h-9 w-9 text-[16px] text-[#4a5560]" onClick={() => setQty((q) => Math.min(20, q + 1))} aria-label="+">
-                +
+              <button
+                type="button"
+                className="grid h-9 w-9 place-items-center text-[#4a5560] transition hover:bg-[#f3f5f7]"
+                onClick={() => setQty((q) => Math.min(20, q + 1))}
+                aria-label="+"
+              >
+                <Plus size={14} strokeWidth={2} aria-hidden="true" />
               </button>
             </div>
           </div>
 
           <div className="mt-4 flex flex-wrap gap-2">
             <button
-              className="rounded-lg bg-[#0f9d8a] px-5 py-2.5 text-[13px] font-semibold text-white disabled:opacity-50"
+              type="button"
+              className="btn btn-primary"
               disabled={product.stock === 0}
               onClick={() => {
                 addToCart(String(product.id), qty);
                 setAdded(true);
               }}
             >
-              {added ? (lang === 'bn' ? '✓ কার্টে যোগ হয়েছে' : '✓ Added to cart') : lang === 'bn' ? 'কার্টে যোগ করুন' : 'Add to cart'}
+              {added ? <Check size={15} strokeWidth={2.4} aria-hidden="true" /> : <ShoppingCart size={15} strokeWidth={1.9} aria-hidden="true" />}
+              {added ? t('store.added') : t('store.addToCart')}
             </button>
-            <button className="rounded-lg border border-[#0f9d8a] px-4 py-2.5 text-[13px] font-semibold text-[#0f9d8a]" onClick={() => navigate('/store/cart')}>
-              {lang === 'bn' ? 'কার্টে যান' : 'Go to cart'}
+            <button type="button" className="btn btn-secondary" onClick={() => navigate('/store/cart')}>
+              {t('store.goToCart')}
             </button>
           </div>
 
           <ul className="mt-5 space-y-1.5 border-t border-[#eef1f5] pt-4 text-[12px] text-[#4a5560]">
-            {product.availabilityStatus ? <li>• {product.availabilityStatus}</li> : null}
+            {product.availabilityStatus ? <li>{product.availabilityStatus}</li> : null}
             {product.warrantyInformation ? (
-              <li>• {bn ? 'ওয়ারেন্টি' : 'Warranty'}: {product.warrantyInformation}</li>
+              <li>
+                {t('store.warranty')}: {product.warrantyInformation}
+              </li>
             ) : null}
             {product.shippingInformation ? (
-              <li>• {bn ? 'ডেলিভারি' : 'Shipping'}: {product.shippingInformation}</li>
+              <li>
+                {t('store.shipping')}: {product.shippingInformation}
+              </li>
             ) : null}
-            {product.returnPolicy ? <li>• {product.returnPolicy}</li> : null}
-            <li>• {bn ? 'ডেমো স্টোর, ডেলিভারি হয় না' : 'Demo store, no delivery'}</li>
-            <li>• {bn ? 'পণ্য তথ্য DummyJSON API থেকে আনা হয়েছে' : 'Product data comes from the DummyJSON API'}</li>
+            {product.returnPolicy ? <li>{product.returnPolicy}</li> : null}
+            <li>{t('store.demoNoDelivery')}</li>
+            <li>{t('store.dataSource')}</li>
           </ul>
         </div>
       </div>
@@ -175,14 +187,14 @@ export default function StoreProduct() {
       {product.reviews.length ? (
         <section className="mt-6">
           <h2 className="text-[15px] font-bold text-[#1b1f23]">
-            {bn ? 'ক্রেতাদের মতামত' : 'Customer reviews'} ({product.reviews.length})
+            {t('store.reviews')} ({product.reviews.length})
           </h2>
           <div className="mt-3 grid gap-3 sm:grid-cols-3">
             {product.reviews.slice(0, 6).map((r, i) => (
               <div key={i} className="store-card p-3">
-                <p className="text-[12px] text-[#f5a623]" aria-label={`${r.rating}/5`}>
-                  {'★'.repeat(Math.max(0, Math.min(5, Math.round(r.rating))))}
-                  <span className="ml-1 text-[10.5px] text-[#8a929c]">{r.rating.toFixed(1)}</span>
+                <p className="flex items-center gap-1 text-[12px] text-[#f5a623]" aria-label={`${r.rating}/5`}>
+                  <Star size={12} strokeWidth={2} fill="currentColor" aria-hidden="true" />
+                  <span className="ml-0.5 text-[10.5px] text-[#8a929c]">{r.rating.toFixed(1)}</span>
                 </p>
                 <p className="mt-1.5 line-clamp-3 text-[12px] leading-snug text-[#4a5560]">“{r.comment}”</p>
                 <p className="mt-2 truncate text-[10.5px] text-[#8a929c]">
@@ -196,7 +208,7 @@ export default function StoreProduct() {
 
       {related.length ? (
         <section className="mt-6">
-          <h2 className="text-[15px] font-bold text-[#1b1f23]">{lang === 'bn' ? 'একই ধরনের পণ্য' : 'Similar products'}</h2>
+          <h2 className="text-[15px] font-bold text-[#1b1f23]">{t('store.similar')}</h2>
           <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
             {related.map((p) => (
               <Link key={p.id} to={`/store/product/${p.id}`} className="store-card overflow-hidden no-underline">

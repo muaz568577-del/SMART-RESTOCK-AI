@@ -1,4 +1,6 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react';
+import { AlertTriangle } from 'lucide-react';
+import { translate } from '../i18n';
 
 interface Props {
   children: ReactNode;
@@ -21,16 +23,17 @@ export class ErrorBoundary extends Component<Props, State> {
 
   render() {
     if (!this.state.hasError) return this.props.children;
+    const lang = document.documentElement.lang === 'en' ? 'en' : 'bn';
     return (
       <div className="grid min-h-[60vh] place-items-center px-6">
         <div className="glass max-w-md p-6 text-center">
-          <div className="mx-auto mb-3 grid h-12 w-12 place-items-center rounded-2xl bg-white/5 text-2xl" aria-hidden="true">
-            ⚠️
+          <div className="mx-auto mb-3 grid h-12 w-12 place-items-center rounded-[12px] bg-white/5 text-[var(--danger)]" aria-hidden="true">
+            <AlertTriangle size={22} strokeWidth={1.8} />
           </div>
-          <p className="text-[15px] font-semibold">কিছু একটা ভুল হয়েছে</p>
+          <p className="text-[15px] font-semibold">{translate('common.errorTitle', lang)}</p>
           <p className="mt-1 text-[12.5px] text-[var(--muted)]">{this.state.message}</p>
-          <button className="btn btn-sm mt-4" onClick={() => window.location.reload()}>
-            আবার লোড করুন
+          <button type="button" className="btn btn-primary btn-sm mt-4" onClick={() => window.location.reload()}>
+            {translate('common.reload', lang)}
           </button>
         </div>
       </div>

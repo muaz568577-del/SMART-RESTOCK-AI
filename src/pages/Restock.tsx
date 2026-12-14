@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { Check, ChevronRight, Copy, Download } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { useStoreData } from '../lib/hooks';
 import { orderListText, rowsOf, STATUS_ORDER } from '../lib/derive';
@@ -93,11 +94,13 @@ export default function Restock() {
         subtitle={t('restock.subtitle')}
         actions={
           <>
-            <button className="btn btn-ghost btn-sm" onClick={exportCsv}>
-              ⤓ {t('restock.export')}
+            <button type="button" className="btn btn-secondary btn-sm" onClick={exportCsv}>
+              <Download size={15} strokeWidth={1.9} aria-hidden="true" />
+              {t('restock.export')}
             </button>
-            <button className="btn btn-primary btn-sm" onClick={copyList}>
-              {copied ? `✓ ${t('restock.copied')}` : `⧉ ${t('restock.copy')}`}
+            <button type="button" className="btn btn-primary btn-sm" onClick={copyList}>
+              {copied ? <Check size={15} strokeWidth={2} aria-hidden="true" /> : <Copy size={15} strokeWidth={1.9} aria-hidden="true" />}
+              {copied ? t('restock.copied') : t('restock.copy')}
             </button>
           </>
         }
@@ -110,10 +113,10 @@ export default function Restock() {
             value={filter}
             onChange={setFilter}
             options={[
-              { value: 'all', label: `${t('restock.filterAll')} (${dataset.recommendations.length})` },
-              { value: 'urgent', label: `🔴 ${t('status.urgent')} (${dataset.summary.urgent})` },
-              { value: 'warn', label: `🟡 ${t('status.warn')} (${dataset.summary.warn})` },
-              { value: 'ok', label: `🟢 ${t('status.ok')} (${dataset.summary.ok})` },
+              { value: 'all', label: `${t('restock.filterAll')} (${number(dataset.recommendations.length, lang)})` },
+              { value: 'urgent', label: `${t('status.urgent')} (${number(dataset.summary.urgent, lang)})` },
+              { value: 'warn', label: `${t('status.warn')} (${number(dataset.summary.warn, lang)})` },
+              { value: 'ok', label: `${t('status.ok')} (${number(dataset.summary.ok, lang)})` },
             ]}
           />
           <div className="flex items-center gap-2">
@@ -201,12 +204,19 @@ function Row({
         </td>
         <td>
           <StatusBadge status={rec.status} />
-          {ordered ? <span className="tag tag-ok ml-1">✓</span> : null}
+          {ordered ? (
+            <span className="tag tag-ok ml-1" role="img" aria-label={t('restock.ordered')}>
+              <Check size={12} strokeWidth={2.4} aria-hidden="true" />
+            </span>
+          ) : null}
         </td>
         <td className="text-right">
-          <span className={`inline-block text-[11px] text-[var(--accent-2)] transition-transform ${open ? 'rotate-90' : ''}`} aria-hidden="true">
-            ▸
-          </span>
+          <ChevronRight
+            size={14}
+            strokeWidth={2}
+            className={`inline-block text-[var(--accent-2)] transition-transform ${open ? 'rotate-90' : ''}`}
+            aria-hidden="true"
+          />
         </td>
       </tr>
       {open ? (
@@ -217,32 +227,40 @@ function Row({
                 <p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--accent-2)]">{t('restock.why')}</p>
                 <p className="mt-1.5 text-[13px] leading-relaxed">{lang === 'bn' ? rec.reason_bn : rec.reason_en}</p>
                 <p className="mt-3 text-[11px] text-[var(--muted)]">
-                  {lang === 'bn'
-                    ? `মডেল: ${inp.model} · গড় দৈনিক চাহিদা ${number(inp.dailyAvg, lang, 1)} · ${inp.history_days} দিনের ইতিহাস`
-                    : `Model: ${inp.model} · average daily demand ${number(inp.dailyAvg, lang, 1)} · ${inp.history_days} days of history`}
+                  {t('restock.modelLine', {
+                    model: inp.model,
+                    avg: number(inp.dailyAvg, lang, 1),
+                    days: number(inp.history_days, lang),
+                  })}
                 </p>
                 <button
-                  className={`btn btn-sm mt-3 ${ordered ? 'btn-ghost' : ''}`}
+                  type="button"
+                  className={`btn btn-sm mt-3 ${ordered ? 'btn-secondary' : 'btn-primary'}`}
                   onClick={(e) => {
                     e.stopPropagation();
                     onOrdered();
                   }}
                   aria-pressed={ordered}
                 >
-                  {ordered ? `✓ ${t('restock.ordered')}` : t('restock.ordered')}
+                  {ordered ? <Check size={14} strokeWidth={2.4} aria-hidden="true" /> : null}
+                  {t('restock.ordered')}
                 </button>
               </div>
               <div className="glass-soft p-3">
                 <p className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)]">{t('restock.formula')}</p>
                 <ul className="space-y-1.5 text-[12px]">
-                  <Step label={lang === 'bn' ? 'গড় দৈনিক চাহিদা' : 'Daily demand'} value={`${number(inp.dailyAvg, lang, 1)} / ${lang === 'bn' ? 'দিন' : 'day'}`} />
-                  <Step label={lang === 'bn' ? 'লিড টাইম' : 'Lead time'} value={`${number(inp.leadTimeDays, lang)} ${lang === 'bn' ? 'দিন' : 'days'}`} />
-                  <Step label={lang === 'bn' ? 'রিভিউ উইন্ডো' : 'Review window'} value={`${number(inp.reviewDays, lang)} ${lang === 'bn' ? 'দিন' : 'days'}`} />
-                  <Step label={lang === 'bn' ? 'সেফটি স্টক' : 'Safety stock'} value={number(inp.safetyStock ?? 0, lang, 1)} />
-                  <Step label={lang === 'bn' ? 'টার্গেট স্টক' : 'Target stock'} value={number(inp.targetStock ?? 0, lang, 1)} />
-                  <Step label={lang === 'bn' ? 'বর্তমান স্টক' : 'On hand'} value={number(inp.onHand, lang)} />
+                  <Step label={t('restock.step.demand')} value={t('restock.perDay', { value: number(inp.dailyAvg, lang, 1) })} />
+                  <Step label={t('restock.step.lead')} value={t('restock.daysValue', { n: number(inp.leadTimeDays, lang) })} />
+                  <Step label={t('restock.step.review')} value={t('restock.daysValue', { n: number(inp.reviewDays, lang) })} />
+                  <Step label={t('restock.step.safety')} value={number(inp.safetyStock ?? 0, lang, 1)} />
+                  <Step label={t('restock.step.target')} value={number(inp.targetStock ?? 0, lang, 1)} />
+                  <Step label={t('restock.step.onHand')} value={number(inp.onHand, lang)} />
                   <div className="hairline mt-2 pt-2">
-                    <Step label={lang === 'bn' ? 'তাই অর্ডার' : 'So order'} value={`${number(rec.reorder_qty, lang)} ${lang === 'bn' ? product.unit_bn : product.unit}`} strong />
+                    <Step
+                      label={t('restock.step.order')}
+                      value={`${number(rec.reorder_qty, lang)} ${lang === 'bn' ? product.unit_bn : product.unit}`}
+                      strong
+                    />
                   </div>
                 </ul>
               </div>

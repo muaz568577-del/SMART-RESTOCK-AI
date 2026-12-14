@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactNode } from 'react';
+import { AlertCircle, AlertTriangle, Archive, CheckCircle2, Clock, FolderOpen, Snail, Zap } from 'lucide-react';
 import type { RiskStatus, StockClass } from '../types';
 import { useApp } from '../context/AppContext';
-import { CLASS_ICON, STATUS_ICON } from '../lib/stockRules';
 
 export function GlassCard({
   children,
@@ -33,12 +33,26 @@ export function SectionTitle({ title, hint, right }: { title: string; hint?: Rea
   );
 }
 
+const STATUS_ICON = {
+  urgent: AlertCircle,
+  warn: AlertTriangle,
+  ok: CheckCircle2,
+} as const;
+
+const CLASS_ICON = {
+  fast: Zap,
+  healthy: CheckCircle2,
+  slow: Snail,
+  dead: Archive,
+} as const;
+
 export function StatusBadge({ status }: { status: RiskStatus }) {
   const { t } = useApp();
+  const Icon = STATUS_ICON[status];
   const cls = status === 'urgent' ? 'tag-danger' : status === 'warn' ? 'tag-warn' : 'tag-ok';
   return (
     <span className={`tag ${cls}`}>
-      <span aria-hidden="true">{STATUS_ICON[status]}</span>
+      <Icon size={13} strokeWidth={2} aria-hidden="true" />
       {t(`status.${status}`)}
     </span>
   );
@@ -46,10 +60,11 @@ export function StatusBadge({ status }: { status: RiskStatus }) {
 
 export function ClassBadge({ cls }: { cls: StockClass }) {
   const { t } = useApp();
+  const Icon = CLASS_ICON[cls];
   const tone = cls === 'fast' ? 'tag-accent' : cls === 'healthy' ? 'tag-ok' : cls === 'slow' ? 'tag-warn' : 'tag-danger';
   return (
     <span className={`tag ${tone}`}>
-      <span aria-hidden="true">{CLASS_ICON[cls]}</span>
+      <Icon size={13} strokeWidth={2} aria-hidden="true" />
       {t(`class.${cls}`)}
     </span>
   );
@@ -66,7 +81,7 @@ export function KpiCard({
   label: string;
   value: ReactNode;
   sub?: ReactNode;
-  icon: string;
+  icon: ReactNode;
   tone?: 'default' | 'danger' | 'warn' | 'ok';
   loading?: boolean;
 }) {
@@ -77,8 +92,8 @@ export function KpiCard({
       <div className="flex items-start justify-between gap-2">
         <p className="text-[12px] font-medium text-[var(--muted)]">{label}</p>
         <span
-          className="grid h-8 w-8 place-items-center rounded-[10px] text-[15px]"
-          style={{ background: 'rgba(255,255,255,0.07)', border: '1px solid rgba(255,255,255,0.1)' }}
+          className="grid h-8 w-8 place-items-center rounded-[8px] text-[var(--muted)]"
+          style={{ background: 'rgba(255,255,255,0.07)', border: '1px solid rgba(255,255,255,0.1)', color: accent }}
           aria-hidden="true"
         >
           {icon}
@@ -116,8 +131,8 @@ export function CardSkeleton({ lines = 3 }: { lines?: number }) {
 export function EmptyState({ title, hint, action }: { title: string; hint?: string; action?: ReactNode }) {
   return (
     <div className="grid place-items-center px-6 py-14 text-center">
-      <div className="mb-3 grid h-12 w-12 place-items-center rounded-2xl bg-white/5 text-2xl" aria-hidden="true">
-        🗂️
+      <div className="mb-3 grid h-12 w-12 place-items-center rounded-[12px] bg-white/5 text-[var(--muted)]" aria-hidden="true">
+        <FolderOpen size={22} strokeWidth={1.8} />
       </div>
       <p className="text-[14px] font-medium">{title}</p>
       {hint ? <p className="mt-1 max-w-sm text-[12.5px] text-[var(--muted)]">{hint}</p> : null}
@@ -130,13 +145,13 @@ export function ErrorState({ message, onRetry }: { message: string; onRetry?: ()
   const { t } = useApp();
   return (
     <div className="grid place-items-center px-6 py-14 text-center">
-      <div className="mb-3 grid h-12 w-12 place-items-center rounded-2xl bg-[rgba(240,82,79,0.12)] text-2xl" aria-hidden="true">
-        ⚠️
+      <div className="mb-3 grid h-12 w-12 place-items-center rounded-[12px] bg-[rgba(240,82,79,0.12)] text-[var(--danger)]" aria-hidden="true">
+        <AlertTriangle size={22} strokeWidth={1.8} />
       </div>
       <p className="text-[14px] font-medium">{t('common.error.fetch')}</p>
       <p className="mt-1 max-w-sm text-[12px] text-[var(--muted)]">{message}</p>
       {onRetry ? (
-        <button className="btn btn-sm mt-4" onClick={onRetry}>
+        <button type="button" className="btn btn-primary btn-sm mt-4" onClick={onRetry}>
           {t('common.retry')}
         </button>
       ) : null}
@@ -209,7 +224,7 @@ export function DemoBadge({ source }: { source: 'live' | 'demo' }) {
   const { t } = useApp();
   return (
     <span className={`tag ${source === 'demo' ? 'tag-accent' : 'tag-ok'}`}>
-      <span aria-hidden="true">{source === 'demo' ? '●' : '◉'}</span>
+      <span className="inline-block h-1.5 w-1.5 rounded-full bg-current" aria-hidden="true" />
       {source === 'demo' ? t('app.synthetic') : t('app.liveBadge')}
     </span>
   );
@@ -222,4 +237,10 @@ export function Progress({ value, max = 100, tone = 'var(--accent)' }: { value: 
       <div className="h-full rounded-full transition-[width] duration-500" style={{ width: `${pct}%`, background: tone }} />
     </div>
   );
+}
+
+// Kept for callers that only need the class icon shape.
+export function StockClassIcon({ cls, size = 14 }: { cls: StockClass; size?: number }) {
+  const Icon = CLASS_ICON[cls] ?? Clock;
+  return <Icon size={size} strokeWidth={2} aria-hidden="true" />;
 }

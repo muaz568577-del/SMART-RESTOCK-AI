@@ -1,23 +1,38 @@
 import { useState, type ReactNode } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
+import {
+  Banknote,
+  Building2,
+  CalendarDays,
+  HeartPulse,
+  LayoutDashboard,
+  LineChart,
+  MoreHorizontal,
+  PackageSearch,
+  ShoppingBag,
+  ShoppingCart,
+  Store,
+  UploadCloud,
+} from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { useStoreData } from '../lib/hooks';
 import { STORE_META } from '../lib/derive';
 import type { StoreKey } from '../types';
 import { DemoBadge } from './ui';
+import { BrandLockup } from './Brand';
 import { formatDate } from '../lib/format';
 
 const NAV = [
-  { to: '/app', key: 'nav.dashboard', icon: '▦', end: true },
-  { to: '/app/forecast', key: 'nav.forecast', icon: '◔' },
-  { to: '/app/restock', key: 'nav.restock', icon: '⤓' },
-  { to: '/app/money-at-risk', key: 'nav.moneyAtRisk', icon: '৳' },
-  { to: '/app/stock-health', key: 'nav.stockHealth', icon: '♥' },
-  { to: '/app/events', key: 'nav.events', icon: '✦' },
-  { to: '/app/upload', key: 'nav.upload', icon: '⇪' },
+  { to: '/app', key: 'nav.dashboard', Icon: LayoutDashboard, end: true },
+  { to: '/app/forecast', key: 'nav.forecast', Icon: LineChart },
+  { to: '/app/restock', key: 'nav.restock', Icon: PackageSearch },
+  { to: '/app/money-at-risk', key: 'nav.moneyAtRisk', Icon: Banknote },
+  { to: '/app/stock-health', key: 'nav.stockHealth', Icon: HeartPulse },
+  { to: '/app/events', key: 'nav.events', Icon: CalendarDays },
+  { to: '/app/upload', key: 'nav.upload', Icon: UploadCloud },
 ] as const;
 
-const BOTTOM = ['/app', '/app/restock', '/app/money-at-risk', '/app/forecast'] as const;
+const STORE_ICONS = { store: Store, bag: ShoppingBag, building: Building2 } as const;
 
 export function AppShell({ children }: { children: ReactNode }) {
   const { t, lang, toggleLang, storeType, setStoreType, cartCount, uploaded } = useApp();
@@ -26,6 +41,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const navigate = useNavigate();
   const businessName = lang === 'bn' ? dataset?.business.name_bn : dataset?.business.name;
   const moreItems = NAV.slice(4);
+  const StoreIcon = STORE_ICONS[STORE_META[storeType].icon];
 
   return (
     <div className="relative min-h-screen">
@@ -41,15 +57,15 @@ export function AppShell({ children }: { children: ReactNode }) {
               to={item.to}
               end={'end' in item ? item.end : false}
               className={({ isActive }) =>
-                `group flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13.5px] transition ${
+                `group flex items-center gap-3 rounded-lg px-3 py-2.5 text-[13.5px] transition ${
                   isActive
                     ? 'bg-white/[0.12] font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.14)]'
                     : 'text-[var(--muted)] hover:bg-white/[0.06] hover:text-white'
                 }`
               }
             >
-              <span className="grid h-7 w-7 place-items-center rounded-lg border border-white/10 bg-white/5 text-[13px]" aria-hidden="true">
-                {item.icon}
+              <span className="grid h-7 w-7 place-items-center rounded-[8px] border border-white/10 bg-white/5" aria-hidden="true">
+                <item.Icon size={16} strokeWidth={1.9} />
               </span>
               {t(item.key)}
             </NavLink>
@@ -60,34 +76,38 @@ export function AppShell({ children }: { children: ReactNode }) {
           <div className="glass-soft p-3">
             <p className="mb-2 text-[10.5px] uppercase tracking-wider text-[var(--muted)]">{t('common.category')}</p>
             <div className="grid grid-cols-3 gap-1">
-              {(Object.keys(STORE_META) as StoreKey[]).map((key) => (
-                <button
-                  key={key}
-                  className="cursor-pointer rounded-lg px-1 py-2 text-[11px] leading-tight transition"
-                  style={{
-                    background: storeType === key ? 'rgba(197,139,176,0.22)' : 'rgba(255,255,255,0.04)',
-                    border: `1px solid ${storeType === key ? 'rgba(232,180,212,0.4)' : 'rgba(255,255,255,0.08)'}`,
-                    color: storeType === key ? 'var(--text)' : 'var(--muted)',
-                  }}
-                  onClick={() => {
-                    setStoreType(key);
-                    navigate('/app');
-                  }}
-                  aria-pressed={storeType === key}
-                >
-                  <span className="block text-[14px]" aria-hidden="true">
-                    {STORE_META[key].emoji}
-                  </span>
-                  {lang === 'bn' ? STORE_META[key].labelBn : STORE_META[key].labelEn}
-                </button>
-              ))}
+              {(Object.keys(STORE_META) as StoreKey[]).map((key) => {
+                const Icon = STORE_ICONS[STORE_META[key].icon];
+                return (
+                  <button
+                    key={key}
+                    type="button"
+                    className="cursor-pointer rounded-lg px-1 py-2 text-[11px] leading-tight transition"
+                    style={{
+                      background: storeType === key ? 'rgba(197,139,176,0.22)' : 'rgba(255,255,255,0.04)',
+                      border: `1px solid ${storeType === key ? 'rgba(232,180,212,0.4)' : 'rgba(255,255,255,0.08)'}`,
+                      color: storeType === key ? 'var(--text)' : 'var(--muted)',
+                    }}
+                    onClick={() => {
+                      setStoreType(key);
+                      navigate('/app');
+                    }}
+                    aria-pressed={storeType === key}
+                  >
+                    <span className="mb-1 flex justify-center" aria-hidden="true">
+                      <Icon size={15} strokeWidth={1.9} />
+                    </span>
+                    {lang === 'bn' ? STORE_META[key].labelBn : STORE_META[key].labelEn}
+                  </button>
+                );
+              })}
             </div>
           </div>
-          <button className="btn btn-ghost w-full" onClick={toggleLang}>
+          <button type="button" className="btn btn-ghost w-full justify-start" onClick={toggleLang}>
             {t('common.language')}
           </button>
-          <NavLink to="/store" className="btn btn-ghost w-full">
-            <span aria-hidden="true">🛒</span> {t('nav.store')}
+          <NavLink to="/store" className="btn btn-secondary w-full justify-start">
+            <ShoppingCart size={16} strokeWidth={1.9} aria-hidden="true" /> {t('nav.store')}
             {cartCount > 0 ? <span className="tag tag-accent ml-auto">{cartCount}</span> : null}
           </NavLink>
         </div>
@@ -97,11 +117,12 @@ export function AppShell({ children }: { children: ReactNode }) {
       <header className="sticky top-0 z-30 flex items-center justify-between gap-2 border-b border-white/10 bg-[rgba(11,7,9,0.78)] px-4 py-3 backdrop-blur-xl lg:hidden">
         <Brand compact />
         <div className="flex items-center gap-2">
-          <button className="chip" onClick={toggleLang}>
+          <button type="button" className="chip" onClick={toggleLang}>
             {t('common.language')}
           </button>
           <NavLink to="/store" className="chip" aria-label={t('nav.store')}>
-            🛒 {cartCount > 0 ? cartCount : ''}
+            <ShoppingCart size={15} strokeWidth={1.9} aria-hidden="true" />
+            {cartCount > 0 ? cartCount : null}
           </NavLink>
         </div>
       </header>
@@ -114,13 +135,14 @@ export function AppShell({ children }: { children: ReactNode }) {
                 {t('overview.welcome')}, <span className="font-semibold text-[var(--text)]">{businessName ?? '—'}</span>
               </p>
               <span className="tag tag-neutral">
-                {STORE_META[storeType].emoji} {lang === 'bn' ? STORE_META[storeType].labelBn : STORE_META[storeType].labelEn}
+                <StoreIcon size={13} strokeWidth={1.9} aria-hidden="true" />
+                {lang === 'bn' ? STORE_META[storeType].labelBn : STORE_META[storeType].labelEn}
               </span>
-              {uploaded ? <span className="tag tag-ok">{lang === 'bn' ? 'আপনার আপলোড' : 'Your upload'}</span> : <DemoBadge source={source} />}
+              {uploaded ? <span className="tag tag-ok">{t('app.yourUpload')}</span> : <DemoBadge source={source} />}
             </div>
             {dataset ? (
               <p className="text-[11px] text-[var(--muted)]">
-                {lang === 'bn' ? 'ডেটা শেষ' : 'Data ends'} {formatDate(dataset.meta.history_end, lang, true)}
+                {t('app.dataEnds')} {formatDate(dataset.meta.history_end, lang, true)}
               </p>
             ) : null}
           </div>
@@ -142,36 +164,32 @@ export function AppShell({ children }: { children: ReactNode }) {
                 }`
               }
             >
-              <span className="text-[16px]" aria-hidden="true">
-                {item.icon}
-              </span>
+              <item.Icon size={18} strokeWidth={1.9} aria-hidden="true" />
               {t(item.key)}
             </NavLink>
           ))}
           <button
+            type="button"
             className="flex min-h-[56px] flex-col items-center justify-center gap-1 text-[10.5px] text-[var(--muted)]"
             onClick={() => setMoreOpen((v) => !v)}
             aria-expanded={moreOpen}
           >
-            <span className="text-[16px]" aria-hidden="true">
-              ⋯
-            </span>
+            <MoreHorizontal size={18} strokeWidth={1.9} aria-hidden="true" />
             {t('nav.more')}
           </button>
         </div>
         {moreOpen ? (
           <div className="border-t border-white/10 bg-[rgba(18,12,16,0.96)] px-4 py-3">
             <div className="grid grid-cols-2 gap-2">
-              {[...moreItems, { to: '/store', key: 'nav.store', icon: '🛒' } as const].map((item) => (
+              {[...moreItems, { to: '/store', key: 'nav.store', Icon: ShoppingCart } as const].map((item) => (
                 <NavLink key={item.to} to={item.to} className="chip justify-start" onClick={() => setMoreOpen(false)}>
-                  <span aria-hidden="true">{item.icon}</span> {t(item.key)}
+                  <item.Icon size={15} strokeWidth={1.9} aria-hidden="true" /> {t(item.key)}
                 </NavLink>
               ))}
             </div>
           </div>
         ) : null}
       </nav>
-      <span className="hidden">{BOTTOM.length}</span>
     </div>
   );
 }
@@ -179,22 +197,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 function Brand({ compact = false }: { compact?: boolean }) {
   return (
     <NavLink to="/" className="flex items-center gap-2.5 no-underline">
-      <span
-        className="grid place-items-center rounded-xl text-[15px] font-bold text-[#2a0f1e]"
-        style={{
-          width: compact ? 32 : 38,
-          height: compact ? 32 : 38,
-          background: 'linear-gradient(135deg,#f4cfe4,#c58bb0 60%,#9b6486)',
-          boxShadow: '0 0 18px rgba(197,139,176,0.45), inset 0 1px 0 rgba(255,255,255,0.6)',
-        }}
-        aria-hidden="true"
-      >
-        IQ
-      </span>
-      <span className="leading-tight">
-        <span className="block text-[15px] font-semibold tracking-tight text-white">DemandIQ</span>
-        <span className="block text-[10.5px] uppercase tracking-[0.16em] text-[var(--muted)]">Smart Restock</span>
-      </span>
+      <BrandLockup size={compact ? 32 : 38} nameClassName="text-white" />
     </NavLink>
   );
 }

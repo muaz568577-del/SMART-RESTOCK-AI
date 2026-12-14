@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Area, CartesianGrid, ComposedChart, Line, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
+import { AlertTriangle, CheckCircle2 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { useStoreData } from '../lib/hooks';
 import { productSeries, rowsOf } from '../lib/derive';
@@ -98,7 +99,7 @@ export default function Forecast() {
         </GlassCard>
 
         <GlassCard className="h-fit p-4 sm:p-5">
-          <SectionTitle title={t('fc.model')} hint={lang === 'bn' ? 'ব্যাকটেস্ট ফলাফল, হাতেবানানো নয়' : 'Backtest results, not hand-written'} />
+          <SectionTitle title={t('fc.model')} hint={t('fc.modelHint')} />
           <div className="mt-3 grid grid-cols-2 gap-2.5">
             <Stat label={t('fc.wape')} value={metric?.wape !== null && metric?.wape !== undefined ? `${number(metric.wape, lang, 1)}%` : '—'} tone="accent" />
             <Stat label={t('fc.bias')} value={metric?.bias !== null && metric?.bias !== undefined ? percent(metric.bias, lang, 1) : '—'} />
@@ -111,21 +112,23 @@ export default function Forecast() {
               <span className="tag tag-accent">{metric?.model ?? current.rec.inputs_json.model}</span>
             </div>
             <div className="flex items-center justify-between">
-              <span className="text-[var(--muted)]">{lang === 'bn' ? 'ফোল্ড' : 'Folds'}</span>
+              <span className="text-[var(--muted)]">{t('fc.folds')}</span>
               <span className="num font-medium">{number(metric?.n_folds ?? 0, lang)}</span>
             </div>
             <div className="flex items-center justify-between">
-              <span className="text-[var(--muted)]">{lang === 'bn' ? 'দিনের ডেটা' : 'Days of data'}</span>
+              <span className="text-[var(--muted)]">{t('fc.daysData')}</span>
               <span className="num font-medium">{number(dataset.meta.history_days, lang)}</span>
             </div>
           </div>
           {baselineWins ? (
             <div className="mt-3 rounded-xl border border-[rgba(245,184,61,0.35)] bg-[rgba(245,184,61,0.1)] p-3 text-[12px] leading-relaxed">
-              <span aria-hidden="true">⚠️</span> {t('fc.baselineWins')}
+              <AlertTriangle size={13} strokeWidth={2} className="mr-1 inline align-[-2px] text-[var(--warn)]" aria-hidden="true" />
+              {t('fc.baselineWins')}
             </div>
           ) : improvement !== null ? (
             <div className="mt-3 rounded-xl border border-[rgba(61,214,140,0.3)] bg-[rgba(61,214,140,0.08)] p-3 text-[12px] leading-relaxed">
-              <span aria-hidden="true">✅</span> {t('fc.better')}: {percent(improvement, lang, 1)}
+              <CheckCircle2 size={13} strokeWidth={2} className="mr-1 inline align-[-2px] text-[var(--ok)]" aria-hidden="true" />
+              {t('fc.better')}: {percent(improvement, lang, 1)}
             </div>
           ) : null}
           {insufficient ? <p className="mt-3 text-[11.5px] text-[var(--warn)]">{t('fc.insufficient')}</p> : null}
@@ -133,7 +136,7 @@ export default function Forecast() {
       </div>
 
       <GlassCard className="p-4 sm:p-5">
-        <SectionTitle title={t('fc.totalProducts')} hint={lang === 'bn' ? 'প্রতিটি পণ্যের WAPE ও বেসলাইন তুলনা' : 'WAPE and baseline for each product'} />
+        <SectionTitle title={t('fc.totalProducts')} hint={t('fc.productsHint')} />
         <div className="scroll-x mt-3 max-h-[380px] overflow-y-auto rounded-xl border border-white/[0.07]">
           <table className="data-table">
             <thead>

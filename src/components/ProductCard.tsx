@@ -1,7 +1,9 @@
 import { Link } from 'react-router-dom';
+import { Star } from 'lucide-react';
 import type { DummyProduct } from '../lib/dummyjson';
 import { originalPrice } from '../lib/dummyjson';
 import { ProductImage } from './ProductImage';
+import { useApp } from '../context/AppContext';
 
 interface ProductCardProps {
   product: DummyProduct;
@@ -11,8 +13,8 @@ interface ProductCardProps {
 
 // One shared card for every shop section, so flash-sale, trending and the
 // main grid always show the same real API fields.
-export function ProductCard({ product: p, lang, badge }: ProductCardProps) {
-  const bn = lang === 'bn';
+export function ProductCard({ product: p, badge }: ProductCardProps) {
+  const { t } = useApp();
   return (
     <Link
       to={`/store/product/${p.id}`}
@@ -35,7 +37,7 @@ export function ProductCard({ product: p, lang, badge }: ProductCardProps) {
         ) : null}
         {p.stock === 0 ? (
           <span className="absolute inset-0 grid place-items-center bg-white/70 text-[12px] font-semibold text-[#1b1f23]">
-            {bn ? 'স্টক নেই' : 'Out of stock'}
+            {t('store.outOfStock')}
           </span>
         ) : null}
       </div>
@@ -51,11 +53,9 @@ export function ProductCard({ product: p, lang, badge }: ProductCardProps) {
           ) : null}
         </p>
         <p className="mt-1 flex items-center gap-1 text-[10.5px] text-[#0f9d8a]">
-          <span className="text-[#f5a623]" aria-hidden="true">★</span>
+          <Star size={11} strokeWidth={2} fill="#f5a623" className="text-[#f5a623]" aria-hidden="true" />
           {p.rating.toFixed(1)}
-          <span className="text-[#8a929c]">
-            · {p.stock > 0 ? (bn ? 'স্টকে আছে' : 'In stock') : bn ? 'স্টক নেই' : 'Out of stock'}
-          </span>
+          <span className="text-[#8a929c]">· {p.stock > 0 ? t('store.inStock') : t('store.outOfStock')}</span>
         </p>
       </div>
     </Link>

@@ -1,12 +1,13 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { Check, Minus, Plus } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { useDummyCatalog } from '../../lib/hooks';
 import { StoreLayout } from './StoreLayout';
 import { ProductImage } from '../../components/ProductImage';
 
 export default function StoreCart() {
-  const { lang, cart, setCartQty, placeOrder } = useApp();
+  const { cart, setCartQty, placeOrder, t } = useApp();
   const { products } = useDummyCatalog();
   const [form, setForm] = useState({ name: '', phone: '', address: '' });
   const [done, setDone] = useState(false);
@@ -22,19 +23,17 @@ export default function StoreCart() {
     return (
       <StoreLayout>
         <div className="store-card mx-auto max-w-lg p-8 text-center">
-          <div className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-[#e8f7f4] text-[26px]" aria-hidden="true">
-            ✓
+          <div className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-[#e8f7f4] text-[#0f9d8a]" aria-hidden="true">
+            <Check size={26} strokeWidth={2.2} />
           </div>
-          <h1 className="mt-3 text-[20px] font-bold text-[#1b1f23]">{lang === 'bn' ? 'অর্ডার হয়েছে!' : 'Order placed!'}</h1>
-          <p className="mt-1.5 text-[12.5px] text-[#4a5560]">
-            {lang === 'bn' ? 'এটি ডেমো অর্ডার। কোনো আসল অর্ডার পাঠানো হয়নি।' : 'This is a demo order. No real order was sent.'}
-          </p>
+          <h1 className="mt-3 text-[20px] font-bold text-[#1b1f23]">{t('store.orderPlaced')}</h1>
+          <p className="mt-1.5 text-[12.5px] text-[#4a5560]">{t('store.orderPlacedNote')}</p>
           <div className="mt-4 flex flex-wrap justify-center gap-2">
-            <Link to="/store" className="rounded-lg bg-[#0f9d8a] px-4 py-2.5 text-[12.5px] font-semibold text-white no-underline">
-              {lang === 'bn' ? 'আরও কিনুন' : 'Keep shopping'}
+            <Link to="/store" className="btn btn-primary btn-sm">
+              {t('store.keepShopping')}
             </Link>
-            <Link to="/app" className="rounded-lg border border-[#dfe3e8] px-4 py-2.5 text-[12.5px] font-semibold text-[#4a5560] no-underline">
-              {lang === 'bn' ? 'ড্যাশবোর্ড' : 'Dashboard'}
+            <Link to="/app" className="btn btn-secondary btn-sm">
+              {t('store.dashboard')}
             </Link>
           </div>
         </div>
@@ -44,12 +43,12 @@ export default function StoreCart() {
 
   return (
     <StoreLayout>
-      <h1 className="text-[20px] font-bold text-[#1b1f23]">{lang === 'bn' ? 'কার্ট ও চেকআউট' : 'Cart and checkout'}</h1>
+      <h1 className="text-[20px] font-bold text-[#1b1f23]">{t('store.cartTitle')}</h1>
       {lines.length === 0 ? (
         <div className="store-card mt-3 p-8 text-center">
-          <p className="text-[14px] font-semibold text-[#1b1f23]">{lang === 'bn' ? 'কার্ট খালি।' : 'Your cart is empty.'}</p>
-          <Link to="/store" className="mt-3 inline-flex rounded-lg bg-[#0f9d8a] px-4 py-2 text-[12.5px] font-semibold text-white no-underline">
-            {lang === 'bn' ? 'কেনাকাটা করুন' : 'Start shopping'}
+          <p className="text-[14px] font-semibold text-[#1b1f23]">{t('store.empty')}</p>
+          <Link to="/store" className="btn btn-primary btn-sm mt-3">
+            {t('store.startShopping')}
           </Link>
         </div>
       ) : (
@@ -65,12 +64,22 @@ export default function StoreCart() {
                   <p className="text-[11.5px] text-[#8a929c]">${product.price.toFixed(2)}</p>
                 </div>
                 <div className="inline-flex items-center rounded-lg border border-[#dfe3e8]">
-                  <button className="h-8 w-8 text-[#4a5560]" onClick={() => setCartQty(product.id.toString(), line.qty - 1)} aria-label="−">
-                    −
+                  <button
+                    type="button"
+                    className="grid h-8 w-8 place-items-center text-[#4a5560] transition hover:bg-[#f3f5f7]"
+                    onClick={() => setCartQty(product.id.toString(), line.qty - 1)}
+                    aria-label="-"
+                  >
+                    <Minus size={13} strokeWidth={2} aria-hidden="true" />
                   </button>
                   <span className="num w-8 text-center text-[12.5px] font-semibold text-[#1b1f23]">{line.qty}</span>
-                  <button className="h-8 w-8 text-[#4a5560]" onClick={() => setCartQty(product.id.toString(), Math.min(20, line.qty + 1))} aria-label="+">
-                    +
+                  <button
+                    type="button"
+                    className="grid h-8 w-8 place-items-center text-[#4a5560] transition hover:bg-[#f3f5f7]"
+                    onClick={() => setCartQty(product.id.toString(), Math.min(20, line.qty + 1))}
+                    aria-label="+"
+                  >
+                    <Plus size={13} strokeWidth={2} aria-hidden="true" />
                   </button>
                 </div>
                 <p className="num w-20 text-right text-[13px] font-semibold text-[#1b1f23]">${(product.price * line.qty).toFixed(2)}</p>
@@ -79,44 +88,48 @@ export default function StoreCart() {
           </div>
 
           <div className="store-card h-fit p-4">
-            <h2 className="text-[14px] font-bold text-[#1b1f23]">{lang === 'bn' ? 'অর্ডারের তথ্য' : 'Order details'}</h2>
+            <h2 className="text-[14px] font-bold text-[#1b1f23]">{t('store.orderDetails')}</h2>
             <div className="mt-3 space-y-2.5">
               <input
                 className="h-10 w-full rounded-lg border border-[#dfe3e8] px-3 text-[12.5px] text-[#1b1f23] outline-none focus:border-[#0f9d8a]"
-                placeholder={lang === 'bn' ? 'নাম' : 'Name'}
+                placeholder={t('store.name')}
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
+                aria-label={t('store.name')}
               />
               <input
                 className="h-10 w-full rounded-lg border border-[#dfe3e8] px-3 text-[12.5px] text-[#1b1f23] outline-none focus:border-[#0f9d8a]"
-                placeholder={lang === 'bn' ? 'ফোন' : 'Phone'}
+                placeholder={t('store.phone')}
                 value={form.phone}
                 onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                aria-label={t('store.phone')}
               />
               <textarea
                 className="min-h-[76px] w-full rounded-lg border border-[#dfe3e8] px-3 py-2 text-[12.5px] text-[#1b1f23] outline-none focus:border-[#0f9d8a]"
-                placeholder={lang === 'bn' ? 'ঠিকানা' : 'Address'}
+                placeholder={t('store.address')}
                 value={form.address}
                 onChange={(e) => setForm({ ...form, address: e.target.value })}
+                aria-label={t('store.address')}
               />
             </div>
             <div className="mt-4 flex items-center justify-between border-t border-[#eef1f5] pt-3 text-[13px]">
-              <span className="text-[#4a5560]">{lang === 'bn' ? 'মোট' : 'Total'}</span>
+              <span className="text-[#4a5560]">{t('store.total')}</span>
               <span className="num text-[16px] font-bold text-[#1b1f23]">${total.toFixed(2)}</span>
             </div>
             <button
-              className="mt-3 w-full rounded-lg bg-[#0f9d8a] py-2.5 text-[13px] font-semibold text-white disabled:opacity-50"
+              type="button"
+              className="btn btn-primary mt-3 w-full"
               disabled={!form.name.trim() || !form.phone.trim()}
               onClick={() => {
                 placeOrder(lines.map((l) => ({ productId: String(l.product.id), qty: l.line.qty })));
                 setDone(true);
               }}
             >
-              {lang === 'bn' ? 'অর্ডার করুন' : 'Place order'}
+              {t('store.checkout')}
             </button>
-            <p className="mt-2 text-center text-[10.5px] text-[#8a929c]">{lang === 'bn' ? 'তথ্য সংরক্ষণ করা হয় না। এটি ডেমো।' : 'Data is not saved. This is a demo.'}</p>
-            <button className="mt-2 w-full text-[11.5px] text-[#0f9d8a]" onClick={() => navigate('/app')}>
-              {lang === 'bn' ? 'ড্যাশবোর্ডে ফিরুন' : 'Back to dashboard'}
+            <p className="mt-2 text-center text-[10.5px] text-[#8a929c]">{t('store.noSave')}</p>
+            <button type="button" className="btn btn-ghost btn-sm mt-2 w-full" onClick={() => navigate('/app')}>
+              {t('store.backToDashboard')}
             </button>
           </div>
         </div>

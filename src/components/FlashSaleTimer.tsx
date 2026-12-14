@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react';
+import { Timer } from 'lucide-react';
+import { useApp } from '../context/AppContext';
 
 // Sale ends at the next midnight (device local time). No fake “time left”
 // number is hard-coded — the countdown is computed from the real clock.
@@ -13,11 +15,12 @@ function pad(n: number): string {
 }
 
 export function FlashSaleTimer({ lang }: { lang: 'bn' | 'en' }) {
+  const { t } = useApp();
   const [left, setLeft] = useState(() => msUntilMidnight(new Date()));
 
   useEffect(() => {
-    const t = window.setInterval(() => setLeft(msUntilMidnight(new Date())), 1000);
-    return () => window.clearInterval(t);
+    const id = window.setInterval(() => setLeft(msUntilMidnight(new Date())), 1000);
+    return () => window.clearInterval(id);
   }, []);
 
   const totalSeconds = Math.floor(left / 1000);
@@ -26,20 +29,21 @@ export function FlashSaleTimer({ lang }: { lang: 'bn' | 'en' }) {
   const seconds = totalSeconds % 60;
 
   const cells: { value: string; label: string }[] = [
-    { value: pad(hours), label: lang === 'bn' ? 'ঘণ্টা' : 'Hours' },
-    { value: pad(minutes), label: lang === 'bn' ? 'মিনিট' : 'Min' },
-    { value: pad(seconds), label: lang === 'bn' ? 'সেকেন্ড' : 'Sec' },
+    { value: pad(hours), label: t('store.hours') },
+    { value: pad(minutes), label: t('store.minutes') },
+    { value: pad(seconds), label: t('store.seconds') },
   ];
 
   return (
-    <div className="flex items-center gap-1.5" aria-live="off">
-      <span className="mr-1 text-[11px] font-semibold uppercase tracking-wide text-[#e5484d]">
-        ⏱ {lang === 'bn' ? 'শেষ হতে বাকি' : 'Ends in'}
+    <div className="flex items-center gap-1.5" aria-live="off" lang={lang}>
+      <span className="mr-1 flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wide text-[#e5484d]">
+        <Timer size={13} strokeWidth={2} aria-hidden="true" />
+        {t('store.endsIn')}
       </span>
       {cells.map((c, i) => (
         <span key={c.label} className="flex items-center gap-1.5">
           <span className="flex flex-col items-center">
-            <span className="min-w-9 rounded-md bg-[#1b1f23] px-1.5 py-1 text-center text-[13px] font-bold tabular-nums text-white">
+            <span className="num min-w-9 rounded-md bg-[#1b1f23] px-1.5 py-1 text-center text-[13px] font-bold text-white">
               {c.value}
             </span>
             <span className="mt-0.5 text-[9px] text-[#8a929c]">{c.label}</span>

@@ -1,9 +1,10 @@
 import { useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { Check, Download, UploadCloud, X } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { MAX_BYTES, MAX_ROWS, MIN_HISTORY_DAYS, downloadSampleCsv, parseCsv, type ParseResult } from '../lib/csv';
 import { buildDatasetFromRows } from '../lib/engine';
-import { formatDate } from '../lib/format';
+import { formatDate, number } from '../lib/format';
 import { GlassCard, PageHeader } from '../components/ui';
 
 export default function Upload() {
@@ -20,7 +21,7 @@ export default function Upload() {
     setError(null);
     setResult(null);
     if (file.size > MAX_BYTES) {
-      setError(lang === 'bn' ? 'ফাইল ৫ MB-এর বেশি।' : 'The file is larger than 5 MB.');
+      setError(t('upload.fileTooBig'));
       return;
     }
     if (!file.name.toLowerCase().endsWith('.csv')) {
@@ -31,7 +32,7 @@ export default function Upload() {
       const text = await file.text();
       const parsed = parseCsv(text);
       if (parsed.total > MAX_ROWS) {
-        setError(lang === 'bn' ? '৫০,০০০ সারির বেশি নয়।' : 'No more than 50,000 rows.');
+        setError(t('upload.tooManyRows'));
         return;
       }
       setFilename(file.name);
@@ -63,8 +64,9 @@ export default function Upload() {
         title={t('upload.title')}
         subtitle={t('upload.subtitle')}
         actions={
-          <button className="btn btn-ghost btn-sm" onClick={downloadSampleCsv}>
-            ⤓ {t('upload.sample')}
+          <button type="button" className="btn btn-secondary btn-sm" onClick={downloadSampleCsv}>
+            <Download size={15} strokeWidth={1.9} aria-hidden="true" />
+            {t('upload.sample')}
           </button>
         }
       />
@@ -95,7 +97,9 @@ export default function Upload() {
               background: dragging ? 'rgba(197,139,176,0.1)' : 'rgba(255,255,255,0.02)',
             }}
           >
-            <span className="mb-3 grid h-12 w-12 place-items-center rounded-2xl bg-white/5 text-2xl" aria-hidden="true">⇪</span>
+            <span className="mb-3 grid h-12 w-12 place-items-center rounded-[12px] bg-white/5 text-[var(--muted)]" aria-hidden="true">
+              <UploadCloud size={22} strokeWidth={1.8} />
+            </span>
             <p className="text-[14px] font-medium">{filename ?? t('upload.drop')}</p>
             <p className="mt-1 text-[12px] text-[var(--muted)]">{t('upload.dropHint')}</p>
             <p className="mt-3 text-[11px] text-[var(--muted)]">date, product, qty, price, cost, stock, category</p>
@@ -116,17 +120,18 @@ export default function Upload() {
           {result ? (
             <>
               <div className="mt-4 flex flex-wrap items-center gap-2">
-                <span className="tag tag-ok">✓ {result.rows.length} {t('upload.accepted')}</span>
-                <span className={`tag ${result.errors.length ? 'tag-warn' : 'tag-neutral'}`}>✕ {result.errors.length} {t('upload.rejected')}</span>
-                <span className="tag tag-neutral">{result.total} {lang === 'bn' ? 'মোট সারি' : 'total rows'}</span>
-                <button className="btn btn-primary btn-sm ml-auto" onClick={analyze} disabled={busy || !result.rows.length}>
+                <span className="tag tag-ok"><Check size={12} strokeWidth={2.4} aria-hidden="true" /> {number(result.rows.length, lang)} {t('upload.accepted')}</span>
+                <span className={`tag ${result.errors.length ? 'tag-warn' : 'tag-neutral'}`}><X size={12} strokeWidth={2.4} aria-hidden="true" /> {number(result.errors.length, lang)} {t('upload.rejected')}</span>
+                <span className="tag tag-neutral">{t('upload.totalRows', { n: number(result.total, lang) })}</span>
+                <button type="button" className="btn btn-primary btn-sm ml-auto" onClick={analyze} disabled={busy || !result.rows.length}>
+                  {busy ? <span className="btn-spinner" aria-hidden="true" /> : null}
                   {busy ? t('upload.analyzing') : t('upload.analyze')}
                 </button>
               </div>
 
               {result.errors.length ? (
                 <div className="scroll-x mt-3 max-h-40 overflow-y-auto rounded-xl border border-[rgba(245,184,61,0.25)] bg-[rgba(245,184,61,0.05)] p-3">
-                  <p className="mb-1 text-[11.5px] font-semibold text-[var(--warn)]">{lang === 'bn' ? 'ভুল সারি' : 'Rows with errors'}</p>
+                  <p className="mb-1 text-[11.5px] font-semibold text-[var(--warn)]">{t('upload.rowsWithErrors')}</p>
                   <ul className="space-y-1 text-[11.5px]">
                     {result.errors.slice(0, 20).map((e) => (
                       <li key={`${e.row}-${e.field}`}>
@@ -147,11 +152,11 @@ export default function Upload() {
                   <table className="data-table">
                     <thead>
                       <tr>
-                        <th>Date</th>
-                        <th>Product</th>
-                        <th className="text-right">Qty</th>
-                        <th className="text-right">Price</th>
-                        <th className="text-right">Stock</th>
+                        <th>{t('common.date')}</th>
+                        <th>{t('common.product')}</th>
+                        <th className="text-right">{t('common.qty')}</th>
+                        <th className="text-right">{t('common.price')}</th>
+                        <th className="text-right">{t('common.stock')}</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -176,29 +181,30 @@ export default function Upload() {
           <GlassCard className="p-4 sm:p-5">
             <h2 className="text-[15px] font-semibold">{t('upload.quality')}</h2>
             <div className="mt-3 space-y-2.5 text-[12.5px]">
-              <Quality label={t('upload.accepted')} value={result ? String(result.rows.length) : '—'} />
-              <Quality label={t('upload.rejected')} value={result ? String(result.errors.length) : '—'} />
-              <Quality label={t('upload.products')} value={result ? String(productCount) : '—'} />
-              <Quality label={t('upload.history')} value={result ? `${historyDays} ${lang === 'bn' ? 'দিন' : 'days'}` : '—'} />
+              <Quality label={t('upload.accepted')} value={result ? number(result.rows.length, lang) : '—'} />
+              <Quality label={t('upload.rejected')} value={result ? number(result.errors.length, lang) : '—'} />
+              <Quality label={t('upload.products')} value={result ? number(productCount, lang) : '—'} />
+              <Quality label={t('upload.history')} value={result ? t('upload.daysCount', { n: number(historyDays, lang) }) : '—'} />
               <Quality
                 label={t('upload.range')}
-                value={dates.length ? `${formatDate(dates[0], lang)} → ${formatDate(dates[dates.length - 1], lang)}` : '—'}
+                value={dates.length ? `${formatDate(dates[0], lang)} – ${formatDate(dates[dates.length - 1], lang)}` : '—'}
               />
             </div>
             {result?.rows.length ? (
-              <p className="mt-3 rounded-xl border border-[rgba(61,214,140,0.25)] bg-[rgba(61,214,140,0.07)] p-3 text-[12px]">
-                ✓ {result.rows.length} {t('upload.success')}
+              <p className="mt-3 flex items-center gap-1.5 rounded-xl border border-[rgba(61,214,140,0.25)] bg-[rgba(61,214,140,0.07)] p-3 text-[12px]">
+                <Check size={13} strokeWidth={2.4} className="text-[var(--ok)]" aria-hidden="true" />
+                {number(result.rows.length, lang)} {t('upload.success')}
               </p>
             ) : null}
           </GlassCard>
 
           <GlassCard className="p-4 sm:p-5">
-            <h2 className="text-[15px] font-semibold">{lang === 'bn' ? 'কলামের নিয়ম' : 'Column rules'}</h2>
+            <h2 className="text-[15px] font-semibold">{t('upload.columnsTitle')}</h2>
             <ul className="mt-2 space-y-2 text-[12px] text-[var(--muted)]">
-              <li><b className="text-[var(--text)]">date</b> — YYYY-MM-DD {lang === 'bn' ? 'বা' : 'or'} DD/MM/YYYY</li>
-              <li><b className="text-[var(--text)]">product</b> — {lang === 'bn' ? '১–১২০ অক্ষর, বাংলা বা ইংরেজি' : '1–120 characters, Bangla or English'}</li>
-              <li><b className="text-[var(--text)]">qty</b> — {lang === 'bn' ? 'পূর্ণ সংখ্যা, ০ বা তার বেশি' : 'whole number, 0 or more'}</li>
-              <li><b className="text-[var(--text)]">price, cost, stock, category</b> — {lang === 'bn' ? 'ঐচ্ছিক' : 'optional'}</li>
+              <li><b className="text-[var(--text)]">date</b> — {t('upload.col.date')}</li>
+              <li><b className="text-[var(--text)]">product</b> — {t('upload.col.product')}</li>
+              <li><b className="text-[var(--text)]">qty</b> — {t('upload.col.qty')}</li>
+              <li><b className="text-[var(--text)]">price, cost, stock, category</b> — {t('upload.col.optional')}</li>
             </ul>
           </GlassCard>
         </div>

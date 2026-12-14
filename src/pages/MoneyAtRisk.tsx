@@ -41,16 +41,13 @@ export default function MoneyAtRisk() {
       />
 
       <div className="grid gap-3 sm:grid-cols-3">
-        <MoneyCard label={t('mar.lostSales')} value={taka(stats.moneyAtRisk, lang)} caption={lang === 'bn' ? '১৪ দিনের বিক্রি ঝুঁকিতে' : 'Sales at risk over 14 days'} tone="danger" />
-        <MoneyCard label={t('mar.lostProfit')} value={taka(stats.lostMargin, lang)} caption={lang === 'bn' ? 'মার্জিন হারাতে পারেন' : 'Margin you may lose'} tone="warn" />
-        <MoneyCard label={t('mar.stuckCash')} value={taka(stats.stuckCash, lang)} caption={lang === 'bn' ? '৩০ দিনের বেশি স্টকে' : 'Over 30 days of cover'} tone="info" />
+        <MoneyCard label={t('mar.lostSales')} value={taka(stats.moneyAtRisk, lang)} caption={t('mar.lostSalesCaption')} tone="danger" />
+        <MoneyCard label={t('mar.lostProfit')} value={taka(stats.lostMargin, lang)} caption={t('mar.lostProfitCaption')} tone="warn" />
+        <MoneyCard label={t('mar.stuckCash')} value={taka(stats.stuckCash, lang)} caption={t('mar.stuckCashCaption')} tone="info" />
       </div>
 
       <GlassCard className="p-4 sm:p-5">
-        <SectionTitle
-          title={t('mar.top10')}
-          hint={lang === 'bn' ? 'বিক্রি হারানোর টাকা অনুযায়ী (৳)' : 'By lost sales value (৳)'}
-        />
+        <SectionTitle title={t('mar.top10')} hint={t('mar.top10Hint')} />
         <div className="mt-3 h-[280px] w-full">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={top10} margin={{ top: 8, right: 8, left: -14, bottom: 6 }}>
@@ -70,7 +67,7 @@ export default function MoneyAtRisk() {
 
       <div className="grid gap-4 xl:grid-cols-[1.6fr_1fr]">
         <GlassCard className="p-4 sm:p-5">
-          <SectionTitle title={t('overview.productsAtRisk')} hint={lang === 'bn' ? 'সব পণ্য, টাকার ঝুঁকি অনুযায়ী' : 'Every product, by money at risk'} />
+          <SectionTitle title={t('overview.productsAtRisk')} hint={t('mar.allHint')} />
           <div className="scroll-x mt-3 max-h-[420px] overflow-y-auto rounded-xl border border-white/[0.07]">
             <table className="data-table">
               <thead>
@@ -103,22 +100,24 @@ export default function MoneyAtRisk() {
         </GlassCard>
 
         <GlassCard className="h-fit p-4 sm:p-5">
-          <SectionTitle title={t('mar.assumptions')} hint={lang === 'bn' ? 'সব সংখ্যা ব্যাকএন্ডের ইনপুট থেকে' : 'Values come from the backend inputs'} />
+          <SectionTitle title={t('mar.assumptions')} hint={t('mar.assumptionsHint')} />
           <div className="mt-3 space-y-3 text-[12.5px]">
-            <Assumption label={t('mar.horizon')} value={lang === 'bn' ? '১৪ দিন' : '14 days'} />
-            <Assumption label={lang === 'bn' ? 'কভার উইন্ডো' : 'Cover window'} value={lang === 'bn' ? '৩০ দিন' : '30 days'} />
+            <Assumption label={t('mar.horizon')} value={t('mar.horizonValue')} />
+            <Assumption label={t('mar.coverWindow')} value={t('mar.coverValue')} />
             <Assumption label={t('mar.serviceLevel')} value={`${number(95, lang)}%`} />
             <Assumption label={t('mar.margin')} value={`${number(marginAvg * 100, lang, 1)}%`} />
-            <Assumption label={lang === 'bn' ? 'ঝুঁকিতে ইউনিট' : 'Units short'} value={number(dataset.recommendations.reduce((s, r) => s + r.shortage_units, 0), lang)} />
-            <div className="glass-soft p-3 text-[11.5px] leading-relaxed text-[var(--muted)]">
-              {lang === 'bn'
-                ? '“বিক্রি ঝুঁকিতে” হলো আয়, আর “আটকে থাকা টাকা” হলো স্টকে বাঁধা খরচ। এ দুটো আলাদা, তাই যোগ করা হয়নি।'
-                : '“Sales at risk” is revenue; “stuck cash” is cost tied in stock. They are different things, so we do not add them.'}
-            </div>
+            <Assumption
+              label={t('mar.unitsShort')}
+              value={number(dataset.recommendations.reduce((s, r) => s + r.shortage_units, 0), lang)}
+            />
+            <div className="glass-soft p-3 text-[11.5px] leading-relaxed text-[var(--muted)]">{t('mar.note')}</div>
             <p className="text-[11px] text-[var(--muted)]">
-              {lang === 'bn' ? `পণ্য: ${number(dataset.products.length, lang)} · দিন: ${number(dataset.meta.history_days, lang)}` : `Products: ${number(dataset.products.length, lang)} · Days: ${number(dataset.meta.history_days, lang)}`}
+              {t('mar.productsDays', {
+                p: number(dataset.products.length, lang),
+                d: number(dataset.meta.history_days, lang),
+              })}
             </p>
-            <p className="text-[11px] text-[var(--muted)]">{lang === 'bn' ? 'মোট স্টক মূল্য' : 'Total stock value'}: {compactTaka(stats.stockValue, lang)}</p>
+            <p className="text-[11px] text-[var(--muted)]">{t('mar.totalStock')}: {compactTaka(stats.stockValue, lang)}</p>
           </div>
         </GlassCard>
       </div>
@@ -130,7 +129,7 @@ function MoneyCard({ label, value, caption, tone }: { label: string; value: stri
   const color = tone === 'danger' ? 'var(--danger)' : tone === 'warn' ? 'var(--warn)' : 'var(--accent-2)';
   return (
     <GlassCard hover className="relative overflow-hidden p-5">
-      <div className="absolute inset-x-0 top-0 h-[2px]" style={{ background: `linear-gradient(90deg, transparent, ${color}, transparent)` }} aria-hidden="true" />
+      <div className="absolute inset-x-0 top-0 h-[2px]" style={{ background: color, opacity: 0.55 }} aria-hidden="true" />
       <p className="text-[12px] font-medium text-[var(--muted)]">{label}</p>
       <p className="num mt-2 text-[26px] font-semibold leading-none tracking-tight sm:text-[30px]" style={{ color }}>
         {value}

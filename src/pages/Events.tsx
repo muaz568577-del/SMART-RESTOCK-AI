@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { Check } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { useStoreData } from '../lib/hooks';
 import { formatDate, number, percent } from '../lib/format';
@@ -34,7 +35,7 @@ export default function Events() {
     e.preventDefault();
     setFormError(null);
     if (!form.name.trim() || !form.start_date || !form.end_date) {
-      setFormError(t('upload.badFile'));
+      setFormError(t('evt.required'));
       return;
     }
     if (form.end_date < form.start_date) {
@@ -66,7 +67,7 @@ export default function Events() {
       <div className="grid gap-4 xl:grid-cols-[1.5fr_1fr]">
         <GlassCard className="p-4 sm:p-5">
           <div className="flex items-center justify-between">
-            <h2 className="text-[15px] font-semibold">{lang === 'bn' ? 'ইভেন্ট ক্যালেন্ডার' : 'Event calendar'}</h2>
+            <h2 className="text-[15px] font-semibold">{t('evt.calendar')}</h2>
             <span className="tag tag-neutral">{number(events.length, lang)}</span>
           </div>
           <div className="mt-3 space-y-2">
@@ -88,7 +89,7 @@ export default function Events() {
                     <>
                       <p className="num text-[14px] font-semibold text-[var(--accent-2)]">{percent(ev.uplift_pct, lang, 0)}</p>
                       <p className="text-[10.5px] text-[var(--muted)]">
-                        {lang === 'bn' ? `${number(ev.n_observations, lang)}টি আগের ঘটনা` : `${number(ev.n_observations, lang)} past events`}
+                        {t('evt.pastEvents', { n: number(ev.n_observations, lang) })}
                       </p>
                     </>
                   )}
@@ -100,17 +101,15 @@ export default function Events() {
 
         <GlassCard className="h-fit p-4 sm:p-5">
           <h2 className="text-[15px] font-semibold">{t('evt.add')}</h2>
-          <p className="mt-0.5 text-[11.5px] text-[var(--muted)]">
-            {lang === 'bn' ? 'ঈদের তারিখ প্রতি বছর বদলায়, তাই আসল তারিখ দিন।' : 'Eid moves each year, so use the real dates.'}
-          </p>
+          <p className="mt-0.5 text-[11.5px] text-[var(--muted)]">{t('evt.addHint')}</p>
           <form className="mt-3 space-y-2.5" onSubmit={submit}>
             <div>
               <label className="mb-1 block text-[11.5px] text-[var(--muted)]" htmlFor="evt-name">{t('evt.name')}</label>
-              <input id="evt-name" className="input" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="Eid al-Adha 2027" />
+              <input id="evt-name" className="input" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder={t('evt.namePlaceholder')} />
             </div>
             <div>
-              <label className="mb-1 block text-[11.5px] text-[var(--muted)]" htmlFor="evt-name-bn">{lang === 'bn' ? 'বাংলা নাম' : 'Bangla name'}</label>
-              <input id="evt-name-bn" className="input" value={form.name_bn} onChange={(e) => setForm({ ...form, name_bn: e.target.value })} placeholder="ঈদুল আজহা ২০২৭" />
+              <label className="mb-1 block text-[11.5px] text-[var(--muted)]" htmlFor="evt-name-bn">{t('evt.banglaName')}</label>
+              <input id="evt-name-bn" className="input" value={form.name_bn} onChange={(e) => setForm({ ...form, name_bn: e.target.value })} placeholder={t('evt.banglaPlaceholder')} />
             </div>
             <div className="grid grid-cols-2 gap-2">
               <div>
@@ -123,14 +122,15 @@ export default function Events() {
               </div>
             </div>
             {formError ? <p className="text-[11.5px] text-[var(--warn)]">{formError}</p> : null}
-            {saved ? <p className="text-[11.5px] text-[var(--ok)]">✓ {t('evt.saved')}</p> : null}
+            {saved ? (
+              <p className="flex items-center gap-1 text-[11.5px] text-[var(--ok)]">
+                <Check size={13} strokeWidth={2.4} aria-hidden="true" />
+                {t('evt.saved')}
+              </p>
+            ) : null}
             <button type="submit" className="btn btn-primary w-full">{t('evt.save')}</button>
           </form>
-          <p className="mt-3 text-[11px] leading-relaxed text-[var(--muted)]">
-            {lang === 'bn'
-              ? 'নতুন ইভেন্টের uplift দেখানো হয় না, কারণ আগের ঘটনা নেই। এটাই সৎ উত্তর।'
-              : 'A new event shows no uplift, because there is no past occurrence. That is the honest answer.'}
-          </p>
+          <p className="mt-3 text-[11px] leading-relaxed text-[var(--muted)]">{t('evt.noUpliftNote')}</p>
         </GlassCard>
       </div>
     </div>

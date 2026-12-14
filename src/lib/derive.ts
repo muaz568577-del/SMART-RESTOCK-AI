@@ -1,9 +1,9 @@
 import type { Dataset, ForecastSeries, JoinedRow, Product, Recommendation, RiskStatus, StoreKey } from '../types';
 
-export const STORE_META: Record<StoreKey, { labelBn: string; labelEn: string; landing: string; emoji: string }> = {
-  supershop: { labelBn: 'সুপারশপ', labelEn: 'Supershop', landing: '/supershop', emoji: '🏪' },
-  'online-seller': { labelBn: 'অনলাইন সেলার', labelEn: 'Online seller', landing: '/online-seller', emoji: '🛍️' },
-  'small-business': { labelBn: 'ছোট ব্যবসা', labelEn: 'Small business', landing: '/small-business', emoji: '🏬' },
+export const STORE_META: Record<StoreKey, { labelBn: string; labelEn: string; landing: string; icon: 'store' | 'bag' | 'building' }> = {
+  supershop: { labelBn: 'সুপারশপ', labelEn: 'Supershop', landing: '/supershop', icon: 'store' },
+  'online-seller': { labelBn: 'অনলাইন সেলার', labelEn: 'Online seller', landing: '/online-seller', icon: 'bag' },
+  'small-business': { labelBn: 'ছোট ব্যবসা', labelEn: 'Small business', landing: '/small-business', icon: 'building' },
 };
 
 export const STATUS_ORDER: Record<RiskStatus, number> = { urgent: 0, warn: 1, ok: 2 };
@@ -155,7 +155,7 @@ export function orderListText(dataset: Dataset, lang: 'bn' | 'en'): string {
   const rows = rowsOf(dataset)
     .filter((r) => r.rec.reorder_qty > 0)
     .sort((a, b) => STATUS_ORDER[a.rec.status] - STATUS_ORDER[b.rec.status] || b.rec.lost_sales_exposure - a.rec.lost_sales_exposure);
-  const head = lang === 'bn' ? `DemandIQ অর্ডার লিস্ট — ${new Date().toLocaleDateString('bn-BD')}` : `DemandIQ order list — ${new Date().toLocaleDateString('en-GB')}`;
+  const head = lang === 'bn' ? `Smart Restock AI অর্ডার লিস্ট — ${new Date().toLocaleDateString('bn-BD')}` : `Smart Restock AI order list — ${new Date().toLocaleDateString('en-GB')}`;
   const lines = rows.map(
     (r, i) => `${i + 1}. ${lang === 'bn' ? r.product.name_bn : r.product.name} — ${r.rec.reorder_qty} ${lang === 'bn' ? r.product.unit_bn : r.product.unit} (${lang === 'bn' ? 'আজই' : 'today'})`,
   );

@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { useApp } from '../context/AppContext';
+import type { TextKey } from '../i18n';
 
 // Scroll-story (adapted from the attached index.html): a 500vh sticky
 // canvas section whose frame follows scroll progress with lerp smoothing.
@@ -7,13 +8,11 @@ import { useApp } from '../context/AppContext';
 // which were not included, so the scene is drawn procedurally on canvas
 // with the same structure: spark -> expansion -> quiet -> world appears.
 
-type Lang = 'bn' | 'en';
-
-const STEPS: { title: Record<Lang, string>; body: Record<Lang, string> }[] = [
-  { title: { bn: 'একটি স্ফুলিঙ্গ দিয়ে শুরু', en: 'It starts with a spark' }, body: { bn: 'স্ক্রল করুন।', en: 'Scroll to begin.' } },
-  { title: { bn: 'সবকিছু ছড়িয়ে পড়ে', en: 'Everything expands' }, body: { bn: 'এক মুহূর্ত পরিণত হয় মহাবিশ্বে।', en: 'One moment becomes a universe.' } },
-  { title: { bn: 'শান্তির গভীরে', en: 'Into the quiet' }, body: { bn: 'শব্দ মিলিয়ে যায়, অন্ধকার খুলে যায়।', en: 'The noise fades and the dark opens up.' } },
-  { title: { bn: 'একটি নতুন জগৎ দেখা দেয়', en: 'A world appears' }, body: { bn: 'আলো ওঠে নতুন দিগন্তের ওপর।', en: 'Light rises over a new horizon.' } },
+const STEPS: { title: TextKey; body: TextKey }[] = [
+  { title: 'scroll.step1.title', body: 'scroll.step1.body' },
+  { title: 'scroll.step2.title', body: 'scroll.step2.body' },
+  { title: 'scroll.step3.title', body: 'scroll.step3.body' },
+  { title: 'scroll.step4.title', body: 'scroll.step4.body' },
 ];
 
 function mulberry32(seed: number) {
@@ -148,7 +147,7 @@ function drawScene(ctx: CanvasRenderingContext2D, w: number, h: number, p: numbe
 }
 
 export default function ScrollStory() {
-  const { lang } = useApp();
+  const { t } = useApp();
   const secRef = useRef<HTMLElement | null>(null);
   const cvRef = useRef<HTMLCanvasElement | null>(null);
   const textRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -219,17 +218,17 @@ export default function ScrollStory() {
   }, []);
 
   return (
-    <section ref={secRef} className="grind" aria-label={lang === 'bn' ? 'স্ক্রল গল্প' : 'Scroll story'}>
+    <section ref={secRef} className="grind" aria-label={t('scroll.label')}>
       <div className="grind-stage">
-        <canvas ref={cvRef} role="img" aria-label={lang === 'bn' ? 'মহাবিশ্বের অ্যানিমেশন' : 'Space animation'} />
+        <canvas ref={cvRef} role="img" aria-label={t('scroll.canvas')} />
         {STEPS.map((s, i) => (
           <div
-            key={s.title.en}
+            key={s.title}
             ref={(el) => { textRefs.current[i] = el; }}
             className={`grind-text${i === 0 ? ' on' : ''}`}
           >
-            <h2>{lang === 'bn' ? s.title.bn : s.title.en}</h2>
-            <p>{lang === 'bn' ? s.body.bn : s.body.en}</p>
+            <h2>{t(s.title)}</h2>
+            <p>{t(s.body)}</p>
           </div>
         ))}
       </div>

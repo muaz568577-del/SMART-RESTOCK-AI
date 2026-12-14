@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import type { CartLine, Dataset, Lang, StoreKey } from '../types';
-import { translate, type TextKey } from '../i18n';
+import { format, type TextKey } from '../i18n';
 
 const STORE_TYPES: StoreKey[] = ['supershop', 'online-seller', 'small-business'];
 
@@ -42,7 +42,7 @@ interface AppState {
   lang: Lang;
   setLang: (l: Lang) => void;
   toggleLang: () => void;
-  t: (key: TextKey) => string;
+  t: (key: TextKey, vars?: Record<string, string | number>) => string;
   storeType: StoreKey;
   setStoreType: (s: StoreKey) => void;
   uploaded: Dataset | null;
@@ -120,7 +120,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       lang,
       setLang,
       toggleLang,
-      t: (key: TextKey) => translate(key, lang),
+      t: (key: TextKey, vars?: Record<string, string | number>) => format(key, lang, vars),
       storeType,
       setStoreType,
       uploaded,
