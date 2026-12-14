@@ -9,23 +9,26 @@ export const STORE_META: Record<StoreKey, { labelBn: string; labelEn: string; la
 export const STATUS_ORDER: Record<RiskStatus, number> = { urgent: 0, warn: 1, ok: 2 };
 
 export function rowsOf(dataset: Dataset): JoinedRow[] {
-  const products = new Map(dataset.products.map((p) => [p.id, p]));
+  const products = new Map((dataset.products ?? []).map((p) => [p.id, p]));
+  const metrics = dataset.metrics ?? [];
+  const forecasts = dataset.forecasts ?? {};
   const out: JoinedRow[] = [];
-  for (const rec of dataset.recommendations) {
+  for (const rec of dataset.recommendations ?? []) {
     const product = products.get(rec.product_id);
     if (!product) continue;
     out.push({
       product,
       rec,
-      metric: dataset.metrics.find((m) => m.product_id === rec.product_id) ?? null,
-      forecast: dataset.forecasts[rec.product_id] ?? null,
+      metric: metrics.find((m) => m.product_id === rec.product_id) ?? null,
+      forecast: forecasts[rec.product_id] ?? null,
     });
   }
   return out;
 }
 
 export function historyDates(dataset: Dataset): string[] {
-  const { start, end } = dataset.history;
+  const start = dataset.history?.start ?? '';
+  const end = dataset.history?.end ?? '';
   if (!start || !end) return [];
   const out: string[] = [];
   let cur = start;
@@ -39,7 +42,7 @@ export function historyDates(dataset: Dataset): string[] {
 }
 
 export function historyFor(dataset: Dataset, productId: string): number[] {
-  return dataset.history.series[productId] ?? [];
+  return dataset.history?.series?.[productId] ?? [];
 }
 
 export interface TotalPoint {
@@ -125,15 +128,17 @@ export interface Kpis {
 }
 
 export function kpis(dataset: Dataset): Kpis {
-  const stockValue = dataset.products.reduce((s, p) => s + p.stock * p.cost, 0);
+  const products = dataset.products ?? [];
+  const recs = dataset.recommendations ?? [];
+  const stockValue = products.reduce((s, p) => s + p.stock * p.cost, 0);
   return {
     stockValue,
-    moneyAtRisk: dataset.recommendations.reduce((s, r) => s + r.lost_sales_exposure, 0),
-    stuckCash: dataset.recommendations.reduce((s, r) => s + r.excess_cash, 0),
-    urgent: dataset.recommendations.filter((r) => r.status === 'urgent').length,
-    warn: dataset.recommendations.filter((r) => r.status === 'warn').length,
-    ok: dataset.recommendations.filter((r) => r.status === 'ok').length,
-    lostMargin: dataset.recommendations.reduce((s, r) => s + r.lost_margin, 0),
+    moneyAtRisk: recs.reduce((s, r) => s + r.lost_sales_exposure, 0),
+    stuckCash: recs.reduce((s, r) => s + r.excess_cash, 0),
+    urgent: recs.filter((r) => r.status === 'urgent').length,
+    warn: recs.filter((r) => r.status === 'warn').length,
+    ok: recs.filter((r) => r.status === 'ok').length,
+    lostMargin: recs.reduce((s, r) => s + r.lost_margin, 0),
   };
 }
 
@@ -164,12 +169,12 @@ export function orderListText(dataset: Dataset, lang: 'bn' | 'en'): string {
 
 // Apply demo-store orders: stock down, today's sales up, status and cover recalculated.
 export function applyOrders(dataset: Dataset, orders: Record<string, number>): Dataset {
-  if (!Object.keys(orders).length) return dataset;
+  if (!orders || !Object.keys(orders).length) return dataset;
   const dates = historyDates(dataset);
   const todayIdx = dates.length - 1;
-  const series = { ...dataset.history.series };
-  const products = dataset.products.map((p) => ({ ...p }));
-  const recommendations = dataset.recommendations.map((r) => ({ ...r }));
+  const series = { ...(dataset.history?.series ?? {}) };
+  const products = (dataset.products ?? []).map((p) => ({ ...p }));
+  const recommendations = (dataset.recommendations ?? []).map((r) => ({ ...r }));
 
   for (const [productId, qty] of Object.entries(orders)) {
     if (!qty) continue;
@@ -182,12 +187,13 @@ export function applyOrders(dataset: Dataset, orders: Record<string, number>): D
 
     const rec = recommendations.find((r) => r.product_id === productId);
     if (rec) {
-      const avg = rec.inputs_json.daily_forecast_avg > 0 ? rec.inputs_json.daily_forecast_avg : 1;
+      const avg = (rec.inputs_json?.daily_forecast_avg ?? 0) > 0 ? rec.inputs_json.daily_forecast_avg : 1;
       rec.days_of_cover = round(product.stock / avg);
-      const lt = product.lead_time_days;
-      rec.status = rec.days_of_cover <= lt ? 'urgent' : rec.days_of_cover <= lt + rec.inputs_json.reviewDays ? 'warn' : 'ok';
-      rec.lost_sales_exposure = round(Math.max(0, rec.inputs_json.daily_forecast_avg * 14 - product.stock) * product.price);
-      rec.inputs_json = { ...rec.inputs_json, onHand: product.stock };
+      const lt = product.lead_time_days ?? 0;
+      const review = rec.inputs_json?.reviewDays ?? 7;
+      rec.status = rec.days_of_cover <= lt ? 'urgent' : rec.days_of_cover <= lt + review ? 'warn' : 'ok';
+      rec.lost_sales_exposure = round(Math.max(0, (rec.inputs_json?.daily_forecast_avg ?? 0) * 14 - product.stock) * product.price);
+      rec.inputs_json = { ...(rec.inputs_json ?? {}), onHand: product.stock };
     }
   }
 

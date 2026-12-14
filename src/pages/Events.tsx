@@ -50,7 +50,7 @@ export default function Events() {
       end_date: form.end_date,
       uplift_pct: null,
       n_observations: 0,
-      is_upcoming: form.start_date > dataset.meta.history_end,
+      is_upcoming: form.start_date > (dataset.meta?.history_end ?? ''),
     };
     const next = [...local, entry];
     setLocal(next);
@@ -76,7 +76,7 @@ export default function Events() {
                 <div className="min-w-0">
                   <p className="flex flex-wrap items-center gap-2 text-[13px] font-medium">
                     {lang === 'bn' ? ev.name_bn : ev.name}
-                    {ev.is_upcoming || ev.start_date > dataset.meta.history_end ? <span className="tag tag-accent">{t('evt.upcoming')}</span> : null}
+                    {ev.is_upcoming || ev.start_date > (dataset.meta?.history_end ?? '') ? <span className="tag tag-accent">{t('evt.upcoming')}</span> : null}
                   </p>
                   <p className="mt-0.5 text-[11.5px] text-[var(--muted)]">
                     {formatDate(ev.start_date, lang, true)} – {formatDate(ev.end_date, lang, true)}

@@ -7,5 +7,7 @@ const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
 export const supabase: SupabaseClient | null =
   url && anonKey && !url.includes('your-project') ? createClient(url, anonKey, { auth: { persistSession: false } }) : null;
 
+export const supabaseUrl = url && !url.includes('your-project') ? url.replace(/\/$/, '') : undefined;
+export const supabaseAnonKey = anonKey;
 export const hasSupabase = supabase !== null;
 export const FORCE_DEMO = import.meta.env.VITE_DEMO_MODE === 'true';

@@ -1,4 +1,5 @@
 import type { Lang } from '../types';
+import { translate } from '../i18n';
 
 // Bangladesh grouping: 1,20,000 (lakh style).
 export function taka(n: number | null | undefined, lang: Lang = 'bn'): string {
@@ -54,6 +55,12 @@ export function days(n: number, lang: Lang = 'bn'): string {
   if (n >= 999) return lang === 'bn' ? '৯৯৯+ দিন' : '999+ days';
   const v = n < 10 ? n.toFixed(1) : Math.round(n).toString();
   return lang === 'bn' ? `${toBnDigits(v)} দিন` : `${v} days`;
+}
+
+// No sales in the history means there is no daily average, so cover is unknown.
+export function coverDays(daysLeft: number, dailyAvg: number, lang: Lang = 'bn'): string {
+  if (!Number.isFinite(dailyAvg) || dailyAvg <= 0) return translate('common.notEnough', lang);
+  return days(daysLeft, lang);
 }
 
 export function percent(n: number | null | undefined, lang: Lang = 'bn', digits = 1): string {

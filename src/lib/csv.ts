@@ -1,135 +1,181 @@
 import Papa from 'papaparse';
+import type { StoreKey } from '../types';
 
 export interface UploadRow {
   row: number;
   date: string;
   product: string;
   qty: number;
-  price?: number;
-  cost?: number;
-  stock?: number;
-  category?: string;
+  price: number;
+  cost: number;
+  stock: number;
+  category: string;
 }
 
-export interface RowError {
+export type IssueField = 'date' | 'product' | 'qty' | 'price' | 'cost' | 'stock';
+export type IssueCode = 'missingValue' | 'badDate' | 'badNumber' | 'negative';
+
+export interface RowIssue {
   row: number;
-  field: 'date' | 'product' | 'qty' | 'price' | 'cost' | 'stock';
+  field: IssueField;
+  code: IssueCode;
 }
 
 export interface ParseResult {
   rows: UploadRow[];
-  errors: RowError[];
+  issues: RowIssue[];
+  /** Data rows found in the file, valid or not. */
   total: number;
+  /** Columns that are absent. Analysis is blocked while this is not empty. */
+  missing: string[];
+  /** Number of different dates with at least one valid row. */
+  days: number;
+  /** Another business type that matches the product mix better, if any. */
+  hint: StoreKey | null;
 }
 
 export const MAX_BYTES = 5 * 1024 * 1024;
-export const MAX_ROWS = 50000;
-export const MIN_HISTORY_DAYS = 56;
+const MAX_ROWS = 50000;
+/** Below this many days the forecast is not useful. */
+export const MIN_HISTORY_DAYS = 14;
+/** Below this many days we warn that the forecast can be weak. */
+export const WARN_HISTORY_DAYS = 30;
 
-const ISO_RE = /^\d{4}-\d{2}-\d{2}$/;
-const DMY_RE = /^(\d{2})\/(\d{2})\/(\d{4})$/;
+type Canonical = 'date' | 'product' | 'qty' | 'price' | 'cost' | 'stock' | 'category';
 
-export function normalizeDate(value: string): string | null {
-  const v = value.trim();
-  if (ISO_RE.test(v)) {
-    const d = new Date(v + 'T00:00:00Z');
-    return Number.isNaN(d.getTime()) ? null : v;
-  }
-  const m = DMY_RE.exec(v);
-  if (m) {
-    const [, dd, mm, yyyy] = m;
-    const iso = `${yyyy}-${mm}-${dd}`;
-    const d = new Date(iso + 'T00:00:00Z');
-    if (Number.isNaN(d.getTime())) return null;
-    return d.toISOString().slice(0, 10) === iso ? iso : null;
-  }
-  return null;
-}
+const COLUMNS: Canonical[] = ['date', 'product', 'qty', 'price', 'cost', 'stock', 'category'];
 
-const num = (v: string | undefined): number | undefined => {
-  if (v === undefined || v.trim() === '') return undefined;
-  const n = Number(v.trim());
-  return Number.isFinite(n) && n >= 0 ? n : Number.NaN;
+// All templates use these columns. A few common names are accepted too.
+const ALIASES: Record<Canonical, string[]> = {
+  date: ['date'],
+  product: ['product', 'product_name', 'item'],
+  qty: ['qty', 'quantity', 'sold'],
+  price: ['price', 'unit_price'],
+  cost: ['cost'],
+  stock: ['stock', 'closing_stock'],
+  category: ['category'],
 };
 
-export function parseCsv(text: string): ParseResult {
-  const parsed = Papa.parse<Record<string, string>>(text.trim(), {
-    header: true,
-    skipEmptyLines: 'greedy',
-    transformHeader: (h) => h.trim().toLowerCase(),
-  });
+// A product mix that has no word of the selected type but two words of another
+// type is probably a file for that type. This is only a nudge, never an error.
+const HINTS: Record<StoreKey, string[]> = {
+  supershop: ['rice', 'oil', 'milk', 'egg', 'snack'],
+  'online-seller': ['lipstick', 'kurti', 'jeans', 'cable', 'earbud'],
+  'small-business': ['singara', 'paracetamol', 'stationery', 'pharmacy'],
+};
 
-  const rows: UploadRow[] = [];
-  const errors: RowError[] = [];
-  const data = parsed.data.slice(0, MAX_ROWS);
+const ISO_RE = /^(\d{4})-(\d{2})-(\d{2})$/;
+const DMY_RE = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/;
 
-  data.forEach((raw, i) => {
-    const rowNo = i + 2; // header is row 1
-    const date = normalizeDate(raw.date ?? '');
-    if (!date) {
-      errors.push({ row: rowNo, field: 'date' });
-      return;
-    }
-    const product = (raw.product ?? '').trim();
-    if (!product || product.length > 120) {
-      errors.push({ row: rowNo, field: 'product' });
-      return;
-    }
-    const qtyRaw = (raw.qty ?? '').trim();
-    const qty = Number(qtyRaw);
-    if (qtyRaw === '' || !Number.isInteger(qty) || qty < 0) {
-      errors.push({ row: rowNo, field: 'qty' });
-      return;
-    }
-    const price = num(raw.price);
-    const cost = num(raw.cost);
-    const stock = raw.stock !== undefined && raw.stock.trim() !== '' ? Number(raw.stock) : undefined;
-    if (price !== undefined && Number.isNaN(price)) {
-      errors.push({ row: rowNo, field: 'price' });
-      return;
-    }
-    if (cost !== undefined && Number.isNaN(cost)) {
-      errors.push({ row: rowNo, field: 'cost' });
-      return;
-    }
-    if (stock !== undefined && (!Number.isFinite(stock) || stock < 0)) {
-      errors.push({ row: rowNo, field: 'stock' });
-      return;
-    }
-    rows.push({
-      row: rowNo,
-      date,
-      product,
-      qty,
-      price,
-      cost,
-      stock,
-      category: (raw.category ?? '').trim() || 'সাধারণ',
-    });
-  });
-
-  return { rows, errors, total: data.length };
+function normalizeDate(value: string): string | null {
+  const v = value.trim();
+  let iso: string | null = null;
+  if (ISO_RE.test(v)) {
+    iso = v;
+  } else {
+    const m = DMY_RE.exec(v);
+    if (!m) return null;
+    iso = `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`;
+  }
+  const d = new Date(iso + 'T00:00:00Z');
+  return Number.isNaN(d.getTime()) || d.toISOString().slice(0, 10) !== iso ? null : iso;
 }
 
-export const SAMPLE_CSV = `date,product,qty,price,cost,stock,category
-2026-11-01,চিনি,18,120,100,40,মুদি
-2026-11-02,চিনি,14,120,100,26,মুদি
-2026-11-01,সয়াবিন তেল,9,185,170,60,তেল
-2026-11-02,সয়াবিন তেল,11,185,170,49,তেল
-2026-11-01,মসুর ডাল,7,140,118,70,মুদি
-2026-11-02,মসুর ডাল,9,140,118,61,মুদি
-2026-11-01,ডিম,24,150,130,30,দুধ ও ডিম
-2026-11-02,ডিম,26,150,130,4,দুধ ও ডিম
-2026-11-01,বিস্কুট,21,60,48,80,স্ন্যাকস
-2026-11-02,বিস্কুট,25,60,48,55,স্ন্যাকস
-`;
+/** Number, 'bad' when it is not a number, or null when the cell is empty. */
+function toNumber(raw: string): number | 'bad' | null {
+  if (!raw) return null;
+  const n = Number(raw.replace(/[,\s৳$]/g, ''));
+  return Number.isFinite(n) ? n : 'bad';
+}
 
-export function downloadSampleCsv(): void {
-  const blob = new Blob([`\uFEFF${SAMPLE_CSV}`], { type: 'text/csv;charset=utf-8' });
-  const url = URL.createObjectURL(blob);
+function hintFor(rows: UploadRow[], selected: StoreKey): StoreKey | null {
+  const text = rows.map((r) => `${r.product} ${r.category}`).join(' ').toLowerCase();
+  const scores = (Object.keys(HINTS) as StoreKey[]).map((key) => ({
+    key,
+    hits: HINTS[key].filter((word) => text.includes(word)).length,
+  }));
+  const best = scores.reduce((a, b) => (b.hits > a.hits ? b : a));
+  return best.key !== selected && best.hits >= 2 ? best.key : null;
+}
+
+/** One parser for all three templates. Reads UTF-8 with or without a BOM. */
+export function parseCsv(text: string, selected: StoreKey = 'supershop'): ParseResult {
+  const result: ParseResult = { rows: [], issues: [], total: 0, missing: [], days: 0, hint: null };
+  const clean = text.replace(/^\uFEFF/, '').trim();
+  if (!clean) return result;
+
+  const table = Papa.parse<string[]>(clean, { skipEmptyLines: 'greedy' }).data.filter((row) => Array.isArray(row));
+  const head = (table[0] ?? []).map((h) => String(h ?? '').trim().toLowerCase());
+  const col = {} as Record<Canonical, number>;
+  for (const key of COLUMNS) {
+    const idx = head.findIndex((h) => ALIASES[key].includes(h));
+    if (idx >= 0) col[key] = idx;
+  }
+  result.missing = COLUMNS.filter((key) => col[key] === undefined);
+  if (result.missing.length) return result;
+
+  const data = table.slice(1, MAX_ROWS + 1);
+  result.total = data.length;
+
+  data.forEach((cells, i) => {
+    const rowNo = i + 2; // line 1 is the header
+    const value = (key: Canonical) => String(cells[col[key]] ?? '').trim();
+    const issue = (field: IssueField, code: IssueCode) => result.issues.push({ row: rowNo, field, code });
+    if (!cells.some((c) => String(c ?? '').trim())) return;
+
+    const product = value('product');
+    if (!product) return issue('product', 'missingValue');
+
+    const dateRaw = value('date');
+    const date = normalizeDate(dateRaw);
+    if (!date) return issue('date', dateRaw ? 'badDate' : 'missingValue');
+
+    const read = (field: 'qty' | 'price' | 'cost' | 'stock'): number | null => {
+      const n = toNumber(value(field));
+      if (n === null) {
+        issue(field, 'missingValue');
+        return null;
+      }
+      if (n === 'bad') {
+        issue(field, 'badNumber');
+        return null;
+      }
+      if (n < 0) {
+        issue(field, 'negative');
+        return null;
+      }
+      return n;
+    };
+
+    const qty = read('qty');
+    const price = read('price');
+    const cost = read('cost');
+    const stock = read('stock');
+    if (qty === null || price === null || cost === null || stock === null) return;
+
+    result.rows.push({ row: rowNo, date, product, qty, price, cost, stock, category: value('category') });
+  });
+
+  result.days = new Set(result.rows.map((r) => r.date)).size;
+  result.hint = hintFor(result.rows, selected);
+  return result;
+}
+
+const SAMPLE_FILES: Record<StoreKey, string> = {
+  supershop: '/samples/demandiq-supershop.csv',
+  'online-seller': '/samples/demandiq-online-seller.csv',
+  'small-business': '/samples/demandiq-small-business.csv',
+};
+
+export function sampleUrl(storeType: StoreKey): string {
+  return SAMPLE_FILES[storeType] ?? SAMPLE_FILES.supershop;
+}
+
+export function downloadSampleCsv(storeType: StoreKey): void {
   const a = document.createElement('a');
-  a.href = url;
-  a.download = 'demandiq-sample.csv';
+  a.href = sampleUrl(storeType);
+  a.download = `demandiq-${storeType}.csv`;
+  document.body.appendChild(a);
   a.click();
-  URL.revokeObjectURL(url);
+  a.remove();
 }

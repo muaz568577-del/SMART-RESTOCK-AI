@@ -1,0 +1,149 @@
+/*
+ * Styles for the marketing landing page that comes from demandiq-website.
+ * Everything is scoped to .lnd so the dashboard theme stays the same.
+ */
+
+.lnd {
+  --l-bg: #06070c;
+  --l-text: #f5f6fa;
+  --l-text-2: rgba(245, 246, 250, 0.65);
+  --l-accent-a: #6ea8ff;
+  --l-accent-b: #e8a23d;
+  --l-border: rgba(255, 255, 255, 0.08);
+  position: relative;
+  min-height: 100vh;
+  background-color: var(--l-bg);
+  color: var(--l-text);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  overflow-x: clip;
+}
+
+/* Lenis smooth scroll classes (set on <html> by the library) */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lnd .font-display {
+  font-family: 'Barlow Condensed', sans-serif;
+}
+
+.lnd .headline-hero {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.025em;
+  line-height: 0.9;
+  font-size: clamp(3.35rem, 9.5vw, 9.25rem);
+}
+
+.lnd .headline-section {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 0.92;
+  font-size: clamp(2.75rem, 6.8vw, 6.5rem);
+}
+
+.lnd .headline-sub {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.015em;
+  line-height: 0.95;
+  font-size: clamp(2rem, 4.4vw, 4.25rem);
+}
+
+.lnd .body-copy {
+  color: var(--l-text-2);
+  font-weight: 300;
+  line-height: 1.65;
+  max-width: 50ch;
+  font-size: clamp(1rem, 1.15vw, 1.1875rem);
+}
+
+/* Subtle contrast scrim behind floating text */
+.lnd .text-scrim {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(6, 7, 12, 0.36) 0%,
+    rgba(6, 7, 12, 0.14) 55%,
+    rgba(6, 7, 12, 0) 100%
+  );
+}
+
+/* Transparent glassmorphism surfaces */
+.lnd .glass-box {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.065) 0%,
+    rgba(255, 255, 255, 0.02) 50%,
+    rgba(6, 7, 12, 0.14) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(18px) saturate(135%);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.16),
+    inset 0 -1px 0 0 rgba(255, 255, 255, 0.04),
+    0 20px 48px rgba(0, 0, 0, 0.28);
+}
+
+.lnd .glass-box-interactive {
+  transition:
+    border-color 280ms ease,
+    background 280ms ease,
+    box-shadow 280ms ease,
+    transform 280ms ease;
+}
+
+.lnd .glass-box-interactive:hover {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.095) 0%,
+    rgba(110, 168, 255, 0.05) 55%,
+    rgba(6, 7, 12, 0.16) 100%
+  );
+  border-color: rgba(110, 168, 255, 0.38);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.24),
+    0 24px 56px rgba(0, 0, 0, 0.34);
+}
+
+.lnd .glass-input {
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.lnd .glass-input:focus {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(110, 168, 255, 0.65);
+}
+
+.lnd .hairline-border {
+  border-color: var(--l-border);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lnd .kinetic-word,
+  .lnd .kinetic-line {
+    transform: none !important;
+    clip-path: none !important;
+    opacity: 1 !important;
+  }
+}

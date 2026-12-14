@@ -2,6 +2,7 @@ import { lazy, Suspense } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { AppShell } from './components/AppShell';
 import { ErrorBoundary } from './components/ErrorBoundary';
+import { PageBoundary } from './components/PageBoundary';
 import { GlassCard, Skeleton } from './components/ui';
 
 const Landing = lazy(() => import('./pages/Landing'));
@@ -44,25 +45,27 @@ export function App() {
     <Suspense fallback={<div className="p-6"><PageFallback /></div>}>
       <Routes>
         <Route path="/" element={<Landing />} />
-        <Route path="/supershop" element={<Landing forcedType="supershop" />} />
-        <Route path="/online-seller" element={<Landing forcedType="online-seller" />} />
-        <Route path="/small-business" element={<Landing forcedType="small-business" />} />
+        <Route path="/supershop" element={<Landing />} />
+        <Route path="/online-seller" element={<Landing />} />
+        <Route path="/small-business" element={<Landing />} />
 
         <Route
           path="/app/*"
           element={
             <AppShell>
               <ErrorBoundary>
-                <Routes>
-                  <Route index element={<Overview />} />
-                  <Route path="forecast" element={<Forecast />} />
-                  <Route path="restock" element={<Restock />} />
-                  <Route path="money-at-risk" element={<MoneyAtRisk />} />
-                  <Route path="stock-health" element={<StockHealth />} />
-                  <Route path="events" element={<Events />} />
-                  <Route path="upload" element={<Upload />} />
-                  <Route path="*" element={<Navigate to="/app" replace />} />
-                </Routes>
+                <PageBoundary>
+                  <Routes>
+                    <Route index element={<Overview />} />
+                    <Route path="forecast" element={<Forecast />} />
+                    <Route path="restock" element={<Restock />} />
+                    <Route path="money-at-risk" element={<MoneyAtRisk />} />
+                    <Route path="stock-health" element={<StockHealth />} />
+                    <Route path="events" element={<Events />} />
+                    <Route path="upload" element={<Upload />} />
+                    <Route path="*" element={<Navigate to="/app" replace />} />
+                  </Routes>
+                </PageBoundary>
               </ErrorBoundary>
             </AppShell>
           }

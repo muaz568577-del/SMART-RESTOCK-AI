@@ -39,7 +39,7 @@ export default function Forecast() {
     ? ((metric.baseline_wape - metric.wape) / metric.baseline_wape) * 100
     : null;
   const baselineWins = improvement !== null && improvement < 0;
-  const insufficient = dataset.meta.history_days < 56;
+  const insufficient = (dataset.meta?.history_days ?? 0) < 56;
   const filtered = rows.filter((r) => (lang === 'bn' ? r.product.name_bn : r.product.name).toLowerCase().includes(search.toLowerCase()));
 
   return (
@@ -109,7 +109,7 @@ export default function Forecast() {
           <div className="mt-3 space-y-2 text-[12px]">
             <div className="flex items-center justify-between">
               <span className="text-[var(--muted)]">{t('fc.model')}</span>
-              <span className="tag tag-accent">{metric?.model ?? current.rec.inputs_json.model}</span>
+              <span className="tag tag-accent">{metric?.model ?? current.rec.inputs_json?.model ?? '—'}</span>
             </div>
             <div className="flex items-center justify-between">
               <span className="text-[var(--muted)]">{t('fc.folds')}</span>
@@ -117,7 +117,7 @@ export default function Forecast() {
             </div>
             <div className="flex items-center justify-between">
               <span className="text-[var(--muted)]">{t('fc.daysData')}</span>
-              <span className="num font-medium">{number(dataset.meta.history_days, lang)}</span>
+              <span className="num font-medium">{number(dataset.meta?.history_days ?? 0, lang)}</span>
             </div>
           </div>
           {baselineWins ? (

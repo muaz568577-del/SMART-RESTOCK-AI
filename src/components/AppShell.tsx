@@ -142,7 +142,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             </div>
             {dataset ? (
               <p className="text-[11px] text-[var(--muted)]">
-                {t('app.dataEnds')} {formatDate(dataset.meta.history_end, lang, true)}
+                {t('app.dataEnds')} {formatDate(dataset.meta?.history_end ?? '', lang, true)}
               </p>
             ) : null}
           </div>

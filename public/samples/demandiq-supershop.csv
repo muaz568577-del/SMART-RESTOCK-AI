@@ -1,0 +1,841 @@
+﻿date,product,qty,price,cost,stock,category
+2026-10-05,Miniket Rice 5kg,19,420,380,101,Rice & Grain
+2026-10-05,Soybean Oil 2L,20,375,345,70,Oil & Ghee
+2026-10-05,Fresh Milk 1L,31,95,82,29,Dairy & Eggs
+2026-10-05,Farm Eggs (12 pcs),21,145,128,29,Dairy & Eggs
+2026-10-05,Red Lentil 1kg,10,165,142,70,Rice & Grain
+2026-10-05,Potato 1kg,22,42,33,68,Vegetables
+2026-10-05,Onion 1kg,24,58,47,61,Vegetables
+2026-10-05,Tea Leaf 400g,12,245,210,33,Beverages
+2026-10-05,Biscuit Family Pack,20,90,72,50,Snacks
+2026-10-05,Detergent Powder 1kg,13,185,158,42,Household
+2026-10-05,Chilli Powder 200g,7,110,92,33,Spices
+2026-10-05,Instant Noodles Pack,23,32,26,77,Snacks
+2026-10-06,Miniket Rice 5kg,29,420,380,72,Rice & Grain
+2026-10-06,Soybean Oil 2L,20,375,345,50,Oil & Ghee
+2026-10-06,Fresh Milk 1L,29,95,82,96,Dairy & Eggs
+2026-10-06,Farm Eggs (12 pcs),16,145,128,93,Dairy & Eggs
+2026-10-06,Red Lentil 1kg,10,165,142,60,Rice & Grain
+2026-10-06,Potato 1kg,29,42,33,39,Vegetables
+2026-10-06,Onion 1kg,32,58,47,179,Vegetables
+2026-10-06,Tea Leaf 400g,12,245,210,21,Beverages
+2026-10-06,Biscuit Family Pack,15,90,72,35,Snacks
+2026-10-06,Detergent Powder 1kg,12,185,158,30,Household
+2026-10-06,Chilli Powder 200g,7,110,92,26,Spices
+2026-10-06,Instant Noodles Pack,21,32,26,56,Snacks
+2026-10-07,Miniket Rice 5kg,28,420,380,44,Rice & Grain
+2026-10-07,Soybean Oil 2L,18,375,345,32,Oil & Ghee
+2026-10-07,Fresh Milk 1L,24,95,82,72,Dairy & Eggs
+2026-10-07,Farm Eggs (12 pcs),18,145,128,75,Dairy & Eggs
+2026-10-07,Red Lentil 1kg,12,165,142,48,Rice & Grain
+2026-10-07,Potato 1kg,35,42,33,154,Vegetables
+2026-10-07,Onion 1kg,28,58,47,151,Vegetables
+2026-10-07,Tea Leaf 400g,8,245,210,73,Beverages
+2026-10-07,Biscuit Family Pack,15,90,72,116,Snacks
+2026-10-07,Detergent Powder 1kg,10,185,158,92,Household
+2026-10-07,Chilli Powder 200g,5,110,92,21,Spices
+2026-10-07,Instant Noodles Pack,23,32,26,177,Snacks
+2026-10-08,Miniket Rice 5kg,23,420,380,221,Rice & Grain
+2026-10-08,Soybean Oil 2L,11,375,345,141,Oil & Ghee
+2026-10-08,Fresh Milk 1L,21,95,82,51,Dairy & Eggs
+2026-10-08,Farm Eggs (12 pcs),19,145,128,56,Dairy & Eggs
+2026-10-08,Red Lentil 1kg,15,165,142,33,Rice & Grain
+2026-10-08,Potato 1kg,37,42,33,117,Vegetables
+2026-10-08,Onion 1kg,26,58,47,125,Vegetables
+2026-10-08,Tea Leaf 400g,9,245,210,64,Beverages
+2026-10-08,Biscuit Family Pack,16,90,72,100,Snacks
+2026-10-08,Detergent Powder 1kg,10,185,158,82,Household
+2026-10-08,Chilli Powder 200g,7,110,92,74,Spices
+2026-10-08,Instant Noodles Pack,31,32,26,146,Snacks
+2026-10-09,Miniket Rice 5kg,29,420,380,192,Rice & Grain
+2026-10-09,Soybean Oil 2L,15,375,345,126,Oil & Ghee
+2026-10-09,Fresh Milk 1L,28,95,82,119,Dairy & Eggs
+2026-10-09,Farm Eggs (12 pcs),25,145,128,31,Dairy & Eggs
+2026-10-09,Red Lentil 1kg,18,165,142,115,Rice & Grain
+2026-10-09,Potato 1kg,46,42,33,71,Vegetables
+2026-10-09,Onion 1kg,31,58,47,94,Vegetables
+2026-10-09,Tea Leaf 400g,11,245,210,53,Beverages
+2026-10-09,Biscuit Family Pack,17,90,72,83,Snacks
+2026-10-09,Detergent Powder 1kg,14,185,158,68,Household
+2026-10-09,Chilli Powder 200g,12,110,92,62,Spices
+2026-10-09,Instant Noodles Pack,39,32,26,107,Snacks
+2026-10-10,Miniket Rice 5kg,27,420,380,165,Rice & Grain
+2026-10-10,Soybean Oil 2L,16,375,345,110,Oil & Ghee
+2026-10-10,Fresh Milk 1L,32,95,82,87,Dairy & Eggs
+2026-10-10,Farm Eggs (12 pcs),24,145,128,87,Dairy & Eggs
+2026-10-10,Red Lentil 1kg,16,165,142,99,Rice & Grain
+2026-10-10,Potato 1kg,39,42,33,32,Vegetables
+2026-10-10,Onion 1kg,27,58,47,67,Vegetables
+2026-10-10,Tea Leaf 400g,11,245,210,42,Beverages
+2026-10-10,Biscuit Family Pack,18,90,72,65,Snacks
+2026-10-10,Detergent Powder 1kg,16,185,158,52,Household
+2026-10-10,Chilli Powder 200g,10,110,92,52,Spices
+2026-10-10,Instant Noodles Pack,31,32,26,76,Snacks
+2026-10-11,Miniket Rice 5kg,20,420,380,145,Rice & Grain
+2026-10-11,Soybean Oil 2L,17,375,345,93,Oil & Ghee
+2026-10-11,Fresh Milk 1L,27,95,82,60,Dairy & Eggs
+2026-10-11,Farm Eggs (12 pcs),24,145,128,63,Dairy & Eggs
+2026-10-11,Red Lentil 1kg,12,165,142,87,Rice & Grain
+2026-10-11,Potato 1kg,27,42,33,155,Vegetables
+2026-10-11,Onion 1kg,26,58,47,41,Vegetables
+2026-10-11,Tea Leaf 400g,10,245,210,32,Beverages
+2026-10-11,Biscuit Family Pack,19,90,72,46,Snacks
+2026-10-11,Detergent Powder 1kg,12,185,158,40,Household
+2026-10-11,Chilli Powder 200g,8,110,92,44,Spices
+2026-10-11,Instant Noodles Pack,21,32,26,55,Snacks
+2026-10-12,Miniket Rice 5kg,24,420,380,121,Rice & Grain
+2026-10-12,Soybean Oil 2L,15,375,345,78,Oil & Ghee
+2026-10-12,Fresh Milk 1L,33,95,82,27,Dairy & Eggs
+2026-10-12,Farm Eggs (12 pcs),21,145,128,42,Dairy & Eggs
+2026-10-12,Red Lentil 1kg,8,165,142,79,Rice & Grain
+2026-10-12,Potato 1kg,21,42,33,134,Vegetables
+2026-10-12,Onion 1kg,25,58,47,166,Vegetables
+2026-10-12,Tea Leaf 400g,12,245,210,20,Beverages
+2026-10-12,Biscuit Family Pack,22,90,72,120,Snacks
+2026-10-12,Detergent Powder 1kg,12,185,158,28,Household
+2026-10-12,Chilli Powder 200g,7,110,92,37,Spices
+2026-10-12,Instant Noodles Pack,22,32,26,177,Snacks
+2026-10-13,Miniket Rice 5kg,26,420,380,95,Rice & Grain
+2026-10-13,Soybean Oil 2L,19,375,345,59,Oil & Ghee
+2026-10-13,Fresh Milk 1L,27,95,82,96,Dairy & Eggs
+2026-10-13,Farm Eggs (12 pcs),19,145,128,23,Dairy & Eggs
+2026-10-13,Red Lentil 1kg,9,165,142,70,Rice & Grain
+2026-10-13,Potato 1kg,28,42,33,106,Vegetables
+2026-10-13,Onion 1kg,32,58,47,134,Vegetables
+2026-10-13,Tea Leaf 400g,11,245,210,69,Beverages
+2026-10-13,Biscuit Family Pack,15,90,72,105,Snacks
+2026-10-13,Detergent Powder 1kg,10,185,158,90,Household
+2026-10-13,Chilli Powder 200g,6,110,92,31,Spices
+2026-10-13,Instant Noodles Pack,18,32,26,159,Snacks
+2026-10-14,Miniket Rice 5kg,28,420,380,67,Rice & Grain
+2026-10-14,Soybean Oil 2L,14,375,345,45,Oil & Ghee
+2026-10-14,Fresh Milk 1L,21,95,82,75,Dairy & Eggs
+2026-10-14,Farm Eggs (12 pcs),18,145,128,85,Dairy & Eggs
+2026-10-14,Red Lentil 1kg,9,165,142,61,Rice & Grain
+2026-10-14,Potato 1kg,35,42,33,71,Vegetables
+2026-10-14,Onion 1kg,31,58,47,103,Vegetables
+2026-10-14,Tea Leaf 400g,8,245,210,61,Beverages
+2026-10-14,Biscuit Family Pack,13,90,72,92,Snacks
+2026-10-14,Detergent Powder 1kg,9,185,158,81,Household
+2026-10-14,Chilli Powder 200g,7,110,92,24,Spices
+2026-10-14,Instant Noodles Pack,21,32,26,138,Snacks
+2026-10-15,Miniket Rice 5kg,25,420,380,42,Rice & Grain
+2026-10-15,Soybean Oil 2L,15,375,345,150,Oil & Ghee
+2026-10-15,Fresh Milk 1L,18,95,82,57,Dairy & Eggs
+2026-10-15,Farm Eggs (12 pcs),13,145,128,72,Dairy & Eggs
+2026-10-15,Red Lentil 1kg,13,165,142,48,Rice & Grain
+2026-10-15,Potato 1kg,40,42,33,31,Vegetables
+2026-10-15,Onion 1kg,27,58,47,76,Vegetables
+2026-10-15,Tea Leaf 400g,10,245,210,51,Beverages
+2026-10-15,Biscuit Family Pack,14,90,72,78,Snacks
+2026-10-15,Detergent Powder 1kg,8,185,158,73,Household
+2026-10-15,Chilli Powder 200g,6,110,92,18,Spices
+2026-10-15,Instant Noodles Pack,27,32,26,111,Snacks
+2026-10-16,Miniket Rice 5kg,29,420,380,213,Rice & Grain
+2026-10-16,Soybean Oil 2L,13,375,345,137,Oil & Ghee
+2026-10-16,Fresh Milk 1L,32,95,82,121,Dairy & Eggs
+2026-10-16,Farm Eggs (12 pcs),27,145,128,45,Dairy & Eggs
+2026-10-16,Red Lentil 1kg,21,165,142,27,Rice & Grain
+2026-10-16,Potato 1kg,31,42,33,150,Vegetables
+2026-10-16,Onion 1kg,36,58,47,40,Vegetables
+2026-10-16,Tea Leaf 400g,9,245,210,42,Beverages
+2026-10-16,Biscuit Family Pack,18,90,72,60,Snacks
+2026-10-16,Detergent Powder 1kg,16,185,158,57,Household
+2026-10-16,Chilli Powder 200g,10,110,92,68,Spices
+2026-10-16,Instant Noodles Pack,40,32,26,71,Snacks
+2026-10-17,Miniket Rice 5kg,25,420,380,188,Rice & Grain
+2026-10-17,Soybean Oil 2L,20,375,345,117,Oil & Ghee
+2026-10-17,Fresh Milk 1L,32,95,82,89,Dairy & Eggs
+2026-10-17,Farm Eggs (12 pcs),26,145,128,99,Dairy & Eggs
+2026-10-17,Red Lentil 1kg,15,165,142,112,Rice & Grain
+2026-10-17,Potato 1kg,36,42,33,114,Vegetables
+2026-10-17,Onion 1kg,29,58,47,161,Vegetables
+2026-10-17,Tea Leaf 400g,10,245,210,32,Beverages
+2026-10-17,Biscuit Family Pack,22,90,72,38,Snacks
+2026-10-17,Detergent Powder 1kg,15,185,158,42,Household
+2026-10-17,Chilli Powder 200g,10,110,92,58,Spices
+2026-10-17,Instant Noodles Pack,33,32,26,38,Snacks
+2026-10-18,Miniket Rice 5kg,16,420,380,172,Rice & Grain
+2026-10-18,Soybean Oil 2L,14,375,345,103,Oil & Ghee
+2026-10-18,Fresh Milk 1L,26,95,82,63,Dairy & Eggs
+2026-10-18,Farm Eggs (12 pcs),20,145,128,79,Dairy & Eggs
+2026-10-18,Red Lentil 1kg,14,165,142,98,Rice & Grain
+2026-10-18,Potato 1kg,25,42,33,89,Vegetables
+2026-10-18,Onion 1kg,22,58,47,139,Vegetables
+2026-10-18,Tea Leaf 400g,10,245,210,22,Beverages
+2026-10-18,Biscuit Family Pack,18,90,72,116,Snacks
+2026-10-18,Detergent Powder 1kg,12,185,158,30,Household
+2026-10-18,Chilli Powder 200g,7,110,92,51,Spices
+2026-10-18,Instant Noodles Pack,19,32,26,163,Snacks
+2026-10-19,Miniket Rice 5kg,20,420,380,152,Rice & Grain
+2026-10-19,Soybean Oil 2L,18,375,345,85,Oil & Ghee
+2026-10-19,Fresh Milk 1L,27,95,82,36,Dairy & Eggs
+2026-10-19,Farm Eggs (12 pcs),18,145,128,61,Dairy & Eggs
+2026-10-19,Red Lentil 1kg,12,165,142,86,Rice & Grain
+2026-10-19,Potato 1kg,23,42,33,66,Vegetables
+2026-10-19,Onion 1kg,24,58,47,115,Vegetables
+2026-10-19,Tea Leaf 400g,9,245,210,73,Beverages
+2026-10-19,Biscuit Family Pack,19,90,72,97,Snacks
+2026-10-19,Detergent Powder 1kg,13,185,158,89,Household
+2026-10-19,Chilli Powder 200g,6,110,92,45,Spices
+2026-10-19,Instant Noodles Pack,23,32,26,140,Snacks
+2026-10-20,Miniket Rice 5kg,29,420,380,123,Rice & Grain
+2026-10-20,Soybean Oil 2L,18,375,345,67,Oil & Ghee
+2026-10-20,Fresh Milk 1L,29,95,82,103,Dairy & Eggs
+2026-10-20,Farm Eggs (12 pcs),18,145,128,43,Dairy & Eggs
+2026-10-20,Red Lentil 1kg,12,165,142,74,Rice & Grain
+2026-10-20,Potato 1kg,26,42,33,40,Vegetables
+2026-10-20,Onion 1kg,27,58,47,88,Vegetables
+2026-10-20,Tea Leaf 400g,12,245,210,61,Beverages
+2026-10-20,Biscuit Family Pack,17,90,72,80,Snacks
+2026-10-20,Detergent Powder 1kg,8,185,158,81,Household
+2026-10-20,Chilli Powder 200g,5,110,92,40,Spices
+2026-10-20,Instant Noodles Pack,18,32,26,122,Snacks
+2026-10-21,Miniket Rice 5kg,27,420,380,96,Rice & Grain
+2026-10-21,Soybean Oil 2L,15,375,345,52,Oil & Ghee
+2026-10-21,Fresh Milk 1L,27,95,82,76,Dairy & Eggs
+2026-10-21,Farm Eggs (12 pcs),18,145,128,25,Dairy & Eggs
+2026-10-21,Red Lentil 1kg,9,165,142,65,Rice & Grain
+2026-10-21,Potato 1kg,30,42,33,160,Vegetables
+2026-10-21,Onion 1kg,30,58,47,58,Vegetables
+2026-10-21,Tea Leaf 400g,9,245,210,52,Beverages
+2026-10-21,Biscuit Family Pack,13,90,72,67,Snacks
+2026-10-21,Detergent Powder 1kg,10,185,158,71,Household
+2026-10-21,Chilli Powder 200g,7,110,92,33,Spices
+2026-10-21,Instant Noodles Pack,22,32,26,100,Snacks
+2026-10-22,Miniket Rice 5kg,26,420,380,70,Rice & Grain
+2026-10-22,Soybean Oil 2L,16,375,345,36,Oil & Ghee
+2026-10-22,Fresh Milk 1L,25,95,82,51,Dairy & Eggs
+2026-10-22,Farm Eggs (12 pcs),14,145,128,91,Dairy & Eggs
+2026-10-22,Red Lentil 1kg,13,165,142,52,Rice & Grain
+2026-10-22,Potato 1kg,39,42,33,121,Vegetables
+2026-10-22,Onion 1kg,34,58,47,174,Vegetables
+2026-10-22,Tea Leaf 400g,7,245,210,45,Beverages
+2026-10-22,Biscuit Family Pack,16,90,72,51,Snacks
+2026-10-22,Detergent Powder 1kg,8,185,158,63,Household
+2026-10-22,Chilli Powder 200g,6,110,92,27,Spices
+2026-10-22,Instant Noodles Pack,32,32,26,68,Snacks
+2026-10-23,Miniket Rice 5kg,28,420,380,42,Rice & Grain
+2026-10-23,Soybean Oil 2L,17,375,345,139,Oil & Ghee
+2026-10-23,Fresh Milk 1L,29,95,82,118,Dairy & Eggs
+2026-10-23,Farm Eggs (12 pcs),23,145,128,68,Dairy & Eggs
+2026-10-23,Red Lentil 1kg,20,165,142,32,Rice & Grain
+2026-10-23,Potato 1kg,46,42,33,75,Vegetables
+2026-10-23,Onion 1kg,31,58,47,143,Vegetables
+2026-10-23,Tea Leaf 400g,9,245,210,36,Beverages
+2026-10-23,Biscuit Family Pack,17,90,72,34,Snacks
+2026-10-23,Detergent Powder 1kg,14,185,158,49,Household
+2026-10-23,Chilli Powder 200g,11,110,92,16,Spices
+2026-10-23,Instant Noodles Pack,32,32,26,36,Snacks
+2026-10-24,Miniket Rice 5kg,27,420,380,215,Rice & Grain
+2026-10-24,Soybean Oil 2L,19,375,345,120,Oil & Ghee
+2026-10-24,Fresh Milk 1L,35,95,82,83,Dairy & Eggs
+2026-10-24,Farm Eggs (12 pcs),24,145,128,44,Dairy & Eggs
+2026-10-24,Red Lentil 1kg,17,165,142,115,Rice & Grain
+2026-10-24,Potato 1kg,34,42,33,41,Vegetables
+2026-10-24,Onion 1kg,26,58,47,117,Vegetables
+2026-10-24,Tea Leaf 400g,10,245,210,26,Beverages
+2026-10-24,Biscuit Family Pack,18,90,72,112,Snacks
+2026-10-24,Detergent Powder 1kg,15,185,158,34,Household
+2026-10-24,Chilli Powder 200g,10,110,92,66,Spices
+2026-10-24,Instant Noodles Pack,32,32,26,148,Snacks
+2026-10-25,Miniket Rice 5kg,21,420,380,194,Rice & Grain
+2026-10-25,Soybean Oil 2L,18,375,345,102,Oil & Ghee
+2026-10-25,Fresh Milk 1L,28,95,82,55,Dairy & Eggs
+2026-10-25,Farm Eggs (12 pcs),23,145,128,21,Dairy & Eggs
+2026-10-25,Red Lentil 1kg,13,165,142,102,Rice & Grain
+2026-10-25,Potato 1kg,30,42,33,161,Vegetables
+2026-10-25,Onion 1kg,25,58,47,92,Vegetables
+2026-10-25,Tea Leaf 400g,8,245,210,18,Beverages
+2026-10-25,Biscuit Family Pack,19,90,72,93,Snacks
+2026-10-25,Detergent Powder 1kg,14,185,158,92,Household
+2026-10-25,Chilli Powder 200g,7,110,92,59,Spices
+2026-10-25,Instant Noodles Pack,24,32,26,124,Snacks
+2026-10-26,Miniket Rice 5kg,25,420,380,169,Rice & Grain
+2026-10-26,Soybean Oil 2L,16,375,345,86,Oil & Ghee
+2026-10-26,Fresh Milk 1L,34,95,82,117,Dairy & Eggs
+2026-10-26,Farm Eggs (12 pcs),19,145,128,82,Dairy & Eggs
+2026-10-26,Red Lentil 1kg,8,165,142,94,Rice & Grain
+2026-10-26,Potato 1kg,21,42,33,140,Vegetables
+2026-10-26,Onion 1kg,26,58,47,66,Vegetables
+2026-10-26,Tea Leaf 400g,10,245,210,68,Beverages
+2026-10-26,Biscuit Family Pack,21,90,72,72,Snacks
+2026-10-26,Detergent Powder 1kg,14,185,158,78,Household
+2026-10-26,Chilli Powder 200g,6,110,92,53,Spices
+2026-10-26,Instant Noodles Pack,17,32,26,107,Snacks
+2026-10-27,Miniket Rice 5kg,28,420,380,141,Rice & Grain
+2026-10-27,Soybean Oil 2L,16,375,345,70,Oil & Ghee
+2026-10-27,Fresh Milk 1L,27,95,82,90,Dairy & Eggs
+2026-10-27,Farm Eggs (12 pcs),19,145,128,63,Dairy & Eggs
+2026-10-27,Red Lentil 1kg,10,165,142,84,Rice & Grain
+2026-10-27,Potato 1kg,25,42,33,115,Vegetables
+2026-10-27,Onion 1kg,33,58,47,33,Vegetables
+2026-10-27,Tea Leaf 400g,9,245,210,59,Beverages
+2026-10-27,Biscuit Family Pack,20,90,72,52,Snacks
+2026-10-27,Detergent Powder 1kg,9,185,158,69,Household
+2026-10-27,Chilli Powder 200g,7,110,92,46,Spices
+2026-10-27,Instant Noodles Pack,20,32,26,87,Snacks
+2026-10-28,Miniket Rice 5kg,23,420,380,118,Rice & Grain
+2026-10-28,Soybean Oil 2L,17,375,345,53,Oil & Ghee
+2026-10-28,Fresh Milk 1L,22,95,82,68,Dairy & Eggs
+2026-10-28,Farm Eggs (12 pcs),12,145,128,51,Dairy & Eggs
+2026-10-28,Red Lentil 1kg,12,165,142,72,Rice & Grain
+2026-10-28,Potato 1kg,34,42,33,81,Vegetables
+2026-10-28,Onion 1kg,33,58,47,150,Vegetables
+2026-10-28,Tea Leaf 400g,9,245,210,50,Beverages
+2026-10-28,Biscuit Family Pack,14,90,72,38,Snacks
+2026-10-28,Detergent Powder 1kg,8,185,158,61,Household
+2026-10-28,Chilli Powder 200g,6,110,92,40,Spices
+2026-10-28,Instant Noodles Pack,28,32,26,59,Snacks
+2026-10-29,Miniket Rice 5kg,22,420,380,96,Rice & Grain
+2026-10-29,Soybean Oil 2L,12,375,345,41,Oil & Ghee
+2026-10-29,Fresh Milk 1L,24,95,82,44,Dairy & Eggs
+2026-10-29,Farm Eggs (12 pcs),14,145,128,37,Dairy & Eggs
+2026-10-29,Red Lentil 1kg,13,165,142,59,Rice & Grain
+2026-10-29,Potato 1kg,32,42,33,49,Vegetables
+2026-10-29,Onion 1kg,34,58,47,116,Vegetables
+2026-10-29,Tea Leaf 400g,8,245,210,42,Beverages
+2026-10-29,Biscuit Family Pack,12,90,72,26,Snacks
+2026-10-29,Detergent Powder 1kg,10,185,158,51,Household
+2026-10-29,Chilli Powder 200g,6,110,92,34,Spices
+2026-10-29,Instant Noodles Pack,28,32,26,175,Snacks
+2026-10-30,Miniket Rice 5kg,29,420,380,67,Rice & Grain
+2026-10-30,Soybean Oil 2L,14,375,345,147,Oil & Ghee
+2026-10-30,Fresh Milk 1L,27,95,82,113,Dairy & Eggs
+2026-10-30,Farm Eggs (12 pcs),28,145,128,89,Dairy & Eggs
+2026-10-30,Red Lentil 1kg,19,165,142,40,Rice & Grain
+2026-10-30,Potato 1kg,40,42,33,159,Vegetables
+2026-10-30,Onion 1kg,32,58,47,84,Vegetables
+2026-10-30,Tea Leaf 400g,9,245,210,33,Beverages
+2026-10-30,Biscuit Family Pack,17,90,72,105,Snacks
+2026-10-30,Detergent Powder 1kg,13,185,158,38,Household
+2026-10-30,Chilli Powder 200g,10,110,92,24,Spices
+2026-10-30,Instant Noodles Pack,33,32,26,142,Snacks
+2026-10-31,Miniket Rice 5kg,27,420,380,240,Rice & Grain
+2026-10-31,Soybean Oil 2L,18,375,345,129,Oil & Ghee
+2026-10-31,Fresh Milk 1L,31,95,82,82,Dairy & Eggs
+2026-10-31,Farm Eggs (12 pcs),25,145,128,64,Dairy & Eggs
+2026-10-31,Red Lentil 1kg,16,165,142,124,Rice & Grain
+2026-10-31,Potato 1kg,37,42,33,122,Vegetables
+2026-10-31,Onion 1kg,29,58,47,55,Vegetables
+2026-10-31,Tea Leaf 400g,10,245,210,23,Beverages
+2026-10-31,Biscuit Family Pack,23,90,72,82,Snacks
+2026-10-31,Detergent Powder 1kg,16,185,158,22,Household
+2026-10-31,Chilli Powder 200g,11,110,92,73,Spices
+2026-10-31,Instant Noodles Pack,32,32,26,110,Snacks
+2026-11-01,Miniket Rice 5kg,15,420,380,225,Rice & Grain
+2026-11-01,Soybean Oil 2L,14,375,345,115,Oil & Ghee
+2026-11-01,Fresh Milk 1L,33,95,82,49,Dairy & Eggs
+2026-11-01,Farm Eggs (12 pcs),20,145,128,44,Dairy & Eggs
+2026-11-01,Red Lentil 1kg,10,165,142,114,Rice & Grain
+2026-11-01,Potato 1kg,27,42,33,95,Vegetables
+2026-11-01,Onion 1kg,27,58,47,178,Vegetables
+2026-11-01,Tea Leaf 400g,8,245,210,75,Beverages
+2026-11-01,Biscuit Family Pack,17,90,72,65,Snacks
+2026-11-01,Detergent Powder 1kg,11,185,158,83,Household
+2026-11-01,Chilli Powder 200g,7,110,92,66,Spices
+2026-11-01,Instant Noodles Pack,22,32,26,88,Snacks
+2026-11-02,Miniket Rice 5kg,24,420,380,201,Rice & Grain
+2026-11-02,Soybean Oil 2L,15,375,345,100,Oil & Ghee
+2026-11-02,Fresh Milk 1L,34,95,82,111,Dairy & Eggs
+2026-11-02,Farm Eggs (12 pcs),20,145,128,24,Dairy & Eggs
+2026-11-02,Red Lentil 1kg,11,165,142,103,Rice & Grain
+2026-11-02,Potato 1kg,24,42,33,71,Vegetables
+2026-11-02,Onion 1kg,28,58,47,150,Vegetables
+2026-11-02,Tea Leaf 400g,10,245,210,65,Beverages
+2026-11-02,Biscuit Family Pack,21,90,72,44,Snacks
+2026-11-02,Detergent Powder 1kg,13,185,158,70,Household
+2026-11-02,Chilli Powder 200g,7,110,92,59,Spices
+2026-11-02,Instant Noodles Pack,22,32,26,66,Snacks
+2026-11-03,Miniket Rice 5kg,28,420,380,173,Rice & Grain
+2026-11-03,Soybean Oil 2L,19,375,345,81,Oil & Ghee
+2026-11-03,Fresh Milk 1L,25,95,82,86,Dairy & Eggs
+2026-11-03,Farm Eggs (12 pcs),15,145,128,89,Dairy & Eggs
+2026-11-03,Red Lentil 1kg,10,165,142,93,Rice & Grain
+2026-11-03,Potato 1kg,27,42,33,44,Vegetables
+2026-11-03,Onion 1kg,28,58,47,122,Vegetables
+2026-11-03,Tea Leaf 400g,9,245,210,56,Beverages
+2026-11-03,Biscuit Family Pack,18,90,72,26,Snacks
+2026-11-03,Detergent Powder 1kg,9,185,158,61,Household
+2026-11-03,Chilli Powder 200g,5,110,92,54,Spices
+2026-11-03,Instant Noodles Pack,23,32,26,43,Snacks
+2026-11-04,Miniket Rice 5kg,28,420,380,145,Rice & Grain
+2026-11-04,Soybean Oil 2L,19,375,345,62,Oil & Ghee
+2026-11-04,Fresh Milk 1L,22,95,82,64,Dairy & Eggs
+2026-11-04,Farm Eggs (12 pcs),12,145,128,77,Dairy & Eggs
+2026-11-04,Red Lentil 1kg,9,165,142,84,Rice & Grain
+2026-11-04,Potato 1kg,31,42,33,163,Vegetables
+2026-11-04,Onion 1kg,32,58,47,90,Vegetables
+2026-11-04,Tea Leaf 400g,10,245,210,46,Beverages
+2026-11-04,Biscuit Family Pack,15,90,72,107,Snacks
+2026-11-04,Detergent Powder 1kg,10,185,158,51,Household
+2026-11-04,Chilli Powder 200g,5,110,92,49,Spices
+2026-11-04,Instant Noodles Pack,28,32,26,159,Snacks
+2026-11-05,Miniket Rice 5kg,27,420,380,118,Rice & Grain
+2026-11-05,Soybean Oil 2L,15,375,345,47,Oil & Ghee
+2026-11-05,Fresh Milk 1L,19,95,82,45,Dairy & Eggs
+2026-11-05,Farm Eggs (12 pcs),13,145,128,64,Dairy & Eggs
+2026-11-05,Red Lentil 1kg,15,165,142,69,Rice & Grain
+2026-11-05,Potato 1kg,40,42,33,123,Vegetables
+2026-11-05,Onion 1kg,27,58,47,63,Vegetables
+2026-11-05,Tea Leaf 400g,7,245,210,39,Beverages
+2026-11-05,Biscuit Family Pack,12,90,72,95,Snacks
+2026-11-05,Detergent Powder 1kg,10,185,158,41,Household
+2026-11-05,Chilli Powder 200g,7,110,92,42,Spices
+2026-11-05,Instant Noodles Pack,26,32,26,133,Snacks
+2026-11-06,Miniket Rice 5kg,26,420,380,92,Rice & Grain
+2026-11-06,Soybean Oil 2L,16,375,345,31,Oil & Ghee
+2026-11-06,Fresh Milk 1L,33,95,82,108,Dairy & Eggs
+2026-11-06,Farm Eggs (12 pcs),23,145,128,41,Dairy & Eggs
+2026-11-06,Red Lentil 1kg,20,165,142,49,Rice & Grain
+2026-11-06,Potato 1kg,48,42,33,75,Vegetables
+2026-11-06,Onion 1kg,37,58,47,176,Vegetables
+2026-11-06,Tea Leaf 400g,11,245,210,28,Beverages
+2026-11-06,Biscuit Family Pack,15,90,72,80,Snacks
+2026-11-06,Detergent Powder 1kg,14,185,158,27,Household
+2026-11-06,Chilli Powder 200g,9,110,92,33,Spices
+2026-11-06,Instant Noodles Pack,37,32,26,96,Snacks
+2026-11-07,Miniket Rice 5kg,27,420,380,65,Rice & Grain
+2026-11-07,Soybean Oil 2L,15,375,345,136,Oil & Ghee
+2026-11-07,Fresh Milk 1L,33,95,82,75,Dairy & Eggs
+2026-11-07,Farm Eggs (12 pcs),29,145,128,92,Dairy & Eggs
+2026-11-07,Red Lentil 1kg,18,165,142,31,Rice & Grain
+2026-11-07,Potato 1kg,37,42,33,38,Vegetables
+2026-11-07,Onion 1kg,33,58,47,143,Vegetables
+2026-11-07,Tea Leaf 400g,8,245,210,20,Beverages
+2026-11-07,Biscuit Family Pack,23,90,72,57,Snacks
+2026-11-07,Detergent Powder 1kg,16,185,158,83,Household
+2026-11-07,Chilli Powder 200g,10,110,92,23,Spices
+2026-11-07,Instant Noodles Pack,31,32,26,65,Snacks
+2026-11-08,Miniket Rice 5kg,22,420,380,43,Rice & Grain
+2026-11-08,Soybean Oil 2L,13,375,345,123,Oil & Ghee
+2026-11-08,Fresh Milk 1L,29,95,82,46,Dairy & Eggs
+2026-11-08,Farm Eggs (12 pcs),20,145,128,72,Dairy & Eggs
+2026-11-08,Red Lentil 1kg,10,165,142,121,Rice & Grain
+2026-11-08,Potato 1kg,25,42,33,163,Vegetables
+2026-11-08,Onion 1kg,22,58,47,121,Vegetables
+2026-11-08,Tea Leaf 400g,7,245,210,73,Beverages
+2026-11-08,Biscuit Family Pack,19,90,72,38,Snacks
+2026-11-08,Detergent Powder 1kg,15,185,158,68,Household
+2026-11-08,Chilli Powder 200g,9,110,92,74,Spices
+2026-11-08,Instant Noodles Pack,21,32,26,44,Snacks
+2026-11-09,Miniket Rice 5kg,26,420,380,217,Rice & Grain
+2026-11-09,Soybean Oil 2L,18,375,345,105,Oil & Ghee
+2026-11-09,Fresh Milk 1L,30,95,82,112,Dairy & Eggs
+2026-11-09,Farm Eggs (12 pcs),22,145,128,50,Dairy & Eggs
+2026-11-09,Red Lentil 1kg,12,165,142,109,Rice & Grain
+2026-11-09,Potato 1kg,25,42,33,138,Vegetables
+2026-11-09,Onion 1kg,24,58,47,97,Vegetables
+2026-11-09,Tea Leaf 400g,8,245,210,65,Beverages
+2026-11-09,Biscuit Family Pack,20,90,72,114,Snacks
+2026-11-09,Detergent Powder 1kg,13,185,158,55,Household
+2026-11-09,Chilli Powder 200g,7,110,92,67,Spices
+2026-11-09,Instant Noodles Pack,16,32,26,172,Snacks
+2026-11-10,Miniket Rice 5kg,24,420,380,193,Rice & Grain
+2026-11-10,Soybean Oil 2L,18,375,345,87,Oil & Ghee
+2026-11-10,Fresh Milk 1L,29,95,82,83,Dairy & Eggs
+2026-11-10,Farm Eggs (12 pcs),18,145,128,32,Dairy & Eggs
+2026-11-10,Red Lentil 1kg,10,165,142,99,Rice & Grain
+2026-11-10,Potato 1kg,29,42,33,109,Vegetables
+2026-11-10,Onion 1kg,31,58,47,66,Vegetables
+2026-11-10,Tea Leaf 400g,9,245,210,56,Beverages
+2026-11-10,Biscuit Family Pack,15,90,72,99,Snacks
+2026-11-10,Detergent Powder 1kg,9,185,158,46,Household
+2026-11-10,Chilli Powder 200g,7,110,92,60,Spices
+2026-11-10,Instant Noodles Pack,22,32,26,150,Snacks
+2026-11-11,Miniket Rice 5kg,27,420,380,166,Rice & Grain
+2026-11-11,Soybean Oil 2L,13,375,345,74,Oil & Ghee
+2026-11-11,Fresh Milk 1L,23,95,82,60,Dairy & Eggs
+2026-11-11,Farm Eggs (12 pcs),13,145,128,99,Dairy & Eggs
+2026-11-11,Red Lentil 1kg,9,165,142,90,Rice & Grain
+2026-11-11,Potato 1kg,36,42,33,73,Vegetables
+2026-11-11,Onion 1kg,30,58,47,36,Vegetables
+2026-11-11,Tea Leaf 400g,9,245,210,47,Beverages
+2026-11-11,Biscuit Family Pack,17,90,72,82,Snacks
+2026-11-11,Detergent Powder 1kg,8,185,158,38,Household
+2026-11-11,Chilli Powder 200g,7,110,92,53,Spices
+2026-11-11,Instant Noodles Pack,27,32,26,123,Snacks
+2026-11-12,Miniket Rice 5kg,25,420,380,141,Rice & Grain
+2026-11-12,Soybean Oil 2L,16,375,345,58,Oil & Ghee
+2026-11-12,Fresh Milk 1L,20,95,82,40,Dairy & Eggs
+2026-11-12,Farm Eggs (12 pcs),19,145,128,80,Dairy & Eggs
+2026-11-12,Red Lentil 1kg,15,165,142,75,Rice & Grain
+2026-11-12,Potato 1kg,33,42,33,40,Vegetables
+2026-11-12,Onion 1kg,27,58,47,159,Vegetables
+2026-11-12,Tea Leaf 400g,10,245,210,37,Beverages
+2026-11-12,Biscuit Family Pack,12,90,72,70,Snacks
+2026-11-12,Detergent Powder 1kg,8,185,158,30,Household
+2026-11-12,Chilli Powder 200g,8,110,92,45,Spices
+2026-11-12,Instant Noodles Pack,29,32,26,94,Snacks
+2026-11-13,Miniket Rice 5kg,23,420,380,118,Rice & Grain
+2026-11-13,Soybean Oil 2L,16,375,345,42,Oil & Ghee
+2026-11-13,Fresh Milk 1L,28,95,82,108,Dairy & Eggs
+2026-11-13,Farm Eggs (12 pcs),26,145,128,54,Dairy & Eggs
+2026-11-13,Red Lentil 1kg,18,165,142,57,Rice & Grain
+2026-11-13,Potato 1kg,40,42,33,150,Vegetables
+2026-11-13,Onion 1kg,32,58,47,127,Vegetables
+2026-11-13,Tea Leaf 400g,10,245,210,27,Beverages
+2026-11-13,Biscuit Family Pack,15,90,72,55,Snacks
+2026-11-13,Detergent Powder 1kg,16,185,158,86,Household
+2026-11-13,Chilli Powder 200g,11,110,92,34,Spices
+2026-11-13,Instant Noodles Pack,34,32,26,60,Snacks
+2026-11-14,Miniket Rice 5kg,27,420,380,91,Rice & Grain
+2026-11-14,Soybean Oil 2L,15,375,345,147,Oil & Ghee
+2026-11-14,Fresh Milk 1L,31,95,82,77,Dairy & Eggs
+2026-11-14,Farm Eggs (12 pcs),24,145,128,30,Dairy & Eggs
+2026-11-14,Red Lentil 1kg,18,165,142,39,Rice & Grain
+2026-11-14,Potato 1kg,43,42,33,107,Vegetables
+2026-11-14,Onion 1kg,34,58,47,93,Vegetables
+2026-11-14,Tea Leaf 400g,9,245,210,18,Beverages
+2026-11-14,Biscuit Family Pack,22,90,72,33,Snacks
+2026-11-14,Detergent Powder 1kg,17,185,158,69,Household
+2026-11-14,Chilli Powder 200g,11,110,92,23,Spices
+2026-11-14,Instant Noodles Pack,29,32,26,175,Snacks
+2026-11-15,Miniket Rice 5kg,18,420,380,73,Rice & Grain
+2026-11-15,Soybean Oil 2L,13,375,345,134,Oil & Ghee
+2026-11-15,Fresh Milk 1L,27,95,82,50,Dairy & Eggs
+2026-11-15,Farm Eggs (12 pcs),21,145,128,89,Dairy & Eggs
+2026-11-15,Red Lentil 1kg,14,165,142,125,Rice & Grain
+2026-11-15,Potato 1kg,25,42,33,82,Vegetables
+2026-11-15,Onion 1kg,23,58,47,70,Vegetables
+2026-11-15,Tea Leaf 400g,10,245,210,68,Beverages
+2026-11-15,Biscuit Family Pack,16,90,72,113,Snacks
+2026-11-15,Detergent Powder 1kg,12,185,158,57,Household
+2026-11-15,Chilli Powder 200g,7,110,92,16,Spices
+2026-11-15,Instant Noodles Pack,19,32,26,156,Snacks
+2026-11-16,Miniket Rice 5kg,24,420,380,49,Rice & Grain
+2026-11-16,Soybean Oil 2L,16,375,345,118,Oil & Ghee
+2026-11-16,Fresh Milk 1L,28,95,82,118,Dairy & Eggs
+2026-11-16,Farm Eggs (12 pcs),18,145,128,71,Dairy & Eggs
+2026-11-16,Red Lentil 1kg,9,165,142,116,Rice & Grain
+2026-11-16,Potato 1kg,26,42,33,56,Vegetables
+2026-11-16,Onion 1kg,30,58,47,40,Vegetables
+2026-11-16,Tea Leaf 400g,12,245,210,56,Beverages
+2026-11-16,Biscuit Family Pack,20,90,72,93,Snacks
+2026-11-16,Detergent Powder 1kg,12,185,158,45,Household
+2026-11-16,Chilli Powder 200g,7,110,92,69,Spices
+2026-11-16,Instant Noodles Pack,22,32,26,134,Snacks
+2026-11-17,Miniket Rice 5kg,28,420,380,221,Rice & Grain
+2026-11-17,Soybean Oil 2L,20,375,345,98,Oil & Ghee
+2026-11-17,Fresh Milk 1L,25,95,82,93,Dairy & Eggs
+2026-11-17,Farm Eggs (12 pcs),17,145,128,54,Dairy & Eggs
+2026-11-17,Red Lentil 1kg,8,165,142,108,Rice & Grain
+2026-11-17,Potato 1kg,25,42,33,31,Vegetables
+2026-11-17,Onion 1kg,28,58,47,162,Vegetables
+2026-11-17,Tea Leaf 400g,12,245,210,44,Beverages
+2026-11-17,Biscuit Family Pack,17,90,72,76,Snacks
+2026-11-17,Detergent Powder 1kg,12,185,158,33,Household
+2026-11-17,Chilli Powder 200g,5,110,92,64,Spices
+2026-11-17,Instant Noodles Pack,21,32,26,113,Snacks
+2026-11-18,Miniket Rice 5kg,23,420,380,198,Rice & Grain
+2026-11-18,Soybean Oil 2L,17,375,345,81,Oil & Ghee
+2026-11-18,Fresh Milk 1L,25,95,82,68,Dairy & Eggs
+2026-11-18,Farm Eggs (12 pcs),15,145,128,39,Dairy & Eggs
+2026-11-18,Red Lentil 1kg,9,165,142,99,Rice & Grain
+2026-11-18,Potato 1kg,31,42,33,150,Vegetables
+2026-11-18,Onion 1kg,36,58,47,126,Vegetables
+2026-11-18,Tea Leaf 400g,12,245,210,32,Beverages
+2026-11-18,Biscuit Family Pack,16,90,72,60,Snacks
+2026-11-18,Detergent Powder 1kg,9,185,158,24,Household
+2026-11-18,Chilli Powder 200g,5,110,92,59,Spices
+2026-11-18,Instant Noodles Pack,27,32,26,86,Snacks
+2026-11-19,Miniket Rice 5kg,28,420,380,170,Rice & Grain
+2026-11-19,Soybean Oil 2L,11,375,345,70,Oil & Ghee
+2026-11-19,Fresh Milk 1L,26,95,82,42,Dairy & Eggs
+2026-11-19,Farm Eggs (12 pcs),17,145,128,22,Dairy & Eggs
+2026-11-19,Red Lentil 1kg,13,165,142,86,Rice & Grain
+2026-11-19,Potato 1kg,36,42,33,114,Vegetables
+2026-11-19,Onion 1kg,26,58,47,100,Vegetables
+2026-11-19,Tea Leaf 400g,7,245,210,25,Beverages
+2026-11-19,Biscuit Family Pack,12,90,72,48,Snacks
+2026-11-19,Detergent Powder 1kg,12,185,158,84,Household
+2026-11-19,Chilli Powder 200g,8,110,92,51,Spices
+2026-11-19,Instant Noodles Pack,26,32,26,60,Snacks
+2026-11-20,Miniket Rice 5kg,23,420,380,147,Rice & Grain
+2026-11-20,Soybean Oil 2L,18,375,345,52,Oil & Ghee
+2026-11-20,Fresh Milk 1L,34,95,82,104,Dairy & Eggs
+2026-11-20,Farm Eggs (12 pcs),22,145,128,80,Dairy & Eggs
+2026-11-20,Red Lentil 1kg,19,165,142,67,Rice & Grain
+2026-11-20,Potato 1kg,42,42,33,72,Vegetables
+2026-11-20,Onion 1kg,37,58,47,63,Vegetables
+2026-11-20,Tea Leaf 400g,10,245,210,75,Beverages
+2026-11-20,Biscuit Family Pack,15,90,72,33,Snacks
+2026-11-20,Detergent Powder 1kg,13,185,158,71,Household
+2026-11-20,Chilli Powder 200g,11,110,92,40,Spices
+2026-11-20,Instant Noodles Pack,32,32,26,172,Snacks
+2026-11-21,Miniket Rice 5kg,22,420,380,125,Rice & Grain
+2026-11-21,Soybean Oil 2L,15,375,345,37,Oil & Ghee
+2026-11-21,Fresh Milk 1L,33,95,82,71,Dairy & Eggs
+2026-11-21,Farm Eggs (12 pcs),25,145,128,55,Dairy & Eggs
+2026-11-21,Red Lentil 1kg,19,165,142,48,Rice & Grain
+2026-11-21,Potato 1kg,34,42,33,38,Vegetables
+2026-11-21,Onion 1kg,28,58,47,35,Vegetables
+2026-11-21,Tea Leaf 400g,11,245,210,64,Beverages
+2026-11-21,Biscuit Family Pack,21,90,72,108,Snacks
+2026-11-21,Detergent Powder 1kg,15,185,158,56,Household
+2026-11-21,Chilli Powder 200g,10,110,92,30,Spices
+2026-11-21,Instant Noodles Pack,36,32,26,136,Snacks
+2026-11-22,Miniket Rice 5kg,15,420,380,110,Rice & Grain
+2026-11-22,Soybean Oil 2L,18,375,345,139,Oil & Ghee
+2026-11-22,Fresh Milk 1L,31,95,82,40,Dairy & Eggs
+2026-11-22,Farm Eggs (12 pcs),23,145,128,32,Dairy & Eggs
+2026-11-22,Red Lentil 1kg,14,165,142,34,Rice & Grain
+2026-11-22,Potato 1kg,29,42,33,159,Vegetables
+2026-11-22,Onion 1kg,24,58,47,161,Vegetables
+2026-11-22,Tea Leaf 400g,11,245,210,53,Beverages
+2026-11-22,Biscuit Family Pack,18,90,72,90,Snacks
+2026-11-22,Detergent Powder 1kg,14,185,158,42,Household
+2026-11-22,Chilli Powder 200g,9,110,92,21,Spices
+2026-11-22,Instant Noodles Pack,24,32,26,112,Snacks
+2026-11-23,Miniket Rice 5kg,24,420,380,86,Rice & Grain
+2026-11-23,Soybean Oil 2L,15,375,345,124,Oil & Ghee
+2026-11-23,Fresh Milk 1L,31,95,82,105,Dairy & Eggs
+2026-11-23,Farm Eggs (12 pcs),19,145,128,93,Dairy & Eggs
+2026-11-23,Red Lentil 1kg,10,165,142,124,Rice & Grain
+2026-11-23,Potato 1kg,23,42,33,136,Vegetables
+2026-11-23,Onion 1kg,21,58,47,140,Vegetables
+2026-11-23,Tea Leaf 400g,10,245,210,43,Beverages
+2026-11-23,Biscuit Family Pack,17,90,72,73,Snacks
+2026-11-23,Detergent Powder 1kg,12,185,158,30,Household
+2026-11-23,Chilli Powder 200g,7,110,92,74,Spices
+2026-11-23,Instant Noodles Pack,19,32,26,93,Snacks
+2026-11-24,Miniket Rice 5kg,24,420,380,62,Rice & Grain
+2026-11-24,Soybean Oil 2L,16,375,345,108,Oil & Ghee
+2026-11-24,Fresh Milk 1L,30,95,82,75,Dairy & Eggs
+2026-11-24,Farm Eggs (12 pcs),13,145,128,80,Dairy & Eggs
+2026-11-24,Red Lentil 1kg,10,165,142,114,Rice & Grain
+2026-11-24,Potato 1kg,26,42,33,110,Vegetables
+2026-11-24,Onion 1kg,32,58,47,108,Vegetables
+2026-11-24,Tea Leaf 400g,11,245,210,32,Beverages
+2026-11-24,Biscuit Family Pack,20,90,72,53,Snacks
+2026-11-24,Detergent Powder 1kg,12,185,158,90,Household
+2026-11-24,Chilli Powder 200g,7,110,92,67,Spices
+2026-11-24,Instant Noodles Pack,22,32,26,71,Snacks
+2026-11-25,Miniket Rice 5kg,23,420,380,239,Rice & Grain
+2026-11-25,Soybean Oil 2L,15,375,345,93,Oil & Ghee
+2026-11-25,Fresh Milk 1L,21,95,82,54,Dairy & Eggs
+2026-11-25,Farm Eggs (12 pcs),12,145,128,68,Dairy & Eggs
+2026-11-25,Red Lentil 1kg,11,165,142,103,Rice & Grain
+2026-11-25,Potato 1kg,30,42,33,80,Vegetables
+2026-11-25,Onion 1kg,36,58,47,72,Vegetables
+2026-11-25,Tea Leaf 400g,9,245,210,23,Beverages
+2026-11-25,Biscuit Family Pack,18,90,72,35,Snacks
+2026-11-25,Detergent Powder 1kg,11,185,158,79,Household
+2026-11-25,Chilli Powder 200g,7,110,92,60,Spices
+2026-11-25,Instant Noodles Pack,26,32,26,45,Snacks
+2026-11-26,Miniket Rice 5kg,25,420,380,214,Rice & Grain
+2026-11-26,Soybean Oil 2L,11,375,345,82,Oil & Ghee
+2026-11-26,Fresh Milk 1L,18,95,82,36,Dairy & Eggs
+2026-11-26,Farm Eggs (12 pcs),13,145,128,55,Dairy & Eggs
+2026-11-26,Red Lentil 1kg,14,165,142,89,Rice & Grain
+2026-11-26,Potato 1kg,32,42,33,48,Vegetables
+2026-11-26,Onion 1kg,26,58,47,46,Vegetables
+2026-11-26,Tea Leaf 400g,9,245,210,74,Beverages
+2026-11-26,Biscuit Family Pack,12,90,72,119,Snacks
+2026-11-26,Detergent Powder 1kg,10,185,158,69,Household
+2026-11-26,Chilli Powder 200g,7,110,92,53,Spices
+2026-11-26,Instant Noodles Pack,26,32,26,163,Snacks
+2026-11-27,Miniket Rice 5kg,25,420,380,189,Rice & Grain
+2026-11-27,Soybean Oil 2L,19,375,345,63,Oil & Ghee
+2026-11-27,Fresh Milk 1L,31,95,82,101,Dairy & Eggs
+2026-11-27,Farm Eggs (12 pcs),28,145,128,27,Dairy & Eggs
+2026-11-27,Red Lentil 1kg,19,165,142,70,Rice & Grain
+2026-11-27,Potato 1kg,44,42,33,154,Vegetables
+2026-11-27,Onion 1kg,38,58,47,158,Vegetables
+2026-11-27,Tea Leaf 400g,11,245,210,63,Beverages
+2026-11-27,Biscuit Family Pack,17,90,72,102,Snacks
+2026-11-27,Detergent Powder 1kg,14,185,158,55,Household
+2026-11-27,Chilli Powder 200g,11,110,92,42,Spices
+2026-11-27,Instant Noodles Pack,35,32,26,128,Snacks
+2026-11-28,Miniket Rice 5kg,21,420,380,168,Rice & Grain
+2026-11-28,Soybean Oil 2L,15,375,345,48,Oil & Ghee
+2026-11-28,Fresh Milk 1L,39,95,82,62,Dairy & Eggs
+2026-11-28,Farm Eggs (12 pcs),26,145,128,81,Dairy & Eggs
+2026-11-28,Red Lentil 1kg,19,165,142,51,Rice & Grain
+2026-11-28,Potato 1kg,38,42,33,116,Vegetables
+2026-11-28,Onion 1kg,26,58,47,132,Vegetables
+2026-11-28,Tea Leaf 400g,9,245,210,54,Beverages
+2026-11-28,Biscuit Family Pack,21,90,72,81,Snacks
+2026-11-28,Detergent Powder 1kg,19,185,158,36,Household
+2026-11-28,Chilli Powder 200g,10,110,92,32,Spices
+2026-11-28,Instant Noodles Pack,36,32,26,92,Snacks
+2026-11-29,Miniket Rice 5kg,16,420,380,152,Rice & Grain
+2026-11-29,Soybean Oil 2L,14,375,345,34,Oil & Ghee
+2026-11-29,Fresh Milk 1L,34,95,82,28,Dairy & Eggs
+2026-11-29,Farm Eggs (12 pcs),24,145,128,57,Dairy & Eggs
+2026-11-29,Red Lentil 1kg,12,165,142,39,Rice & Grain
+2026-11-29,Potato 1kg,28,42,33,88,Vegetables
+2026-11-29,Onion 1kg,22,58,47,110,Vegetables
+2026-11-29,Tea Leaf 400g,10,245,210,44,Beverages
+2026-11-29,Biscuit Family Pack,15,90,72,66,Snacks
+2026-11-29,Detergent Powder 1kg,15,185,158,21,Household
+2026-11-29,Chilli Powder 200g,8,110,92,24,Spices
+2026-11-29,Instant Noodles Pack,20,32,26,72,Snacks
+2026-11-30,Miniket Rice 5kg,21,420,380,131,Rice & Grain
+2026-11-30,Soybean Oil 2L,18,375,345,136,Oil & Ghee
+2026-11-30,Fresh Milk 1L,26,95,82,98,Dairy & Eggs
+2026-11-30,Farm Eggs (12 pcs),15,145,128,42,Dairy & Eggs
+2026-11-30,Red Lentil 1kg,8,165,142,31,Rice & Grain
+2026-11-30,Potato 1kg,25,42,33,63,Vegetables
+2026-11-30,Onion 1kg,25,58,47,85,Vegetables
+2026-11-30,Tea Leaf 400g,11,245,210,33,Beverages
+2026-11-30,Biscuit Family Pack,20,90,72,46,Snacks
+2026-11-30,Detergent Powder 1kg,14,185,158,79,Household
+2026-11-30,Chilli Powder 200g,6,110,92,18,Spices
+2026-11-30,Instant Noodles Pack,17,32,26,55,Snacks
+2026-12-01,Miniket Rice 5kg,28,420,380,103,Rice & Grain
+2026-12-01,Soybean Oil 2L,15,375,345,121,Oil & Ghee
+2026-12-01,Fresh Milk 1L,31,95,82,67,Dairy & Eggs
+2026-12-01,Farm Eggs (12 pcs),15,145,128,27,Dairy & Eggs
+2026-12-01,Red Lentil 1kg,8,165,142,123,Rice & Grain
+2026-12-01,Potato 1kg,28,42,33,35,Vegetables
+2026-12-01,Onion 1kg,33,58,47,52,Vegetables
+2026-12-01,Tea Leaf 400g,11,245,210,22,Beverages
+2026-12-01,Biscuit Family Pack,15,90,72,31,Snacks
+2026-12-01,Detergent Powder 1kg,12,185,158,67,Household
+2026-12-01,Chilli Powder 200g,7,110,92,71,Spices
+2026-12-01,Instant Noodles Pack,24,32,26,175,Snacks
+2026-12-02,Miniket Rice 5kg,28,420,380,75,Rice & Grain
+2026-12-02,Soybean Oil 2L,16,375,345,105,Oil & Ghee
+2026-12-02,Fresh Milk 1L,25,95,82,42,Dairy & Eggs
+2026-12-02,Farm Eggs (12 pcs),13,145,128,94,Dairy & Eggs
+2026-12-02,Red Lentil 1kg,11,165,142,112,Rice & Grain
+2026-12-02,Potato 1kg,32,42,33,153,Vegetables
+2026-12-02,Onion 1kg,29,58,47,173,Vegetables
+2026-12-02,Tea Leaf 400g,11,245,210,71,Beverages
+2026-12-02,Biscuit Family Pack,15,90,72,112,Snacks
+2026-12-02,Detergent Powder 1kg,8,185,158,59,Household
+2026-12-02,Chilli Powder 200g,7,110,92,64,Spices
+2026-12-02,Instant Noodles Pack,28,32,26,147,Snacks
+2026-12-03,Miniket Rice 5kg,20,420,380,55,Rice & Grain
+2026-12-03,Soybean Oil 2L,15,375,345,90,Oil & Ghee
+2026-12-03,Fresh Milk 1L,18,95,82,120,Dairy & Eggs
+2026-12-03,Farm Eggs (12 pcs),13,145,128,81,Dairy & Eggs
+2026-12-03,Red Lentil 1kg,12,165,142,100,Rice & Grain
+2026-12-03,Potato 1kg,37,42,33,116,Vegetables
+2026-12-03,Onion 1kg,33,58,47,140,Vegetables
+2026-12-03,Tea Leaf 400g,7,245,210,64,Beverages
+2026-12-03,Biscuit Family Pack,12,90,72,100,Snacks
+2026-12-03,Detergent Powder 1kg,12,185,158,47,Household
+2026-12-03,Chilli Powder 200g,8,110,92,56,Spices
+2026-12-03,Instant Noodles Pack,32,32,26,115,Snacks
+2026-12-04,Miniket Rice 5kg,24,420,380,231,Rice & Grain
+2026-12-04,Soybean Oil 2L,15,375,345,75,Oil & Ghee
+2026-12-04,Fresh Milk 1L,30,95,82,90,Dairy & Eggs
+2026-12-04,Farm Eggs (12 pcs),25,145,128,56,Dairy & Eggs
+2026-12-04,Red Lentil 1kg,16,165,142,84,Rice & Grain
+2026-12-04,Potato 1kg,44,42,33,72,Vegetables
+2026-12-04,Onion 1kg,34,58,47,106,Vegetables
+2026-12-04,Tea Leaf 400g,12,245,210,52,Beverages
+2026-12-04,Biscuit Family Pack,18,90,72,82,Snacks
+2026-12-04,Detergent Powder 1kg,14,185,158,33,Household
+2026-12-04,Chilli Powder 200g,10,110,92,46,Spices
+2026-12-04,Instant Noodles Pack,40,32,26,75,Snacks
+2026-12-05,Miniket Rice 5kg,26,420,380,205,Rice & Grain
+2026-12-05,Soybean Oil 2L,17,375,345,58,Oil & Ghee
+2026-12-05,Fresh Milk 1L,31,95,82,59,Dairy & Eggs
+2026-12-05,Farm Eggs (12 pcs),26,145,128,30,Dairy & Eggs
+2026-12-05,Red Lentil 1kg,17,165,142,67,Rice & Grain
+2026-12-05,Potato 1kg,43,42,33,179,Vegetables
+2026-12-05,Onion 1kg,28,58,47,78,Vegetables
+2026-12-05,Tea Leaf 400g,11,245,210,41,Beverages
+2026-12-05,Biscuit Family Pack,20,90,72,62,Snacks
+2026-12-05,Detergent Powder 1kg,17,185,158,88,Household
+2026-12-05,Chilli Powder 200g,12,110,92,34,Spices
+2026-12-05,Instant Noodles Pack,34,32,26,41,Snacks
+2026-12-06,Miniket Rice 5kg,17,420,380,188,Rice & Grain
+2026-12-06,Soybean Oil 2L,14,375,345,44,Oil & Ghee
+2026-12-06,Fresh Milk 1L,32,95,82,27,Dairy & Eggs
+2026-12-06,Farm Eggs (12 pcs),23,145,128,87,Dairy & Eggs
+2026-12-06,Red Lentil 1kg,13,165,142,54,Rice & Grain
+2026-12-06,Potato 1kg,26,42,33,153,Vegetables
+2026-12-06,Onion 1kg,25,58,47,53,Vegetables
+2026-12-06,Tea Leaf 400g,10,245,210,31,Beverages
+2026-12-06,Biscuit Family Pack,18,90,72,44,Snacks
+2026-12-06,Detergent Powder 1kg,14,185,158,74,Household
+2026-12-06,Chilli Powder 200g,8,110,92,26,Spices
+2026-12-06,Instant Noodles Pack,24,32,26,161,Snacks
+2026-12-07,Miniket Rice 5kg,23,420,380,165,Rice & Grain
+2026-12-07,Soybean Oil 2L,17,375,345,147,Oil & Ghee
+2026-12-07,Fresh Milk 1L,27,95,82,96,Dairy & Eggs
+2026-12-07,Farm Eggs (12 pcs),16,145,128,71,Dairy & Eggs
+2026-12-07,Red Lentil 1kg,9,165,142,45,Rice & Grain
+2026-12-07,Potato 1kg,22,42,33,131,Vegetables
+2026-12-07,Onion 1kg,27,58,47,176,Vegetables
+2026-12-07,Tea Leaf 400g,8,245,210,23,Beverages
+2026-12-07,Biscuit Family Pack,18,90,72,26,Snacks
+2026-12-07,Detergent Powder 1kg,12,185,158,62,Household
+2026-12-07,Chilli Powder 200g,6,110,92,20,Spices
+2026-12-07,Instant Noodles Pack,20,32,26,141,Snacks
+2026-12-08,Miniket Rice 5kg,25,420,380,140,Rice & Grain
+2026-12-08,Soybean Oil 2L,16,375,345,131,Oil & Ghee
+2026-12-08,Fresh Milk 1L,30,95,82,66,Dairy & Eggs
+2026-12-08,Farm Eggs (12 pcs),13,145,128,58,Dairy & Eggs
+2026-12-08,Red Lentil 1kg,12,165,142,33,Rice & Grain
+2026-12-08,Potato 1kg,27,42,33,104,Vegetables
+2026-12-08,Onion 1kg,31,58,47,145,Vegetables
+2026-12-08,Tea Leaf 400g,10,245,210,73,Beverages
+2026-12-08,Biscuit Family Pack,20,90,72,102,Snacks
+2026-12-08,Detergent Powder 1kg,8,185,158,54,Household
+2026-12-08,Chilli Powder 200g,6,110,92,74,Spices
+2026-12-08,Instant Noodles Pack,25,32,26,116,Snacks
+2026-12-09,Miniket Rice 5kg,27,420,380,113,Rice & Grain
+2026-12-09,Soybean Oil 2L,16,375,345,115,Oil & Ghee
+2026-12-09,Fresh Milk 1L,21,95,82,45,Dairy & Eggs
+2026-12-09,Farm Eggs (12 pcs),15,145,128,43,Dairy & Eggs
+2026-12-09,Red Lentil 1kg,13,165,142,120,Rice & Grain
+2026-12-09,Potato 1kg,36,42,33,68,Vegetables
+2026-12-09,Onion 1kg,36,58,47,109,Vegetables
+2026-12-09,Tea Leaf 400g,9,245,210,64,Beverages
+2026-12-09,Biscuit Family Pack,13,90,72,89,Snacks
+2026-12-09,Detergent Powder 1kg,11,185,158,43,Household
+2026-12-09,Chilli Powder 200g,7,110,92,67,Spices
+2026-12-09,Instant Noodles Pack,22,32,26,94,Snacks
+2026-12-10,Miniket Rice 5kg,24,420,380,89,Rice & Grain
+2026-12-10,Soybean Oil 2L,12,375,345,103,Oil & Ghee
+2026-12-10,Fresh Milk 1L,23,95,82,118,Dairy & Eggs
+2026-12-10,Farm Eggs (12 pcs),18,145,128,25,Dairy & Eggs
+2026-12-10,Red Lentil 1kg,13,165,142,107,Rice & Grain
+2026-12-10,Potato 1kg,39,42,33,179,Vegetables
+2026-12-10,Onion 1kg,29,58,47,80,Vegetables
+2026-12-10,Tea Leaf 400g,9,245,210,55,Beverages
+2026-12-10,Biscuit Family Pack,12,90,72,77,Snacks
+2026-12-10,Detergent Powder 1kg,11,185,158,32,Household
+2026-12-10,Chilli Powder 200g,9,110,92,58,Spices
+2026-12-10,Instant Noodles Pack,24,32,26,70,Snacks
+2026-12-11,Miniket Rice 5kg,27,420,380,62,Rice & Grain
+2026-12-11,Soybean Oil 2L,15,375,345,88,Oil & Ghee
+2026-12-11,Fresh Milk 1L,31,95,82,87,Dairy & Eggs
+2026-12-11,Farm Eggs (12 pcs),24,145,128,81,Dairy & Eggs
+2026-12-11,Red Lentil 1kg,18,165,142,89,Rice & Grain
+2026-12-11,Potato 1kg,40,42,33,139,Vegetables
+2026-12-11,Onion 1kg,37,58,47,43,Vegetables
+2026-12-11,Tea Leaf 400g,11,245,210,44,Beverages
+2026-12-11,Biscuit Family Pack,16,90,72,61,Snacks
+2026-12-11,Detergent Powder 1kg,17,185,158,87,Household
+2026-12-11,Chilli Powder 200g,10,110,92,48,Spices
+2026-12-11,Instant Noodles Pack,33,32,26,37,Snacks
+2026-12-12,Miniket Rice 5kg,27,420,380,235,Rice & Grain
+2026-12-12,Soybean Oil 2L,14,375,345,74,Oil & Ghee
+2026-12-12,Fresh Milk 1L,31,95,82,56,Dairy & Eggs
+2026-12-12,Farm Eggs (12 pcs),26,145,128,55,Dairy & Eggs
+2026-12-12,Red Lentil 1kg,19,165,142,70,Rice & Grain
+2026-12-12,Potato 1kg,34,42,33,105,Vegetables
+2026-12-12,Onion 1kg,30,58,47,163,Vegetables
+2026-12-12,Tea Leaf 400g,9,245,210,35,Beverages
+2026-12-12,Biscuit Family Pack,18,90,72,43,Snacks
+2026-12-12,Detergent Powder 1kg,16,185,158,71,Household
+2026-12-12,Chilli Powder 200g,10,110,92,38,Spices
+2026-12-12,Instant Noodles Pack,36,32,26,145,Snacks
+2026-12-13,Miniket Rice 5kg,15,420,380,220,Rice & Grain
+2026-12-13,Soybean Oil 2L,15,375,345,59,Oil & Ghee
+2026-12-13,Fresh Milk 1L,27,95,82,29,Dairy & Eggs
+2026-12-13,Farm Eggs (12 pcs),20,145,128,35,Dairy & Eggs
+2026-12-13,Red Lentil 1kg,14,165,142,56,Rice & Grain
+2026-12-13,Potato 1kg,24,42,33,81,Vegetables
+2026-12-13,Onion 1kg,26,58,47,137,Vegetables
+2026-12-13,Tea Leaf 400g,8,245,210,27,Beverages
+2026-12-13,Biscuit Family Pack,16,90,72,27,Snacks
+2026-12-13,Detergent Powder 1kg,11,185,158,60,Household
+2026-12-13,Chilli Powder 200g,8,110,92,30,Spices
+2026-12-13,Instant Noodles Pack,18,32,26,127,Snacks

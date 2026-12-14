@@ -4,7 +4,7 @@ import { useApp } from '../context/AppContext';
 import { useStoreData } from '../lib/hooks';
 import { rowsOf } from '../lib/derive';
 import { STOCK_CLASS_ORDER, classRuleText } from '../lib/stockRules';
-import { days, number, taka } from '../lib/format';
+import { coverDays, days, number, taka } from '../lib/format';
 import type { StockClass } from '../types';
 import { CardSkeleton, EmptyState, ErrorState, GlassCard, InfoDot, PageHeader, StockClassIcon } from '../components/ui';
 
@@ -21,7 +21,7 @@ export default function StockHealth() {
   if (error) return <GlassCard><ErrorState message={error.message} onRetry={refetch} /></GlassCard>;
   if (!dataset) return <GlassCard><EmptyState title={t('common.empty.noData')} /></GlassCard>;
 
-  const total = dataset.products.length || 1;
+  const total = (dataset.products ?? []).length || 1;
 
   return (
     <div className="space-y-4 fade-up">
@@ -54,14 +54,14 @@ export default function StockHealth() {
                     <div className="min-w-0">
                       <p className="truncate text-[12px]">{lang === 'bn' ? r.product.name_bn : r.product.name}</p>
                       <p className="text-[10.5px] text-[var(--muted)]">
-                        {number(r.product.stock, lang)} {lang === 'bn' ? r.product.unit_bn : r.product.unit} · {days(r.rec.days_of_cover, lang)}
+                        {number(r.product.stock, lang)} {lang === 'bn' ? r.product.unit_bn : r.product.unit} · {coverDays(r.rec.days_of_cover, r.rec.inputs_json?.dailyAvg ?? 0, lang)}
                       </p>
                     </div>
                     {cls === 'slow' || cls === 'dead' ? (
                       <span className="tag tag-warn shrink-0">{taka(r.rec.excess_cash, lang)}</span>
                     ) : (
                       <span className="tag tag-neutral shrink-0">
-                        {number(Math.round(r.rec.days_of_cover), lang)} {t('land.dayUnit')}
+                        {coverDays(Math.round(r.rec.days_of_cover), r.rec.inputs_json?.dailyAvg ?? 0, lang)}
                       </span>
                     )}
                   </div>
@@ -101,7 +101,10 @@ export default function StockHealth() {
               </tr>
             </thead>
             <tbody>
-              {[...groups.find((g) => g.cls === 'dead')!.rows, ...groups.find((g) => g.cls === 'slow')!.rows].map((r) => (
+              {[
+                ...(groups.find((g) => g.cls === 'dead')?.rows ?? []),
+                ...(groups.find((g) => g.cls === 'slow')?.rows ?? []),
+              ].map((r) => (
                 <tr key={r.product.id}>
                   <td className="font-medium">{lang === 'bn' ? r.product.name_bn : r.product.name}</td>
                   <td><span className="tag tag-neutral">{t(`class.${r.rec.stock_class as StockClass}`)}</span></td>

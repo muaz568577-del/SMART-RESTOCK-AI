@@ -4,6 +4,7 @@ import { useApp } from '../context/AppContext';
 import type { Dataset } from '../types';
 import { getDataset, type Source } from './api';
 import { applyOrders } from './derive';
+import { normalizeDataset } from './normalizeDataset';
 import {
   fetchAllProducts,
   fetchCategories,
@@ -31,8 +32,8 @@ export function useStoreData(): StoreData {
   });
 
   const dataset = useMemo(() => {
-    const base = uploaded ?? query.data?.data ?? null;
-    return base ? applyOrders(base, orders) : null;
+    const base = normalizeDataset(uploaded ?? query.data?.data);
+    return base ? applyOrders(base, orders ?? {}) : null;
   }, [uploaded, query.data, orders]);
 
   return {

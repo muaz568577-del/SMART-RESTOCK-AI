@@ -1,0 +1,701 @@
+﻿date,product,qty,price,cost,stock,category
+2026-10-05,Matte Lipstick,4,450,260,20,Cosmetics
+2026-10-05,Aloe Face Wash,2,320,190,18,Cosmetics
+2026-10-05,Cotton Kurti,2,1250,820,12,Fashion
+2026-10-05,Denim Jeans,2,1650,1100,10,Fashion
+2026-10-05,USB-C Cable 1m,4,250,140,26,Phone Accessories
+2026-10-05,Earbuds Case,2,480,300,16,Phone Accessories
+2026-10-05,Screen Protector,3,180,85,23,Phone Accessories
+2026-10-05,Ceramic Mug,1,520,330,9,Home
+2026-10-05,Aroma Candle,1,390,240,7,Home
+2026-10-05,Gift Wrapping Paper,2,120,60,20,Stationery
+2026-10-06,Matte Lipstick,3,450,260,17,Cosmetics
+2026-10-06,Aloe Face Wash,3,320,190,15,Cosmetics
+2026-10-06,Cotton Kurti,2,1250,820,10,Fashion
+2026-10-06,Denim Jeans,2,1650,1100,8,Fashion
+2026-10-06,USB-C Cable 1m,5,250,140,21,Phone Accessories
+2026-10-06,Earbuds Case,3,480,300,13,Phone Accessories
+2026-10-06,Screen Protector,3,180,85,20,Phone Accessories
+2026-10-06,Ceramic Mug,1,520,330,8,Home
+2026-10-06,Aroma Candle,1,390,240,6,Home
+2026-10-06,Gift Wrapping Paper,2,120,60,18,Stationery
+2026-10-07,Matte Lipstick,4,450,260,13,Cosmetics
+2026-10-07,Aloe Face Wash,4,320,190,11,Cosmetics
+2026-10-07,Cotton Kurti,2,1250,820,8,Fashion
+2026-10-07,Denim Jeans,1,1650,1100,7,Fashion
+2026-10-07,USB-C Cable 1m,3,250,140,18,Phone Accessories
+2026-10-07,Earbuds Case,3,480,300,10,Phone Accessories
+2026-10-07,Screen Protector,3,180,85,17,Phone Accessories
+2026-10-07,Ceramic Mug,2,520,330,6,Home
+2026-10-07,Aroma Candle,1,390,240,5,Home
+2026-10-07,Gift Wrapping Paper,2,120,60,16,Stationery
+2026-10-08,Matte Lipstick,4,450,260,39,Cosmetics
+2026-10-08,Aloe Face Wash,3,320,190,32,Cosmetics
+2026-10-08,Cotton Kurti,1,1250,820,7,Fashion
+2026-10-08,Denim Jeans,1,1650,1100,6,Fashion
+2026-10-08,USB-C Cable 1m,3,250,140,15,Phone Accessories
+2026-10-08,Earbuds Case,2,480,300,32,Phone Accessories
+2026-10-08,Screen Protector,3,180,85,14,Phone Accessories
+2026-10-08,Ceramic Mug,1,520,330,17,Home
+2026-10-08,Aroma Candle,1,390,240,16,Home
+2026-10-08,Gift Wrapping Paper,3,120,60,13,Stationery
+2026-10-09,Matte Lipstick,3,450,260,36,Cosmetics
+2026-10-09,Aloe Face Wash,2,320,190,30,Cosmetics
+2026-10-09,Cotton Kurti,2,1250,820,25,Fashion
+2026-10-09,Denim Jeans,2,1650,1100,20,Fashion
+2026-10-09,USB-C Cable 1m,7,250,140,48,Phone Accessories
+2026-10-09,Earbuds Case,4,480,300,28,Phone Accessories
+2026-10-09,Screen Protector,5,180,85,45,Phone Accessories
+2026-10-09,Ceramic Mug,1,520,330,16,Home
+2026-10-09,Aroma Candle,1,390,240,15,Home
+2026-10-09,Gift Wrapping Paper,4,120,60,39,Stationery
+2026-10-10,Matte Lipstick,4,450,260,32,Cosmetics
+2026-10-10,Aloe Face Wash,2,320,190,28,Cosmetics
+2026-10-10,Cotton Kurti,2,1250,820,23,Fashion
+2026-10-10,Denim Jeans,2,1650,1100,18,Fashion
+2026-10-10,USB-C Cable 1m,5,250,140,43,Phone Accessories
+2026-10-10,Earbuds Case,4,480,300,24,Phone Accessories
+2026-10-10,Screen Protector,4,180,85,41,Phone Accessories
+2026-10-10,Ceramic Mug,1,520,330,15,Home
+2026-10-10,Aroma Candle,1,390,240,14,Home
+2026-10-10,Gift Wrapping Paper,3,120,60,36,Stationery
+2026-10-11,Matte Lipstick,3,450,260,29,Cosmetics
+2026-10-11,Aloe Face Wash,2,320,190,26,Cosmetics
+2026-10-11,Cotton Kurti,3,1250,820,20,Fashion
+2026-10-11,Denim Jeans,1,1650,1100,17,Fashion
+2026-10-11,USB-C Cable 1m,4,250,140,39,Phone Accessories
+2026-10-11,Earbuds Case,2,480,300,22,Phone Accessories
+2026-10-11,Screen Protector,3,180,85,38,Phone Accessories
+2026-10-11,Ceramic Mug,0,520,330,15,Home
+2026-10-11,Aroma Candle,2,390,240,12,Home
+2026-10-11,Gift Wrapping Paper,4,120,60,32,Stationery
+2026-10-12,Matte Lipstick,3,450,260,26,Cosmetics
+2026-10-12,Aloe Face Wash,3,320,190,23,Cosmetics
+2026-10-12,Cotton Kurti,1,1250,820,19,Fashion
+2026-10-12,Denim Jeans,2,1650,1100,15,Fashion
+2026-10-12,USB-C Cable 1m,4,250,140,35,Phone Accessories
+2026-10-12,Earbuds Case,2,480,300,20,Phone Accessories
+2026-10-12,Screen Protector,4,180,85,34,Phone Accessories
+2026-10-12,Ceramic Mug,1,520,330,14,Home
+2026-10-12,Aroma Candle,1,390,240,11,Home
+2026-10-12,Gift Wrapping Paper,4,120,60,28,Stationery
+2026-10-13,Matte Lipstick,4,450,260,22,Cosmetics
+2026-10-13,Aloe Face Wash,2,320,190,21,Cosmetics
+2026-10-13,Cotton Kurti,2,1250,820,17,Fashion
+2026-10-13,Denim Jeans,1,1650,1100,14,Fashion
+2026-10-13,USB-C Cable 1m,4,250,140,31,Phone Accessories
+2026-10-13,Earbuds Case,3,480,300,17,Phone Accessories
+2026-10-13,Screen Protector,4,180,85,30,Phone Accessories
+2026-10-13,Ceramic Mug,1,520,330,13,Home
+2026-10-13,Aroma Candle,1,390,240,10,Home
+2026-10-13,Gift Wrapping Paper,2,120,60,26,Stationery
+2026-10-14,Matte Lipstick,3,450,260,19,Cosmetics
+2026-10-14,Aloe Face Wash,2,320,190,19,Cosmetics
+2026-10-14,Cotton Kurti,1,1250,820,16,Fashion
+2026-10-14,Denim Jeans,0,1650,1100,14,Fashion
+2026-10-14,USB-C Cable 1m,3,250,140,28,Phone Accessories
+2026-10-14,Earbuds Case,2,480,300,15,Phone Accessories
+2026-10-14,Screen Protector,5,180,85,25,Phone Accessories
+2026-10-14,Ceramic Mug,1,520,330,12,Home
+2026-10-14,Aroma Candle,1,390,240,9,Home
+2026-10-14,Gift Wrapping Paper,2,120,60,24,Stationery
+2026-10-15,Matte Lipstick,4,450,260,15,Cosmetics
+2026-10-15,Aloe Face Wash,3,320,190,16,Cosmetics
+2026-10-15,Cotton Kurti,1,1250,820,15,Fashion
+2026-10-15,Denim Jeans,2,1650,1100,12,Fashion
+2026-10-15,USB-C Cable 1m,4,250,140,24,Phone Accessories
+2026-10-15,Earbuds Case,2,480,300,13,Phone Accessories
+2026-10-15,Screen Protector,5,180,85,20,Phone Accessories
+2026-10-15,Ceramic Mug,1,520,330,11,Home
+2026-10-15,Aroma Candle,1,390,240,8,Home
+2026-10-15,Gift Wrapping Paper,2,120,60,22,Stationery
+2026-10-16,Matte Lipstick,3,450,260,12,Cosmetics
+2026-10-16,Aloe Face Wash,2,320,190,14,Cosmetics
+2026-10-16,Cotton Kurti,1,1250,820,14,Fashion
+2026-10-16,Denim Jeans,1,1650,1100,11,Fashion
+2026-10-16,USB-C Cable 1m,6,250,140,18,Phone Accessories
+2026-10-16,Earbuds Case,2,480,300,11,Phone Accessories
+2026-10-16,Screen Protector,4,180,85,16,Phone Accessories
+2026-10-16,Ceramic Mug,1,520,330,10,Home
+2026-10-16,Aroma Candle,1,390,240,7,Home
+2026-10-16,Gift Wrapping Paper,4,120,60,18,Stationery
+2026-10-17,Matte Lipstick,3,450,260,39,Cosmetics
+2026-10-17,Aloe Face Wash,4,320,190,10,Cosmetics
+2026-10-17,Cotton Kurti,2,1250,820,12,Fashion
+2026-10-17,Denim Jeans,2,1650,1100,9,Fashion
+2026-10-17,USB-C Cable 1m,5,250,140,13,Phone Accessories
+2026-10-17,Earbuds Case,3,480,300,32,Phone Accessories
+2026-10-17,Screen Protector,4,180,85,12,Phone Accessories
+2026-10-17,Ceramic Mug,1,520,330,9,Home
+2026-10-17,Aroma Candle,1,390,240,6,Home
+2026-10-17,Gift Wrapping Paper,4,120,60,14,Stationery
+2026-10-18,Matte Lipstick,1,450,260,38,Cosmetics
+2026-10-18,Aloe Face Wash,4,320,190,30,Cosmetics
+2026-10-18,Cotton Kurti,1,1250,820,11,Fashion
+2026-10-18,Denim Jeans,2,1650,1100,7,Fashion
+2026-10-18,USB-C Cable 1m,5,250,140,48,Phone Accessories
+2026-10-18,Earbuds Case,2,480,300,30,Phone Accessories
+2026-10-18,Screen Protector,3,180,85,45,Phone Accessories
+2026-10-18,Ceramic Mug,1,520,330,8,Home
+2026-10-18,Aroma Candle,2,390,240,16,Home
+2026-10-18,Gift Wrapping Paper,2,120,60,12,Stationery
+2026-10-19,Matte Lipstick,2,450,260,36,Cosmetics
+2026-10-19,Aloe Face Wash,2,320,190,28,Cosmetics
+2026-10-19,Cotton Kurti,2,1250,820,9,Fashion
+2026-10-19,Denim Jeans,2,1650,1100,21,Fashion
+2026-10-19,USB-C Cable 1m,5,250,140,43,Phone Accessories
+2026-10-19,Earbuds Case,2,480,300,28,Phone Accessories
+2026-10-19,Screen Protector,3,180,85,42,Phone Accessories
+2026-10-19,Ceramic Mug,2,520,330,6,Home
+2026-10-19,Aroma Candle,1,390,240,15,Home
+2026-10-19,Gift Wrapping Paper,2,120,60,10,Stationery
+2026-10-20,Matte Lipstick,3,450,260,33,Cosmetics
+2026-10-20,Aloe Face Wash,2,320,190,26,Cosmetics
+2026-10-20,Cotton Kurti,1,1250,820,8,Fashion
+2026-10-20,Denim Jeans,1,1650,1100,20,Fashion
+2026-10-20,USB-C Cable 1m,3,250,140,40,Phone Accessories
+2026-10-20,Earbuds Case,1,480,300,27,Phone Accessories
+2026-10-20,Screen Protector,5,180,85,37,Phone Accessories
+2026-10-20,Ceramic Mug,2,520,330,16,Home
+2026-10-20,Aroma Candle,1,390,240,14,Home
+2026-10-20,Gift Wrapping Paper,2,120,60,38,Stationery
+2026-10-21,Matte Lipstick,3,450,260,30,Cosmetics
+2026-10-21,Aloe Face Wash,2,320,190,24,Cosmetics
+2026-10-21,Cotton Kurti,2,1250,820,26,Fashion
+2026-10-21,Denim Jeans,1,1650,1100,19,Fashion
+2026-10-21,USB-C Cable 1m,2,250,140,38,Phone Accessories
+2026-10-21,Earbuds Case,2,480,300,25,Phone Accessories
+2026-10-21,Screen Protector,6,180,85,31,Phone Accessories
+2026-10-21,Ceramic Mug,1,520,330,15,Home
+2026-10-21,Aroma Candle,0,390,240,14,Home
+2026-10-21,Gift Wrapping Paper,2,120,60,36,Stationery
+2026-10-22,Matte Lipstick,3,450,260,27,Cosmetics
+2026-10-22,Aloe Face Wash,3,320,190,21,Cosmetics
+2026-10-22,Cotton Kurti,1,1250,820,25,Fashion
+2026-10-22,Denim Jeans,0,1650,1100,19,Fashion
+2026-10-22,USB-C Cable 1m,6,250,140,32,Phone Accessories
+2026-10-22,Earbuds Case,2,480,300,23,Phone Accessories
+2026-10-22,Screen Protector,5,180,85,26,Phone Accessories
+2026-10-22,Ceramic Mug,1,520,330,14,Home
+2026-10-22,Aroma Candle,1,390,240,13,Home
+2026-10-22,Gift Wrapping Paper,3,120,60,33,Stationery
+2026-10-23,Matte Lipstick,3,450,260,24,Cosmetics
+2026-10-23,Aloe Face Wash,3,320,190,18,Cosmetics
+2026-10-23,Cotton Kurti,3,1250,820,22,Fashion
+2026-10-23,Denim Jeans,3,1650,1100,16,Fashion
+2026-10-23,USB-C Cable 1m,7,250,140,25,Phone Accessories
+2026-10-23,Earbuds Case,4,480,300,19,Phone Accessories
+2026-10-23,Screen Protector,4,180,85,22,Phone Accessories
+2026-10-23,Ceramic Mug,2,520,330,12,Home
+2026-10-23,Aroma Candle,1,390,240,12,Home
+2026-10-23,Gift Wrapping Paper,3,120,60,30,Stationery
+2026-10-24,Matte Lipstick,3,450,260,21,Cosmetics
+2026-10-24,Aloe Face Wash,3,320,190,15,Cosmetics
+2026-10-24,Cotton Kurti,2,1250,820,20,Fashion
+2026-10-24,Denim Jeans,3,1650,1100,13,Fashion
+2026-10-24,USB-C Cable 1m,6,250,140,19,Phone Accessories
+2026-10-24,Earbuds Case,3,480,300,16,Phone Accessories
+2026-10-24,Screen Protector,5,180,85,17,Phone Accessories
+2026-10-24,Ceramic Mug,1,520,330,11,Home
+2026-10-24,Aroma Candle,2,390,240,10,Home
+2026-10-24,Gift Wrapping Paper,3,120,60,27,Stationery
+2026-10-25,Matte Lipstick,1,450,260,20,Cosmetics
+2026-10-25,Aloe Face Wash,2,320,190,13,Cosmetics
+2026-10-25,Cotton Kurti,1,1250,820,19,Fashion
+2026-10-25,Denim Jeans,3,1650,1100,10,Fashion
+2026-10-25,USB-C Cable 1m,4,250,140,15,Phone Accessories
+2026-10-25,Earbuds Case,3,480,300,13,Phone Accessories
+2026-10-25,Screen Protector,2,180,85,15,Phone Accessories
+2026-10-25,Ceramic Mug,1,520,330,10,Home
+2026-10-25,Aroma Candle,2,390,240,8,Home
+2026-10-25,Gift Wrapping Paper,4,120,60,23,Stationery
+2026-10-26,Matte Lipstick,4,450,260,16,Cosmetics
+2026-10-26,Aloe Face Wash,2,320,190,11,Cosmetics
+2026-10-26,Cotton Kurti,2,1250,820,17,Fashion
+2026-10-26,Denim Jeans,2,1650,1100,8,Fashion
+2026-10-26,USB-C Cable 1m,2,250,140,13,Phone Accessories
+2026-10-26,Earbuds Case,1,480,300,12,Phone Accessories
+2026-10-26,Screen Protector,3,180,85,12,Phone Accessories
+2026-10-26,Ceramic Mug,2,520,330,8,Home
+2026-10-26,Aroma Candle,1,390,240,7,Home
+2026-10-26,Gift Wrapping Paper,3,120,60,20,Stationery
+2026-10-27,Matte Lipstick,4,450,260,12,Cosmetics
+2026-10-27,Aloe Face Wash,3,320,190,32,Cosmetics
+2026-10-27,Cotton Kurti,1,1250,820,16,Fashion
+2026-10-27,Denim Jeans,1,1650,1100,7,Fashion
+2026-10-27,USB-C Cable 1m,3,250,140,50,Phone Accessories
+2026-10-27,Earbuds Case,3,480,300,9,Phone Accessories
+2026-10-27,Screen Protector,5,180,85,43,Phone Accessories
+2026-10-27,Ceramic Mug,2,520,330,6,Home
+2026-10-27,Aroma Candle,1,390,240,6,Home
+2026-10-27,Gift Wrapping Paper,3,120,60,17,Stationery
+2026-10-28,Matte Lipstick,3,450,260,39,Cosmetics
+2026-10-28,Aloe Face Wash,2,320,190,30,Cosmetics
+2026-10-28,Cotton Kurti,1,1250,820,15,Fashion
+2026-10-28,Denim Jeans,0,1650,1100,7,Fashion
+2026-10-28,USB-C Cable 1m,3,250,140,47,Phone Accessories
+2026-10-28,Earbuds Case,3,480,300,30,Phone Accessories
+2026-10-28,Screen Protector,3,180,85,40,Phone Accessories
+2026-10-28,Ceramic Mug,1,520,330,17,Home
+2026-10-28,Aroma Candle,0,390,240,6,Home
+2026-10-28,Gift Wrapping Paper,3,120,60,14,Stationery
+2026-10-29,Matte Lipstick,4,450,260,35,Cosmetics
+2026-10-29,Aloe Face Wash,3,320,190,27,Cosmetics
+2026-10-29,Cotton Kurti,2,1250,820,13,Fashion
+2026-10-29,Denim Jeans,2,1650,1100,21,Fashion
+2026-10-29,USB-C Cable 1m,5,250,140,42,Phone Accessories
+2026-10-29,Earbuds Case,2,480,300,28,Phone Accessories
+2026-10-29,Screen Protector,4,180,85,36,Phone Accessories
+2026-10-29,Ceramic Mug,1,520,330,16,Home
+2026-10-29,Aroma Candle,1,390,240,5,Home
+2026-10-29,Gift Wrapping Paper,3,120,60,11,Stationery
+2026-10-30,Matte Lipstick,4,450,260,31,Cosmetics
+2026-10-30,Aloe Face Wash,3,320,190,24,Cosmetics
+2026-10-30,Cotton Kurti,1,1250,820,12,Fashion
+2026-10-30,Denim Jeans,2,1650,1100,19,Fashion
+2026-10-30,USB-C Cable 1m,7,250,140,35,Phone Accessories
+2026-10-30,Earbuds Case,3,480,300,25,Phone Accessories
+2026-10-30,Screen Protector,5,180,85,31,Phone Accessories
+2026-10-30,Ceramic Mug,1,520,330,15,Home
+2026-10-30,Aroma Candle,1,390,240,16,Home
+2026-10-30,Gift Wrapping Paper,4,120,60,37,Stationery
+2026-10-31,Matte Lipstick,4,450,260,27,Cosmetics
+2026-10-31,Aloe Face Wash,3,320,190,21,Cosmetics
+2026-10-31,Cotton Kurti,2,1250,820,10,Fashion
+2026-10-31,Denim Jeans,3,1650,1100,16,Fashion
+2026-10-31,USB-C Cable 1m,5,250,140,30,Phone Accessories
+2026-10-31,Earbuds Case,3,480,300,22,Phone Accessories
+2026-10-31,Screen Protector,4,180,85,27,Phone Accessories
+2026-10-31,Ceramic Mug,1,520,330,14,Home
+2026-10-31,Aroma Candle,1,390,240,15,Home
+2026-10-31,Gift Wrapping Paper,4,120,60,33,Stationery
+2026-11-01,Matte Lipstick,3,450,260,24,Cosmetics
+2026-11-01,Aloe Face Wash,3,320,190,18,Cosmetics
+2026-11-01,Cotton Kurti,2,1250,820,8,Fashion
+2026-11-01,Denim Jeans,2,1650,1100,14,Fashion
+2026-11-01,USB-C Cable 1m,5,250,140,25,Phone Accessories
+2026-11-01,Earbuds Case,3,480,300,19,Phone Accessories
+2026-11-01,Screen Protector,2,180,85,25,Phone Accessories
+2026-11-01,Ceramic Mug,0,520,330,14,Home
+2026-11-01,Aroma Candle,1,390,240,14,Home
+2026-11-01,Gift Wrapping Paper,3,120,60,30,Stationery
+2026-11-02,Matte Lipstick,2,450,260,22,Cosmetics
+2026-11-02,Aloe Face Wash,2,320,190,16,Cosmetics
+2026-11-02,Cotton Kurti,2,1250,820,26,Fashion
+2026-11-02,Denim Jeans,1,1650,1100,13,Fashion
+2026-11-02,USB-C Cable 1m,4,250,140,21,Phone Accessories
+2026-11-02,Earbuds Case,2,480,300,17,Phone Accessories
+2026-11-02,Screen Protector,5,180,85,20,Phone Accessories
+2026-11-02,Ceramic Mug,2,520,330,12,Home
+2026-11-02,Aroma Candle,2,390,240,12,Home
+2026-11-02,Gift Wrapping Paper,4,120,60,26,Stationery
+2026-11-03,Matte Lipstick,3,450,260,19,Cosmetics
+2026-11-03,Aloe Face Wash,4,320,190,12,Cosmetics
+2026-11-03,Cotton Kurti,2,1250,820,24,Fashion
+2026-11-03,Denim Jeans,1,1650,1100,12,Fashion
+2026-11-03,USB-C Cable 1m,4,250,140,17,Phone Accessories
+2026-11-03,Earbuds Case,2,480,300,15,Phone Accessories
+2026-11-03,Screen Protector,4,180,85,16,Phone Accessories
+2026-11-03,Ceramic Mug,1,520,330,11,Home
+2026-11-03,Aroma Candle,1,390,240,11,Home
+2026-11-03,Gift Wrapping Paper,2,120,60,24,Stationery
+2026-11-04,Matte Lipstick,4,450,260,15,Cosmetics
+2026-11-04,Aloe Face Wash,2,320,190,10,Cosmetics
+2026-11-04,Cotton Kurti,1,1250,820,23,Fashion
+2026-11-04,Denim Jeans,0,1650,1100,12,Fashion
+2026-11-04,USB-C Cable 1m,4,250,140,13,Phone Accessories
+2026-11-04,Earbuds Case,2,480,300,13,Phone Accessories
+2026-11-04,Screen Protector,5,180,85,11,Phone Accessories
+2026-11-04,Ceramic Mug,1,520,330,10,Home
+2026-11-04,Aroma Candle,1,390,240,10,Home
+2026-11-04,Gift Wrapping Paper,3,120,60,21,Stationery
+2026-11-05,Matte Lipstick,3,450,260,12,Cosmetics
+2026-11-05,Aloe Face Wash,1,320,190,9,Cosmetics
+2026-11-05,Cotton Kurti,2,1250,820,21,Fashion
+2026-11-05,Denim Jeans,1,1650,1100,11,Fashion
+2026-11-05,USB-C Cable 1m,3,250,140,50,Phone Accessories
+2026-11-05,Earbuds Case,2,480,300,11,Phone Accessories
+2026-11-05,Screen Protector,5,180,85,42,Phone Accessories
+2026-11-05,Ceramic Mug,1,520,330,9,Home
+2026-11-05,Aroma Candle,0,390,240,10,Home
+2026-11-05,Gift Wrapping Paper,3,120,60,18,Stationery
+2026-11-06,Matte Lipstick,5,450,260,37,Cosmetics
+2026-11-06,Aloe Face Wash,4,320,190,29,Cosmetics
+2026-11-06,Cotton Kurti,2,1250,820,19,Fashion
+2026-11-06,Denim Jeans,2,1650,1100,9,Fashion
+2026-11-06,USB-C Cable 1m,6,250,140,44,Phone Accessories
+2026-11-06,Earbuds Case,3,480,300,32,Phone Accessories
+2026-11-06,Screen Protector,4,180,85,38,Phone Accessories
+2026-11-06,Ceramic Mug,1,520,330,8,Home
+2026-11-06,Aroma Candle,1,390,240,9,Home
+2026-11-06,Gift Wrapping Paper,3,120,60,15,Stationery
+2026-11-07,Matte Lipstick,5,450,260,32,Cosmetics
+2026-11-07,Aloe Face Wash,2,320,190,27,Cosmetics
+2026-11-07,Cotton Kurti,3,1250,820,16,Fashion
+2026-11-07,Denim Jeans,3,1650,1100,6,Fashion
+2026-11-07,USB-C Cable 1m,7,250,140,37,Phone Accessories
+2026-11-07,Earbuds Case,3,480,300,29,Phone Accessories
+2026-11-07,Screen Protector,4,180,85,34,Phone Accessories
+2026-11-07,Ceramic Mug,2,520,330,6,Home
+2026-11-07,Aroma Candle,1,390,240,8,Home
+2026-11-07,Gift Wrapping Paper,5,120,60,10,Stationery
+2026-11-08,Matte Lipstick,4,450,260,28,Cosmetics
+2026-11-08,Aloe Face Wash,1,320,190,26,Cosmetics
+2026-11-08,Cotton Kurti,1,1250,820,15,Fashion
+2026-11-08,Denim Jeans,2,1650,1100,20,Fashion
+2026-11-08,USB-C Cable 1m,5,250,140,32,Phone Accessories
+2026-11-08,Earbuds Case,2,480,300,27,Phone Accessories
+2026-11-08,Screen Protector,2,180,85,32,Phone Accessories
+2026-11-08,Ceramic Mug,1,520,330,17,Home
+2026-11-08,Aroma Candle,1,390,240,7,Home
+2026-11-08,Gift Wrapping Paper,3,120,60,37,Stationery
+2026-11-09,Matte Lipstick,4,450,260,24,Cosmetics
+2026-11-09,Aloe Face Wash,2,320,190,24,Cosmetics
+2026-11-09,Cotton Kurti,3,1250,820,12,Fashion
+2026-11-09,Denim Jeans,2,1650,1100,18,Fashion
+2026-11-09,USB-C Cable 1m,2,250,140,30,Phone Accessories
+2026-11-09,Earbuds Case,2,480,300,25,Phone Accessories
+2026-11-09,Screen Protector,4,180,85,28,Phone Accessories
+2026-11-09,Ceramic Mug,1,520,330,16,Home
+2026-11-09,Aroma Candle,2,390,240,5,Home
+2026-11-09,Gift Wrapping Paper,2,120,60,35,Stationery
+2026-11-10,Matte Lipstick,2,450,260,22,Cosmetics
+2026-11-10,Aloe Face Wash,4,320,190,20,Cosmetics
+2026-11-10,Cotton Kurti,2,1250,820,10,Fashion
+2026-11-10,Denim Jeans,2,1650,1100,16,Fashion
+2026-11-10,USB-C Cable 1m,3,250,140,27,Phone Accessories
+2026-11-10,Earbuds Case,2,480,300,23,Phone Accessories
+2026-11-10,Screen Protector,4,180,85,24,Phone Accessories
+2026-11-10,Ceramic Mug,2,520,330,14,Home
+2026-11-10,Aroma Candle,0,390,240,5,Home
+2026-11-10,Gift Wrapping Paper,2,120,60,33,Stationery
+2026-11-11,Matte Lipstick,3,450,260,19,Cosmetics
+2026-11-11,Aloe Face Wash,2,320,190,18,Cosmetics
+2026-11-11,Cotton Kurti,3,1250,820,7,Fashion
+2026-11-11,Denim Jeans,1,1650,1100,15,Fashion
+2026-11-11,USB-C Cable 1m,4,250,140,23,Phone Accessories
+2026-11-11,Earbuds Case,3,480,300,20,Phone Accessories
+2026-11-11,Screen Protector,4,180,85,20,Phone Accessories
+2026-11-11,Ceramic Mug,1,520,330,13,Home
+2026-11-11,Aroma Candle,0,390,240,5,Home
+2026-11-11,Gift Wrapping Paper,2,120,60,31,Stationery
+2026-11-12,Matte Lipstick,2,450,260,17,Cosmetics
+2026-11-12,Aloe Face Wash,3,320,190,15,Cosmetics
+2026-11-12,Cotton Kurti,1,1250,820,26,Fashion
+2026-11-12,Denim Jeans,1,1650,1100,14,Fashion
+2026-11-12,USB-C Cable 1m,3,250,140,20,Phone Accessories
+2026-11-12,Earbuds Case,3,480,300,17,Phone Accessories
+2026-11-12,Screen Protector,3,180,85,17,Phone Accessories
+2026-11-12,Ceramic Mug,1,520,330,12,Home
+2026-11-12,Aroma Candle,1,390,240,16,Home
+2026-11-12,Gift Wrapping Paper,1,120,60,30,Stationery
+2026-11-13,Matte Lipstick,3,450,260,14,Cosmetics
+2026-11-13,Aloe Face Wash,3,320,190,12,Cosmetics
+2026-11-13,Cotton Kurti,2,1250,820,24,Fashion
+2026-11-13,Denim Jeans,3,1650,1100,11,Fashion
+2026-11-13,USB-C Cable 1m,6,250,140,14,Phone Accessories
+2026-11-13,Earbuds Case,4,480,300,13,Phone Accessories
+2026-11-13,Screen Protector,6,180,85,11,Phone Accessories
+2026-11-13,Ceramic Mug,1,520,330,11,Home
+2026-11-13,Aroma Candle,1,390,240,15,Home
+2026-11-13,Gift Wrapping Paper,3,120,60,27,Stationery
+2026-11-14,Matte Lipstick,2,450,260,12,Cosmetics
+2026-11-14,Aloe Face Wash,2,320,190,10,Cosmetics
+2026-11-14,Cotton Kurti,3,1250,820,21,Fashion
+2026-11-14,Denim Jeans,2,1650,1100,9,Fashion
+2026-11-14,USB-C Cable 1m,7,250,140,47,Phone Accessories
+2026-11-14,Earbuds Case,3,480,300,10,Phone Accessories
+2026-11-14,Screen Protector,4,180,85,43,Phone Accessories
+2026-11-14,Ceramic Mug,1,520,330,10,Home
+2026-11-14,Aroma Candle,1,390,240,14,Home
+2026-11-14,Gift Wrapping Paper,5,120,60,22,Stationery
+2026-11-15,Matte Lipstick,3,450,260,39,Cosmetics
+2026-11-15,Aloe Face Wash,2,320,190,32,Cosmetics
+2026-11-15,Cotton Kurti,2,1250,820,19,Fashion
+2026-11-15,Denim Jeans,1,1650,1100,8,Fashion
+2026-11-15,USB-C Cable 1m,3,250,140,44,Phone Accessories
+2026-11-15,Earbuds Case,1,480,300,9,Phone Accessories
+2026-11-15,Screen Protector,2,180,85,41,Phone Accessories
+2026-11-15,Ceramic Mug,2,520,330,8,Home
+2026-11-15,Aroma Candle,0,390,240,14,Home
+2026-11-15,Gift Wrapping Paper,3,120,60,19,Stationery
+2026-11-16,Matte Lipstick,2,450,260,37,Cosmetics
+2026-11-16,Aloe Face Wash,3,320,190,29,Cosmetics
+2026-11-16,Cotton Kurti,2,1250,820,17,Fashion
+2026-11-16,Denim Jeans,2,1650,1100,6,Fashion
+2026-11-16,USB-C Cable 1m,5,250,140,39,Phone Accessories
+2026-11-16,Earbuds Case,2,480,300,31,Phone Accessories
+2026-11-16,Screen Protector,5,180,85,36,Phone Accessories
+2026-11-16,Ceramic Mug,2,520,330,6,Home
+2026-11-16,Aroma Candle,1,390,240,13,Home
+2026-11-16,Gift Wrapping Paper,2,120,60,17,Stationery
+2026-11-17,Matte Lipstick,2,450,260,35,Cosmetics
+2026-11-17,Aloe Face Wash,3,320,190,26,Cosmetics
+2026-11-17,Cotton Kurti,2,1250,820,15,Fashion
+2026-11-17,Denim Jeans,1,1650,1100,21,Fashion
+2026-11-17,USB-C Cable 1m,3,250,140,36,Phone Accessories
+2026-11-17,Earbuds Case,2,480,300,29,Phone Accessories
+2026-11-17,Screen Protector,4,180,85,32,Phone Accessories
+2026-11-17,Ceramic Mug,2,520,330,16,Home
+2026-11-17,Aroma Candle,1,390,240,12,Home
+2026-11-17,Gift Wrapping Paper,1,120,60,16,Stationery
+2026-11-18,Matte Lipstick,3,450,260,32,Cosmetics
+2026-11-18,Aloe Face Wash,2,320,190,24,Cosmetics
+2026-11-18,Cotton Kurti,2,1250,820,13,Fashion
+2026-11-18,Denim Jeans,0,1650,1100,21,Fashion
+2026-11-18,USB-C Cable 1m,4,250,140,32,Phone Accessories
+2026-11-18,Earbuds Case,3,480,300,26,Phone Accessories
+2026-11-18,Screen Protector,4,180,85,28,Phone Accessories
+2026-11-18,Ceramic Mug,2,520,330,14,Home
+2026-11-18,Aroma Candle,1,390,240,11,Home
+2026-11-18,Gift Wrapping Paper,3,120,60,13,Stationery
+2026-11-19,Matte Lipstick,2,450,260,30,Cosmetics
+2026-11-19,Aloe Face Wash,3,320,190,21,Cosmetics
+2026-11-19,Cotton Kurti,2,1250,820,11,Fashion
+2026-11-19,Denim Jeans,2,1650,1100,19,Fashion
+2026-11-19,USB-C Cable 1m,4,250,140,28,Phone Accessories
+2026-11-19,Earbuds Case,3,480,300,23,Phone Accessories
+2026-11-19,Screen Protector,4,180,85,24,Phone Accessories
+2026-11-19,Ceramic Mug,1,520,330,13,Home
+2026-11-19,Aroma Candle,0,390,240,11,Home
+2026-11-19,Gift Wrapping Paper,3,120,60,10,Stationery
+2026-11-20,Matte Lipstick,4,450,260,26,Cosmetics
+2026-11-20,Aloe Face Wash,3,320,190,18,Cosmetics
+2026-11-20,Cotton Kurti,3,1250,820,8,Fashion
+2026-11-20,Denim Jeans,3,1650,1100,16,Fashion
+2026-11-20,USB-C Cable 1m,8,250,140,20,Phone Accessories
+2026-11-20,Earbuds Case,4,480,300,19,Phone Accessories
+2026-11-20,Screen Protector,4,180,85,20,Phone Accessories
+2026-11-20,Ceramic Mug,2,520,330,11,Home
+2026-11-20,Aroma Candle,1,390,240,10,Home
+2026-11-20,Gift Wrapping Paper,3,120,60,37,Stationery
+2026-11-21,Matte Lipstick,3,450,260,23,Cosmetics
+2026-11-21,Aloe Face Wash,2,320,190,16,Cosmetics
+2026-11-21,Cotton Kurti,3,1250,820,25,Fashion
+2026-11-21,Denim Jeans,2,1650,1100,14,Fashion
+2026-11-21,USB-C Cable 1m,7,250,140,13,Phone Accessories
+2026-11-21,Earbuds Case,2,480,300,17,Phone Accessories
+2026-11-21,Screen Protector,4,180,85,16,Phone Accessories
+2026-11-21,Ceramic Mug,1,520,330,10,Home
+2026-11-21,Aroma Candle,1,390,240,9,Home
+2026-11-21,Gift Wrapping Paper,5,120,60,32,Stationery
+2026-11-22,Matte Lipstick,4,450,260,19,Cosmetics
+2026-11-22,Aloe Face Wash,3,320,190,13,Cosmetics
+2026-11-22,Cotton Kurti,3,1250,820,22,Fashion
+2026-11-22,Denim Jeans,2,1650,1100,12,Fashion
+2026-11-22,USB-C Cable 1m,3,250,140,50,Phone Accessories
+2026-11-22,Earbuds Case,3,480,300,14,Phone Accessories
+2026-11-22,Screen Protector,2,180,85,14,Phone Accessories
+2026-11-22,Ceramic Mug,2,520,330,8,Home
+2026-11-22,Aroma Candle,1,390,240,8,Home
+2026-11-22,Gift Wrapping Paper,3,120,60,29,Stationery
+2026-11-23,Matte Lipstick,2,450,260,17,Cosmetics
+2026-11-23,Aloe Face Wash,4,320,190,9,Cosmetics
+2026-11-23,Cotton Kurti,2,1250,820,20,Fashion
+2026-11-23,Denim Jeans,1,1650,1100,11,Fashion
+2026-11-23,USB-C Cable 1m,3,250,140,47,Phone Accessories
+2026-11-23,Earbuds Case,3,480,300,11,Phone Accessories
+2026-11-23,Screen Protector,2,180,85,12,Phone Accessories
+2026-11-23,Ceramic Mug,2,520,330,6,Home
+2026-11-23,Aroma Candle,0,390,240,8,Home
+2026-11-23,Gift Wrapping Paper,4,120,60,25,Stationery
+2026-11-24,Matte Lipstick,4,450,260,13,Cosmetics
+2026-11-24,Aloe Face Wash,2,320,190,31,Cosmetics
+2026-11-24,Cotton Kurti,2,1250,820,18,Fashion
+2026-11-24,Denim Jeans,1,1650,1100,10,Fashion
+2026-11-24,USB-C Cable 1m,3,250,140,44,Phone Accessories
+2026-11-24,Earbuds Case,1,480,300,10,Phone Accessories
+2026-11-24,Screen Protector,4,180,85,44,Phone Accessories
+2026-11-24,Ceramic Mug,2,520,330,16,Home
+2026-11-24,Aroma Candle,1,390,240,7,Home
+2026-11-24,Gift Wrapping Paper,3,120,60,22,Stationery
+2026-11-25,Matte Lipstick,4,450,260,39,Cosmetics
+2026-11-25,Aloe Face Wash,3,320,190,28,Cosmetics
+2026-11-25,Cotton Kurti,1,1250,820,17,Fashion
+2026-11-25,Denim Jeans,1,1650,1100,9,Fashion
+2026-11-25,USB-C Cable 1m,2,250,140,42,Phone Accessories
+2026-11-25,Earbuds Case,3,480,300,31,Phone Accessories
+2026-11-25,Screen Protector,3,180,85,41,Phone Accessories
+2026-11-25,Ceramic Mug,2,520,330,14,Home
+2026-11-25,Aroma Candle,1,390,240,6,Home
+2026-11-25,Gift Wrapping Paper,2,120,60,20,Stationery
+2026-11-26,Matte Lipstick,2,450,260,37,Cosmetics
+2026-11-26,Aloe Face Wash,2,320,190,26,Cosmetics
+2026-11-26,Cotton Kurti,1,1250,820,16,Fashion
+2026-11-26,Denim Jeans,2,1650,1100,7,Fashion
+2026-11-26,USB-C Cable 1m,5,250,140,37,Phone Accessories
+2026-11-26,Earbuds Case,2,480,300,29,Phone Accessories
+2026-11-26,Screen Protector,5,180,85,36,Phone Accessories
+2026-11-26,Ceramic Mug,2,520,330,12,Home
+2026-11-26,Aroma Candle,1,390,240,5,Home
+2026-11-26,Gift Wrapping Paper,2,120,60,18,Stationery
+2026-11-27,Matte Lipstick,2,450,260,35,Cosmetics
+2026-11-27,Aloe Face Wash,2,320,190,24,Cosmetics
+2026-11-27,Cotton Kurti,2,1250,820,14,Fashion
+2026-11-27,Denim Jeans,1,1650,1100,6,Fashion
+2026-11-27,USB-C Cable 1m,8,250,140,29,Phone Accessories
+2026-11-27,Earbuds Case,4,480,300,25,Phone Accessories
+2026-11-27,Screen Protector,6,180,85,30,Phone Accessories
+2026-11-27,Ceramic Mug,1,520,330,11,Home
+2026-11-27,Aroma Candle,1,390,240,16,Home
+2026-11-27,Gift Wrapping Paper,5,120,60,13,Stationery
+2026-11-28,Matte Lipstick,3,450,260,32,Cosmetics
+2026-11-28,Aloe Face Wash,3,320,190,21,Cosmetics
+2026-11-28,Cotton Kurti,2,1250,820,12,Fashion
+2026-11-28,Denim Jeans,2,1650,1100,20,Fashion
+2026-11-28,USB-C Cable 1m,6,250,140,23,Phone Accessories
+2026-11-28,Earbuds Case,3,480,300,22,Phone Accessories
+2026-11-28,Screen Protector,3,180,85,27,Phone Accessories
+2026-11-28,Ceramic Mug,1,520,330,10,Home
+2026-11-28,Aroma Candle,1,390,240,15,Home
+2026-11-28,Gift Wrapping Paper,3,120,60,10,Stationery
+2026-11-29,Matte Lipstick,4,450,260,28,Cosmetics
+2026-11-29,Aloe Face Wash,3,320,190,18,Cosmetics
+2026-11-29,Cotton Kurti,1,1250,820,11,Fashion
+2026-11-29,Denim Jeans,2,1650,1100,18,Fashion
+2026-11-29,USB-C Cable 1m,5,250,140,18,Phone Accessories
+2026-11-29,Earbuds Case,3,480,300,19,Phone Accessories
+2026-11-29,Screen Protector,3,180,85,24,Phone Accessories
+2026-11-29,Ceramic Mug,1,520,330,9,Home
+2026-11-29,Aroma Candle,1,390,240,14,Home
+2026-11-29,Gift Wrapping Paper,2,120,60,38,Stationery
+2026-11-30,Matte Lipstick,3,450,260,25,Cosmetics
+2026-11-30,Aloe Face Wash,3,320,190,15,Cosmetics
+2026-11-30,Cotton Kurti,1,1250,820,10,Fashion
+2026-11-30,Denim Jeans,1,1650,1100,17,Fashion
+2026-11-30,USB-C Cable 1m,4,250,140,14,Phone Accessories
+2026-11-30,Earbuds Case,1,480,300,18,Phone Accessories
+2026-11-30,Screen Protector,3,180,85,21,Phone Accessories
+2026-11-30,Ceramic Mug,1,520,330,8,Home
+2026-11-30,Aroma Candle,1,390,240,13,Home
+2026-11-30,Gift Wrapping Paper,3,120,60,35,Stationery
+2026-12-01,Matte Lipstick,3,450,260,22,Cosmetics
+2026-12-01,Aloe Face Wash,2,320,190,13,Cosmetics
+2026-12-01,Cotton Kurti,2,1250,820,8,Fashion
+2026-12-01,Denim Jeans,1,1650,1100,16,Fashion
+2026-12-01,USB-C Cable 1m,4,250,140,50,Phone Accessories
+2026-12-01,Earbuds Case,3,480,300,15,Phone Accessories
+2026-12-01,Screen Protector,3,180,85,18,Phone Accessories
+2026-12-01,Ceramic Mug,1,520,330,7,Home
+2026-12-01,Aroma Candle,1,390,240,12,Home
+2026-12-01,Gift Wrapping Paper,2,120,60,33,Stationery
+2026-12-02,Matte Lipstick,4,450,260,18,Cosmetics
+2026-12-02,Aloe Face Wash,3,320,190,10,Cosmetics
+2026-12-02,Cotton Kurti,1,1250,820,7,Fashion
+2026-12-02,Denim Jeans,1,1650,1100,15,Fashion
+2026-12-02,USB-C Cable 1m,4,250,140,46,Phone Accessories
+2026-12-02,Earbuds Case,2,480,300,13,Phone Accessories
+2026-12-02,Screen Protector,3,180,85,15,Phone Accessories
+2026-12-02,Ceramic Mug,1,520,330,6,Home
+2026-12-02,Aroma Candle,0,390,240,12,Home
+2026-12-02,Gift Wrapping Paper,2,120,60,31,Stationery
+2026-12-03,Matte Lipstick,3,450,260,15,Cosmetics
+2026-12-03,Aloe Face Wash,1,320,190,9,Cosmetics
+2026-12-03,Cotton Kurti,1,1250,820,26,Fashion
+2026-12-03,Denim Jeans,1,1650,1100,14,Fashion
+2026-12-03,USB-C Cable 1m,4,250,140,42,Phone Accessories
+2026-12-03,Earbuds Case,2,480,300,11,Phone Accessories
+2026-12-03,Screen Protector,4,180,85,11,Phone Accessories
+2026-12-03,Ceramic Mug,2,520,330,16,Home
+2026-12-03,Aroma Candle,1,390,240,11,Home
+2026-12-03,Gift Wrapping Paper,3,120,60,28,Stationery
+2026-12-04,Matte Lipstick,3,450,260,12,Cosmetics
+2026-12-04,Aloe Face Wash,2,320,190,31,Cosmetics
+2026-12-04,Cotton Kurti,1,1250,820,25,Fashion
+2026-12-04,Denim Jeans,1,1650,1100,13,Fashion
+2026-12-04,USB-C Cable 1m,7,250,140,35,Phone Accessories
+2026-12-04,Earbuds Case,3,480,300,32,Phone Accessories
+2026-12-04,Screen Protector,3,180,85,44,Phone Accessories
+2026-12-04,Ceramic Mug,1,520,330,15,Home
+2026-12-04,Aroma Candle,1,390,240,10,Home
+2026-12-04,Gift Wrapping Paper,3,120,60,25,Stationery
+2026-12-05,Matte Lipstick,3,450,260,39,Cosmetics
+2026-12-05,Aloe Face Wash,2,320,190,29,Cosmetics
+2026-12-05,Cotton Kurti,3,1250,820,22,Fashion
+2026-12-05,Denim Jeans,2,1650,1100,11,Fashion
+2026-12-05,USB-C Cable 1m,8,250,140,27,Phone Accessories
+2026-12-05,Earbuds Case,3,480,300,29,Phone Accessories
+2026-12-05,Screen Protector,3,180,85,41,Phone Accessories
+2026-12-05,Ceramic Mug,1,520,330,14,Home
+2026-12-05,Aroma Candle,2,390,240,8,Home
+2026-12-05,Gift Wrapping Paper,4,120,60,21,Stationery
+2026-12-06,Matte Lipstick,2,450,260,37,Cosmetics
+2026-12-06,Aloe Face Wash,2,320,190,27,Cosmetics
+2026-12-06,Cotton Kurti,3,1250,820,19,Fashion
+2026-12-06,Denim Jeans,2,1650,1100,9,Fashion
+2026-12-06,USB-C Cable 1m,4,250,140,23,Phone Accessories
+2026-12-06,Earbuds Case,2,480,300,27,Phone Accessories
+2026-12-06,Screen Protector,3,180,85,38,Phone Accessories
+2026-12-06,Ceramic Mug,2,520,330,12,Home
+2026-12-06,Aroma Candle,2,390,240,6,Home
+2026-12-06,Gift Wrapping Paper,4,120,60,17,Stationery
+2026-12-07,Matte Lipstick,2,450,260,35,Cosmetics
+2026-12-07,Aloe Face Wash,2,320,190,25,Cosmetics
+2026-12-07,Cotton Kurti,1,1250,820,18,Fashion
+2026-12-07,Denim Jeans,1,1650,1100,8,Fashion
+2026-12-07,USB-C Cable 1m,3,250,140,20,Phone Accessories
+2026-12-07,Earbuds Case,1,480,300,26,Phone Accessories
+2026-12-07,Screen Protector,4,180,85,34,Phone Accessories
+2026-12-07,Ceramic Mug,1,520,330,11,Home
+2026-12-07,Aroma Candle,1,390,240,5,Home
+2026-12-07,Gift Wrapping Paper,4,120,60,13,Stationery
+2026-12-08,Matte Lipstick,2,450,260,33,Cosmetics
+2026-12-08,Aloe Face Wash,4,320,190,21,Cosmetics
+2026-12-08,Cotton Kurti,1,1250,820,17,Fashion
+2026-12-08,Denim Jeans,2,1650,1100,6,Fashion
+2026-12-08,USB-C Cable 1m,4,250,140,16,Phone Accessories
+2026-12-08,Earbuds Case,2,480,300,24,Phone Accessories
+2026-12-08,Screen Protector,3,180,85,31,Phone Accessories
+2026-12-08,Ceramic Mug,2,520,330,9,Home
+2026-12-08,Aroma Candle,1,390,240,16,Home
+2026-12-08,Gift Wrapping Paper,3,120,60,10,Stationery
+2026-12-09,Matte Lipstick,3,450,260,30,Cosmetics
+2026-12-09,Aloe Face Wash,2,320,190,19,Cosmetics
+2026-12-09,Cotton Kurti,2,1250,820,15,Fashion
+2026-12-09,Denim Jeans,1,1650,1100,21,Fashion
+2026-12-09,USB-C Cable 1m,5,250,140,51,Phone Accessories
+2026-12-09,Earbuds Case,2,480,300,22,Phone Accessories
+2026-12-09,Screen Protector,4,180,85,27,Phone Accessories
+2026-12-09,Ceramic Mug,2,520,330,7,Home
+2026-12-09,Aroma Candle,0,390,240,16,Home
+2026-12-09,Gift Wrapping Paper,1,120,60,39,Stationery
+2026-12-10,Matte Lipstick,2,450,260,28,Cosmetics
+2026-12-10,Aloe Face Wash,2,320,190,17,Cosmetics
+2026-12-10,Cotton Kurti,2,1250,820,13,Fashion
+2026-12-10,Denim Jeans,1,1650,1100,20,Fashion
+2026-12-10,USB-C Cable 1m,3,250,140,48,Phone Accessories
+2026-12-10,Earbuds Case,3,480,300,19,Phone Accessories
+2026-12-10,Screen Protector,4,180,85,23,Phone Accessories
+2026-12-10,Ceramic Mug,2,520,330,17,Home
+2026-12-10,Aroma Candle,1,390,240,15,Home
+2026-12-10,Gift Wrapping Paper,1,120,60,38,Stationery
+2026-12-11,Matte Lipstick,4,450,260,24,Cosmetics
+2026-12-11,Aloe Face Wash,1,320,190,16,Cosmetics
+2026-12-11,Cotton Kurti,2,1250,820,11,Fashion
+2026-12-11,Denim Jeans,2,1650,1100,18,Fashion
+2026-12-11,USB-C Cable 1m,6,250,140,42,Phone Accessories
+2026-12-11,Earbuds Case,3,480,300,16,Phone Accessories
+2026-12-11,Screen Protector,4,180,85,19,Phone Accessories
+2026-12-11,Ceramic Mug,1,520,330,16,Home
+2026-12-11,Aroma Candle,1,390,240,14,Home
+2026-12-11,Gift Wrapping Paper,3,120,60,35,Stationery
+2026-12-12,Matte Lipstick,4,450,260,20,Cosmetics
+2026-12-12,Aloe Face Wash,3,320,190,13,Cosmetics
+2026-12-12,Cotton Kurti,3,1250,820,8,Fashion
+2026-12-12,Denim Jeans,2,1650,1100,16,Fashion
+2026-12-12,USB-C Cable 1m,5,250,140,37,Phone Accessories
+2026-12-12,Earbuds Case,2,480,300,14,Phone Accessories
+2026-12-12,Screen Protector,3,180,85,16,Phone Accessories
+2026-12-12,Ceramic Mug,2,520,330,14,Home
+2026-12-12,Aroma Candle,1,390,240,13,Home
+2026-12-12,Gift Wrapping Paper,3,120,60,32,Stationery
+2026-12-13,Matte Lipstick,2,450,260,18,Cosmetics
+2026-12-13,Aloe Face Wash,3,320,190,10,Cosmetics
+2026-12-13,Cotton Kurti,2,1250,820,26,Fashion
+2026-12-13,Denim Jeans,2,1650,1100,14,Fashion
+2026-12-13,USB-C Cable 1m,5,250,140,32,Phone Accessories
+2026-12-13,Earbuds Case,2,480,300,12,Phone Accessories
+2026-12-13,Screen Protector,2,180,85,14,Phone Accessories
+2026-12-13,Ceramic Mug,1,520,330,13,Home
+2026-12-13,Aroma Candle,2,390,240,11,Home
+2026-12-13,Gift Wrapping Paper,3,120,60,29,Stationery

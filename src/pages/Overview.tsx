@@ -5,10 +5,11 @@ import { AlertCircle, AlertTriangle, Archive, ArrowRight, Package, Snowflake, Sp
 import { useApp } from '../context/AppContext';
 import { useStoreData } from '../lib/hooks';
 import { atRiskProducts, kpis, rowsOf, topProducts, totalSeries } from '../lib/derive';
-import { compactTaka, days, formatShortDate, number, taka } from '../lib/format';
+import { compactTaka, coverDays, formatShortDate, number, taka } from '../lib/format';
 import type { Lang } from '../types';
 import type { TextKey } from '../i18n';
 import { ClassBadge, CardSkeleton, EmptyState, ErrorState, GlassCard, KpiCard, SectionTitle, Segmented, StatusBadge } from '../components/ui';
+import { AskAiPanel } from '../components/AskAiPanel';
 
 const PRESETS: { id: string; key: TextKey }[] = [
   { id: 'order', key: 'overview.preset.order' },
@@ -24,6 +25,7 @@ export default function Overview() {
   const [range, setRange] = useState<'7' | '14' | '30'>('14');
   const [view, setView] = useState<'chart' | 'table'>('chart');
   const [asked, setAsked] = useState<string | null>('order');
+  const [mode, setMode] = useState<'quick' | 'ask'>('quick');
 
   const rows = useMemo(() => (dataset ? rowsOf(dataset) : []), [dataset]);
   const stats = useMemo(() => (dataset ? kpis(dataset) : null), [dataset]);
@@ -111,7 +113,7 @@ export default function Overview() {
         <KpiCard
           label={t('overview.kpiStock')}
           value={compactTaka(stats.stockValue, lang)}
-          sub={`${number(dataset.products.length, lang)} ${t('upload.products')}`}
+          sub={`${number((dataset.products ?? []).length, lang)} ${t('upload.products')}`}
           icon={<Package size={16} strokeWidth={1.9} />}
         />
         <KpiCard
@@ -165,7 +167,7 @@ export default function Overview() {
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-[13px] font-medium">{lang === 'bn' ? row.product.name_bn : row.product.name}</p>
                     <p className="text-[11.5px] text-[var(--muted)]">
-                      {days(row.rec.days_of_cover, lang)} · {t('overview.stockLabel')} {number(row.product.stock, lang)}
+                      {coverDays(row.rec.days_of_cover, row.rec.inputs_json?.dailyAvg ?? 0, lang)} · {t('overview.stockLabel')} {number(row.product.stock, lang)}
                     </p>
                   </div>
                   <div className="text-right">
@@ -190,7 +192,7 @@ export default function Overview() {
                 </div>
                 <p className="num mt-3 text-[20px] font-semibold leading-none">{number(row.product.stock, lang)}</p>
                 <p className="mt-1 text-[11px] text-[var(--muted)]">
-                  {lang === 'bn' ? row.product.unit_bn : row.product.unit} · {days(row.rec.days_of_cover, lang)}
+                  {lang === 'bn' ? row.product.unit_bn : row.product.unit} · {coverDays(row.rec.days_of_cover, row.rec.inputs_json?.dailyAvg ?? 0, lang)}
                 </p>
               </div>
             ))}
@@ -270,23 +272,50 @@ export default function Overview() {
         )}
       </GlassCard>
 
-      {/* Ask bar */}
+      {/* Ask bar: template chips stay on top, Ask AI is a separate tab */}
       <GlassCard className="p-4 sm:p-5">
-        <SectionTitle title={t('overview.askTitle')} hint={t('overview.askHint')} />
+        <SectionTitle
+          title={t('overview.askTitle')}
+          hint={t('overview.askHint')}
+          right={
+            <Segmented
+              label={t('ai.tabsLabel')}
+              value={mode}
+              onChange={setMode}
+              options={[
+                { value: 'quick', label: t('ai.tabQuick') },
+                { value: 'ask', label: t('ai.tabAsk') },
+              ]}
+            />
+          }
+        />
         <div className="mt-3 flex flex-wrap gap-2">
           {PRESETS.map((p) => (
-            <button key={p.id} type="button" className="chip" data-active={asked === p.id} onClick={() => setAsked(p.id)}>
+            <button
+              key={p.id}
+              type="button"
+              className="chip"
+              data-active={mode === 'quick' && asked === p.id}
+              onClick={() => {
+                setMode('quick');
+                setAsked(p.id);
+              }}
+            >
               {t(p.key)}
             </button>
           ))}
         </div>
-        <div className="glass-soft mt-3 p-4">
-          <p className="text-[13px] leading-relaxed">
-            <Sparkles size={14} strokeWidth={1.9} className="mr-1.5 inline align-[-2px] text-[var(--accent-2)]" aria-hidden="true" />
-            {answer}
-          </p>
-          <p className="mt-2 text-[11px] text-[var(--muted)]">{t('overview.answerNote', { n: number(rows.length, lang) })}</p>
-        </div>
+        {mode === 'quick' ? (
+          <div className="glass-soft mt-3 p-4">
+            <p className="text-[13px] leading-relaxed">
+              <Sparkles size={14} strokeWidth={1.9} className="mr-1.5 inline align-[-2px] text-[var(--accent-2)]" aria-hidden="true" />
+              {answer}
+            </p>
+            <p className="mt-2 text-[11px] text-[var(--muted)]">{t('overview.answerNote', { n: number(rows.length, lang) })}</p>
+          </div>
+        ) : (
+          <AskAiPanel dataset={dataset} />
+        )}
       </GlassCard>
     </div>
   );

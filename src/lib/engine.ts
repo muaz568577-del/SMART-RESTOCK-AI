@@ -119,7 +119,7 @@ function advisoryText(a: {
     : `${a.name} stock is fine (about ${d} days). No order needed now.`;
 }
 
-export function buildDatasetFromRows(rows: UploadRow[], storeType: Dataset['run']['store_type']): Dataset {
+export function buildDatasetFromRows(rows: UploadRow[], storeType: string): Dataset {
   const dates = dateRange(rows.reduce((m, r) => (r.date < m ? r.date : m), rows[0].date), rows.reduce((m, r) => (r.date > m ? r.date : m), rows[0].date));
   const index = new Map(dates.map((d, i) => [d, i]));
   const grouped = new Map<string, UploadRow[]>();
@@ -131,27 +131,28 @@ export function buildDatasetFromRows(rows: UploadRow[], storeType: Dataset['run'
 
   const products: Product[] = [];
   const seriesMap: Record<string, number[]> = {};
-  const meta = new Map<string, { price: number; cost: number; stock: number; category: string }>();
 
   let i = 0;
   for (const [name, list] of grouped) {
     i += 1;
     const sorted = [...list].sort((a, b) => a.date.localeCompare(b.date));
-    const lastPrice = [...sorted].reverse().find((r) => r.price !== undefined)?.price ?? 100;
-    const lastCost = [...sorted].reverse().find((r) => r.cost !== undefined)?.cost ?? Math.round(lastPrice * 0.8);
-    const lastStock = [...sorted].reverse().find((r) => r.stock !== undefined)?.stock ?? 0;
+    // The last row of a product holds its closing stock and its latest price.
+    const last = sorted[sorted.length - 1];
+    const lastPrice = last.price;
+    const lastCost = last.cost;
+    const lastStock = last.stock;
     const series = new Array(dates.length).fill(0);
     for (const row of sorted) series[index.get(row.date) ?? 0] += row.qty;
+    const category = last.category || 'General';
     const id = `up-${i}`;
     seriesMap[id] = series;
-    meta.set(id, { price: lastPrice, cost: lastCost, stock: lastStock, category: sorted[0].category ?? 'সাধারণ' });
     products.push({
       id,
       sku: `UP-${String(i).padStart(3, '0')}`,
       name,
       name_bn: name,
-      category: sorted[0].category ?? 'general',
-      category_bn: sorted[0].category ?? 'সাধারণ',
+      category,
+      category_bn: category,
       unit: 'unit',
       unit_bn: 'ইউনিট',
       price: lastPrice,
@@ -186,10 +187,12 @@ export function buildDatasetFromRows(rows: UploadRow[], storeType: Dataset['run'
     const errs = train.map((v, k) => v - (k ? train[k - 1] : v));
     const sigma = Math.sqrt(mean(errs.map((e) => e * e))) || 1;
 
-    const safety = Z * sigma * Math.sqrt(p.lead_time_days);
+    // No sales at all: there is no daily average, so do not divide by it and do
+    // not order more. The screens show "not enough data" for the cover days.
+    const safety = avg > 0 ? Z * sigma * Math.sqrt(p.lead_time_days) : 0;
     const target = avg * (p.lead_time_days + REVIEW_DAYS) + safety;
-    const qty = Math.max(0, Math.ceil(target - p.stock));
-    const doc = avg > 0 ? p.stock / Math.max(avg, 0.01) : HORIZON;
+    const qty = avg > 0 ? Math.max(0, Math.ceil(target - p.stock)) : 0;
+    const doc = avg > 0 ? p.stock / avg : HORIZON;
     const status: RiskStatus = doc <= p.lead_time_days ? 'urgent' : doc <= p.lead_time_days + REVIEW_DAYS ? 'warn' : 'ok';
     const daysUntil = Math.max(0, Math.floor(doc - p.lead_time_days));
     const reorderByIso = addDays(last, daysUntil);

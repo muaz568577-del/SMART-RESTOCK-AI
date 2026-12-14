@@ -3,7 +3,7 @@ import { Check, ChevronRight, Copy, Download } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { useStoreData } from '../lib/hooks';
 import { orderListText, rowsOf, STATUS_ORDER } from '../lib/derive';
-import { days, formatDate, number, taka } from '../lib/format';
+import { coverDays, formatDate, number, taka } from '../lib/format';
 import type { JoinedRow, RiskStatus } from '../types';
 import { CardSkeleton, EmptyState, ErrorState, GlassCard, PageHeader, Segmented, StatusBadge } from '../components/ui';
 
@@ -72,7 +72,7 @@ export default function Restock() {
     const lines = rows.map((r) => [
       lang === 'bn' ? r.product.name_bn : r.product.name,
       r.product.stock,
-      r.rec.days_of_cover.toFixed(1),
+      (r.rec.inputs_json?.dailyAvg ?? 0) > 0 ? Number(r.rec.days_of_cover ?? 0).toFixed(1) : '',
       r.rec.reorder_by,
       r.rec.reorder_qty,
       r.rec.status,
@@ -113,10 +113,10 @@ export default function Restock() {
             value={filter}
             onChange={setFilter}
             options={[
-              { value: 'all', label: `${t('restock.filterAll')} (${number(dataset.recommendations.length, lang)})` },
-              { value: 'urgent', label: `${t('status.urgent')} (${number(dataset.summary.urgent, lang)})` },
-              { value: 'warn', label: `${t('status.warn')} (${number(dataset.summary.warn, lang)})` },
-              { value: 'ok', label: `${t('status.ok')} (${number(dataset.summary.ok, lang)})` },
+              { value: 'all', label: `${t('restock.filterAll')} (${number((dataset.recommendations ?? []).length, lang)})` },
+              { value: 'urgent', label: `${t('status.urgent')} (${number(dataset.summary?.urgent ?? 0, lang)})` },
+              { value: 'warn', label: `${t('status.warn')} (${number(dataset.summary?.warn ?? 0, lang)})` },
+              { value: 'ok', label: `${t('status.ok')} (${number(dataset.summary?.ok ?? 0, lang)})` },
             ]}
           />
           <div className="flex items-center gap-2">
@@ -197,7 +197,7 @@ function Row({
           </div>
         </td>
         <td className="num text-right">{number(product.stock, lang)}</td>
-        <td className="num text-right">{days(rec.days_of_cover, lang)}</td>
+        <td className="num text-right">{coverDays(rec.days_of_cover, inp.dailyAvg ?? 0, lang)}</td>
         <td className="whitespace-nowrap text-[12.5px]">{byToday ? t('restock.today') : formatDate(rec.reorder_by, lang)}</td>
         <td className="num text-right font-semibold">
           {number(rec.reorder_qty, lang)} <span className="text-[11px] font-normal text-[var(--muted)]">{lang === 'bn' ? product.unit_bn : product.unit}</span>

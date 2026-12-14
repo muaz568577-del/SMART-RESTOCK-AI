@@ -14,18 +14,49 @@ export default function MoneyAtRisk() {
 
   const rows = useMemo(() => (dataset ? [...rowsOf(dataset)].sort((a, b) => b.rec.lost_sales_exposure - a.rec.lost_sales_exposure) : []), [dataset]);
   const stats = useMemo(() => (dataset ? kpis(dataset) : null), [dataset]);
-  const top10 = rows.slice(0, 10).map((r) => ({
-    name: lang === 'bn' ? r.product.name_bn.slice(0, 12) : r.product.name.slice(0, 14),
-    value: Math.round(r.rec.lost_sales_exposure),
-    status: r.rec.status,
-  }));
+  const top10 = useMemo(
+    () =>
+      rows.slice(0, 10).map((r) => {
+        const name = (lang === 'bn' ? r.product.name_bn || r.product.name : r.product.name) || '';
+        return {
+          name: name.slice(0, lang === 'bn' ? 12 : 14),
+          value: Math.round(r.rec.lost_sales_exposure ?? 0),
+          status: r.rec.status,
+        };
+      }),
+    [rows, lang],
+  );
 
-  if (isLoading) return <div className="space-y-4"><CardSkeleton lines={6} /></div>;
+  if (isLoading) {
+    return (
+      <div className="space-y-4">
+        <div className="grid gap-3 sm:grid-cols-3">
+          {Array.from({ length: 3 }).map((_, i) => (
+            <CardSkeleton key={i} lines={1} />
+          ))}
+        </div>
+        <CardSkeleton lines={6} />
+      </div>
+    );
+  }
   if (error) return <GlassCard><ErrorState message={error.message} onRetry={refetch} /></GlassCard>;
   if (!dataset || !stats) return <GlassCard><EmptyState title={t('common.empty.noData')} /></GlassCard>;
 
-  const marginAvg = dataset.products.length
-    ? dataset.products.reduce((s, p) => s + (p.price > 0 ? (p.price - p.cost) / p.price : 0), 0) / dataset.products.length
+  if (rows.length === 0) {
+    return (
+      <div className="space-y-4 fade-up">
+        <PageHeader title={t('mar.title')} subtitle={t('mar.subtitle')} />
+        <GlassCard>
+          <EmptyState title={t('common.empty.category')} />
+        </GlassCard>
+      </div>
+    );
+  }
+
+  const products = dataset.products ?? [];
+  const recommendations = dataset.recommendations ?? [];
+  const marginAvg = products.length
+    ? products.reduce((s, p) => s + (p.price > 0 ? (p.price - p.cost) / p.price : 0), 0) / products.length
     : 0;
 
   return (
@@ -108,13 +139,13 @@ export default function MoneyAtRisk() {
             <Assumption label={t('mar.margin')} value={`${number(marginAvg * 100, lang, 1)}%`} />
             <Assumption
               label={t('mar.unitsShort')}
-              value={number(dataset.recommendations.reduce((s, r) => s + r.shortage_units, 0), lang)}
+              value={number(recommendations.reduce((s, r) => s + (r.shortage_units ?? 0), 0), lang)}
             />
             <div className="glass-soft p-3 text-[11.5px] leading-relaxed text-[var(--muted)]">{t('mar.note')}</div>
             <p className="text-[11px] text-[var(--muted)]">
               {t('mar.productsDays', {
-                p: number(dataset.products.length, lang),
-                d: number(dataset.meta.history_days, lang),
+                p: number(products.length, lang),
+                d: number(dataset.meta?.history_days ?? 0, lang),
               })}
             </p>
             <p className="text-[11px] text-[var(--muted)]">{t('mar.totalStock')}: {compactTaka(stats.stockValue, lang)}</p>
