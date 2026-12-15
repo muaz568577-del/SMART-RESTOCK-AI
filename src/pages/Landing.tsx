@@ -14,6 +14,7 @@ import {
 } from '../landing/components/Sections';
 import { ContactCTA } from '../landing/components/ContactCTA';
 import { Footer } from '../landing/components/Footer';
+import { BusinessModelSection } from '../landing/components/BusinessModelSection';
 
 /** Marketing landing page (from the demandiq-website repo). */
 export default function Landing() {
@@ -52,6 +53,7 @@ export default function Landing() {
           <ManifestoSection />
           <SolutionsSection />
           <ServicesSection />
+          <BusinessModelSection />
           <ShowcaseSection />
           <WorkSection />
           <ContactCTA />
