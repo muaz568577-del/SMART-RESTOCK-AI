@@ -1,6 +1,38 @@
 @import 'tailwindcss';
 @import './landing/landing.css';
 
+@font-face {
+  font-family: 'Times New Roman';
+  src: url('/fonts/Times%20New%20Roman.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Times New Roman';
+  src: url('/fonts/Times%20New%20Roman%20-%20Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Times New Roman';
+  src: url('/fonts/Times%20New%20Roman%20-%20Italic.ttf') format('truetype');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Times New Roman';
+  src: url('/fonts/Times%20New%20Roman%20-%20Bold%20Italic.ttf') format('truetype');
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
 @theme {
   --color-bg: #0b0709;
   --color-surface: rgba(255, 255, 255, 0.05);

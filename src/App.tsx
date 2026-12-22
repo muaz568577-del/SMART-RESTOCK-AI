@@ -16,6 +16,8 @@ const Upload = lazy(() => import('./pages/Upload'));
 const StoreHome = lazy(() => import('./pages/store/StoreHome'));
 const StoreProduct = lazy(() => import('./pages/store/StoreProduct'));
 const StoreCart = lazy(() => import('./pages/store/StoreCart'));
+const DocsPage = lazy(() => import('./docs/DocsPage'));
+const DocsAdminPage = lazy(() => import('./docs/AdminPage'));
 
 function PageFallback() {
   return (
@@ -74,6 +76,11 @@ export function App() {
         <Route path="/store" element={<StoreHome />} />
         <Route path="/store/product/:id" element={<StoreProduct />} />
         <Route path="/store/cart" element={<StoreCart />} />
+
+
+
+        <Route path="/docs" element={<DocsPage />} />
+        <Route path="/docs/admin" element={<DocsAdminPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </Suspense>
