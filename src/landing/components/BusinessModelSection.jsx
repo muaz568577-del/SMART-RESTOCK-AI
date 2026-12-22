@@ -91,7 +91,6 @@ function priceFor(plan, billing) {
 
 export function BusinessModelSection() {
   const [billing, setBilling] = useState('monthly');
-  const [videoError, setVideoError] = useState(false);
 
   const proPlan = PLANS.find((plan) => plan.id === 'pro');
   const exampleSecondPro = proPlan
@@ -211,27 +210,15 @@ export function BusinessModelSection() {
         <div className="bm-video-block glass-box">
           <h3 className="bm-video-title">See how DemandIQ makes money for shops</h3>
 
-          {videoError ? (
-            <p className="bm-video-fallback" role="status">
-              The video could not be loaded. Please try again later.
-            </p>
-          ) : (
-            <video
-              className="bm-video"
-              controls
-              preload="metadata"
-              playsInline
-              aria-label="See how DemandIQ makes money for shops"
-              onError={() => setVideoError(true)}
-            >
-              <source
-                src="/videos/business-model.mp4"
-                type="video/mp4"
-                onError={() => setVideoError(true)}
-              />
-              Your browser does not support the video tag.
-            </video>
-          )}
+          <iframe
+            className="bm-video"
+            src="https://www.youtube.com/embed/vpkHdwsDw_8"
+            title="See how DemandIQ makes money for shops"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allowFullScreen
+          />
         </div>
       </div>
     </section>

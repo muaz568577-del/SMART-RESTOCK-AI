@@ -1,15 +1,14 @@
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { useSmoothScroll } from '../context/SmoothScrollProvider';
+import { CONTACT } from '../data/demandiqContent';
 
-const NAV_ITEMS = [
-  { label: 'Solutions', href: '#solutions', sectionIndex: 2 },
-  { label: 'Our Work', href: '#work', sectionIndex: 5 },
-  { label: "Let's Talk", href: '#contact', sectionIndex: 6 },
-];
+const NAV_LINK_CLASS =
+  'rounded-sm px-1 py-1 text-xs font-medium uppercase tracking-[0.16em] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6ea8ff]';
 
 export function NavBar({ menuOpen, onToggleMenu, menuButtonRef }) {
   const { scrollTo, activeSectionIndex } = useSmoothScroll();
+  const workActive = activeSectionIndex === 5;
 
   return (
     <header className="fixed inset-x-0 top-0 z-40 border-b border-white/[0.1] bg-white/[0.03] backdrop-blur-xl">
@@ -21,7 +20,7 @@ export function NavBar({ menuOpen, onToggleMenu, menuButtonRef }) {
             e.preventDefault();
             scrollTo('#hero');
           }}
-          className="group flex items-center gap-2.5 text-sm font-semibold tracking-[0.12em] text-[#f5f6fa] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6ea8ff] rounded-sm px-1 py-0.5"
+          className="group flex items-center gap-2.5 rounded-sm px-1 py-0.5 text-sm font-semibold tracking-[0.12em] text-[#f5f6fa] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6ea8ff]"
         >
           <img
             src="/logo.png"
@@ -34,15 +33,15 @@ export function NavBar({ menuOpen, onToggleMenu, menuButtonRef }) {
         </a>
 
         <div className="flex items-center gap-2 sm:gap-4">
-          {/* Desktop minimal nav */}
-          <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-7">
+          {/* Desktop minimal nav: landing sections, app pages and contact */}
+          <nav aria-label="Primary navigation" className="hidden items-center gap-6 lg:flex">
             <a
               href="#solutions"
               onClick={(e) => {
                 e.preventDefault();
                 scrollTo('#solutions');
               }}
-              className={`text-xs font-medium uppercase tracking-[0.16em] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6ea8ff] rounded-sm px-1 py-1 ${
+              className={`${NAV_LINK_CLASS} ${
                 activeSectionIndex === 2
                   ? 'text-[#6ea8ff]'
                   : 'text-[#f5f6fa]/75 hover:text-[#f5f6fa]'
@@ -57,33 +56,51 @@ export function NavBar({ menuOpen, onToggleMenu, menuButtonRef }) {
                 e.preventDefault();
                 scrollTo('#work');
               }}
-              className={`text-xs font-medium uppercase tracking-[0.16em] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6ea8ff] rounded-sm px-1 py-1 ${
-                activeSectionIndex === 5
-                  ? 'text-[#6ea8ff]'
-                  : 'text-[#f5f6fa]/75 hover:text-[#f5f6fa]'
+              aria-current={workActive ? 'true' : undefined}
+              className={`${NAV_LINK_CLASS} ${
+                workActive ? 'text-[#6ea8ff]' : 'text-[#f5f6fa]/75 hover:text-[#f5f6fa]'
               }`}
             >
-              Our Work
+              Work
             </a>
 
+            <Link
+              to="/app"
+              className={`${NAV_LINK_CLASS} text-[#f5f6fa]/75 hover:text-[#f5f6fa]`}
+            >
+              Dashboard
+            </Link>
+
+            <Link
+              to="/store"
+              className={`${NAV_LINK_CLASS} text-[#f5f6fa]/75 hover:text-[#f5f6fa]`}
+            >
+              Store
+            </Link>
+
+            <Link
+              to="/docs"
+              className={`${NAV_LINK_CLASS} text-[#f5f6fa]/75 hover:text-[#f5f6fa]`}
+            >
+              Docs
+            </Link>
+
             <a
-              href="#contact"
-              onClick={(e) => {
-                e.preventDefault();
-                scrollTo('#contact');
-              }}
-              className="text-xs font-medium uppercase tracking-[0.16em] text-[#f5f6fa]/75 transition-colors duration-200 hover:text-[#f5f6fa] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6ea8ff] rounded-sm px-1 py-1"
+              href={CONTACT.whatsappUrl}
+              target="_blank"
+              rel="noreferrer"
+              className={`${NAV_LINK_CLASS} text-[#f5f6fa]/75 hover:text-[#f5f6fa]`}
             >
               Let&apos;s Talk
             </a>
           </nav>
 
-          {/* See demo: opens the dashboard */}
+          {/* Open the app */}
           <Link
             to="/app"
             className="inline-flex items-center gap-1.5 rounded-full bg-[#f5f6fa] px-4 py-2 text-[12.5px] font-semibold text-[#06070c] transition-colors hover:bg-[#6ea8ff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6ea8ff] focus-visible:ring-offset-2 focus-visible:ring-offset-[#06070c]"
           >
-            <span>See demo</span>
+            <span>Open App</span>
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
           </Link>
 
@@ -107,7 +124,7 @@ export function NavBar({ menuOpen, onToggleMenu, menuButtonRef }) {
             aria-expanded={menuOpen}
             aria-controls="site-menu-overlay"
             aria-label={menuOpen ? 'Close menu overlay' : 'Open menu overlay'}
-            className="hidden lg:inline-flex items-center gap-2 rounded-full border border-white/10 px-3 py-1.5 text-[11px] font-medium uppercase tracking-[0.16em] text-[#f5f6fa]/70 transition-colors hover:border-white/25 hover:text-[#f5f6fa] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6ea8ff]"
+            className="hidden items-center gap-2 rounded-full border border-white/10 px-3 py-1.5 text-[11px] font-medium uppercase tracking-[0.16em] text-[#f5f6fa]/70 transition-colors hover:border-white/25 hover:text-[#f5f6fa] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6ea8ff] lg:inline-flex"
           >
             {menuOpen ? <X className="h-3.5 w-3.5" /> : <Menu className="h-3.5 w-3.5" />}
             <span>{menuOpen ? 'Close' : 'Index'}</span>
@@ -118,4 +135,12 @@ export function NavBar({ menuOpen, onToggleMenu, menuButtonRef }) {
   );
 }
 
-export { NAV_ITEMS };
+export const NAV_ITEMS = [
+  { label: 'Solutions', href: '#solutions', sectionIndex: 2 },
+  { label: 'Work', href: '#work', sectionIndex: 5 },
+  { label: 'Dashboard', to: '/app' },
+  { label: 'Store', to: '/store' },
+  { label: 'Docs', to: '/docs' },
+  { label: "Let's Talk", href: CONTACT.whatsappUrl, sectionIndex: 6 },
+  { label: 'Open App', to: '/app' },
+];

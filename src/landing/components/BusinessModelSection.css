@@ -61,7 +61,7 @@
 
 .lnd .bm-title {
   margin: 0;
-  font-family: 'Barlow Condensed', sans-serif;
+  font-family: var(--l-font-display);
   font-size: clamp(2rem, 4.4vw, 3.75rem);
   font-weight: 800;
   line-height: 0.98;
@@ -225,7 +225,7 @@
 
 .lnd .bm-plan-name {
   margin: 0;
-  font-family: 'Barlow Condensed', sans-serif;
+  font-family: var(--l-font-display);
   font-size: 1.75rem;
   font-weight: 700;
   line-height: 1;
@@ -267,7 +267,7 @@
 }
 
 .lnd .bm-amount {
-  font-family: 'Barlow Condensed', sans-serif;
+  font-family: var(--l-font-display);
   font-size: clamp(2rem, 2.6vw, 2.6rem);
   font-weight: 800;
   line-height: 1;
@@ -444,7 +444,7 @@
 
 .lnd .bm-video-title {
   margin: 0 0 1rem;
-  font-family: 'Barlow Condensed', sans-serif;
+  font-family: var(--l-font-display);
   font-size: clamp(1.5rem, 2.6vw, 2.25rem);
   font-weight: 700;
   line-height: 1;
