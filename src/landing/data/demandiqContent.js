@@ -189,6 +189,7 @@ export const APP_LINKS = [
   { label: 'Stock Health', to: '/app/stock-health', desc: 'Stock status for every product.' },
   { label: 'Events', to: '/app/events', desc: 'Discounts, sales and expiry events.' },
   { label: 'Upload CSV', to: '/app/upload', desc: 'Upload sales and stock data.' },
+  { label: 'Settings', to: '/app/settings', desc: 'Shop type, categories and planning settings.' },
   { label: 'Store', to: '/store', desc: 'Storefront, product pages and cart.' },
   { label: 'Docs', to: '/docs', desc: 'Pitch deck and product documentation.' },
 ];

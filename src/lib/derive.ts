@@ -1,9 +1,10 @@
 import type { Dataset, ForecastSeries, JoinedRow, Product, Recommendation, RiskStatus, StoreKey } from '../types';
 
-export const STORE_META: Record<StoreKey, { labelBn: string; labelEn: string; landing: string; icon: 'store' | 'bag' | 'building' }> = {
+export const STORE_META: Record<StoreKey, { labelBn: string; labelEn: string; landing: string; icon: 'store' | 'bag' | 'building' | 'shirt' }> = {
   supershop: { labelBn: 'সুপারশপ', labelEn: 'Supershop', landing: '/supershop', icon: 'store' },
   'online-seller': { labelBn: 'অনলাইন সেলার', labelEn: 'Online seller', landing: '/online-seller', icon: 'bag' },
-  'small-business': { labelBn: 'ছোট ব্যবসা', labelEn: 'Small business', landing: '/small-business', icon: 'building' },
+  'small-store': { labelBn: 'ছোট দোকান', labelEn: 'Small store', landing: '/small-store', icon: 'building' },
+  clothing: { labelBn: 'কাপড়ের দোকান', labelEn: 'Clothing', landing: '/clothing', icon: 'shirt' },
 };
 
 export const STATUS_ORDER: Record<RiskStatus, number> = { urgent: 0, warn: 1, ok: 2 };

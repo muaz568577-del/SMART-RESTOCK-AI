@@ -1,22 +1,28 @@
 import { useState, type ReactNode } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import {
+  ArrowLeft,
   Banknote,
   Building2,
   CalendarDays,
   HeartPulse,
   LayoutDashboard,
   LineChart,
+  LogOut,
   MoreHorizontal,
   PackageSearch,
+  Settings as SettingsIcon,
+  Shirt,
   ShoppingBag,
   ShoppingCart,
   Store,
   UploadCloud,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
+import { useAuth } from '../context/AuthContext';
 import { useStoreData } from '../lib/hooks';
 import { STORE_META } from '../lib/derive';
+import { SHOP_TYPE_KEYS, shopLabel } from '../lib/shopTypes';
 import type { StoreKey } from '../types';
 import { DemoBadge } from './ui';
 import { BrandLockup } from './Brand';
@@ -30,16 +36,18 @@ const NAV = [
   { to: '/app/stock-health', key: 'nav.stockHealth', Icon: HeartPulse },
   { to: '/app/events', key: 'nav.events', Icon: CalendarDays },
   { to: '/app/upload', key: 'nav.upload', Icon: UploadCloud },
+  { to: '/app/settings', key: 'nav.settings', Icon: SettingsIcon },
 ] as const;
 
-const STORE_ICONS = { store: Store, bag: ShoppingBag, building: Building2 } as const;
+const STORE_ICONS = { store: Store, bag: ShoppingBag, building: Building2, shirt: Shirt } as const;
 
 export function AppShell({ children }: { children: ReactNode }) {
-  const { t, lang, toggleLang, storeType, setStoreType, cartCount, uploaded } = useApp();
+  const { t, lang, toggleLang, storeType, setShopType, shop, cartCount, uploaded } = useApp();
+  const { user, signOut } = useAuth();
   const { dataset, source } = useStoreData();
   const [moreOpen, setMoreOpen] = useState(false);
   const navigate = useNavigate();
-  const businessName = lang === 'bn' ? dataset?.business.name_bn : dataset?.business.name;
+  const businessName = shop.name || (lang === 'bn' ? dataset?.business.name_bn : dataset?.business.name);
   const moreItems = NAV.slice(4);
   const StoreIcon = STORE_ICONS[STORE_META[storeType].icon];
 
@@ -73,10 +81,15 @@ export function AppShell({ children }: { children: ReactNode }) {
         </div>
 
         <div className="mt-auto space-y-2">
+          {user?.email ? (
+            <p className="truncate px-1 text-[11px] text-[var(--muted)]" title={user.email}>
+              {t('auth.signedInAs')}: {user.email}
+            </p>
+          ) : null}
           <div className="glass-soft p-3">
-            <p className="mb-2 text-[10.5px] uppercase tracking-wider text-[var(--muted)]">{t('common.category')}</p>
-            <div className="grid grid-cols-3 gap-1">
-              {(Object.keys(STORE_META) as StoreKey[]).map((key) => {
+            <p className="mb-2 text-[10.5px] uppercase tracking-wider text-[var(--muted)]">{t('auth.shopType')}</p>
+            <div className="grid grid-cols-2 gap-1">
+              {SHOP_TYPE_KEYS.map((key) => {
                 const Icon = STORE_ICONS[STORE_META[key].icon];
                 return (
                   <button
@@ -89,7 +102,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                       color: storeType === key ? 'var(--text)' : 'var(--muted)',
                     }}
                     onClick={() => {
-                      setStoreType(key);
+                      setShopType(key as StoreKey);
                       navigate('/app');
                     }}
                     aria-pressed={storeType === key}
@@ -97,7 +110,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                     <span className="mb-1 flex justify-center" aria-hidden="true">
                       <Icon size={15} strokeWidth={1.9} />
                     </span>
-                    {lang === 'bn' ? STORE_META[key].labelBn : STORE_META[key].labelEn}
+                    {shopLabel(key, lang)}
                   </button>
                 );
               })}
@@ -110,6 +123,18 @@ export function AppShell({ children }: { children: ReactNode }) {
             <ShoppingCart size={16} strokeWidth={1.9} aria-hidden="true" /> {t('nav.store')}
             {cartCount > 0 ? <span className="tag tag-accent ml-auto">{cartCount}</span> : null}
           </NavLink>
+          <NavLink to="/" className="btn btn-ghost w-full justify-start">
+            <ArrowLeft size={15} strokeWidth={1.9} aria-hidden="true" /> {t('auth.backHome')}
+          </NavLink>
+          <button
+            type="button"
+            className="btn btn-ghost w-full justify-start"
+            onClick={() => {
+              void signOut().then(() => navigate('/login', { replace: true }));
+            }}
+          >
+            <LogOut size={15} strokeWidth={1.9} aria-hidden="true" /> {t('auth.signOut')}
+          </button>
         </div>
       </aside>
 
@@ -136,7 +161,10 @@ export function AppShell({ children }: { children: ReactNode }) {
               </p>
               <span className="tag tag-neutral">
                 <StoreIcon size={13} strokeWidth={1.9} aria-hidden="true" />
-                {lang === 'bn' ? STORE_META[storeType].labelBn : STORE_META[storeType].labelEn}
+                {shopLabel(storeType, lang)}
+              </span>
+              <span className="tag tag-neutral">
+                {t('settings.categoryCount', { n: shop.categories.length })}
               </span>
               {uploaded ? <span className="tag tag-ok">{t('app.yourUpload')}</span> : <DemoBadge source={source} />}
             </div>
@@ -180,13 +208,54 @@ export function AppShell({ children }: { children: ReactNode }) {
         </div>
         {moreOpen ? (
           <div className="border-t border-white/10 bg-[rgba(18,12,16,0.96)] px-4 py-3">
+            <p className="mb-2 text-[10.5px] uppercase tracking-wider text-[var(--muted)]">{t('auth.shopType')}</p>
+            <div className="mb-3 grid grid-cols-4 gap-1.5">
+              {SHOP_TYPE_KEYS.map((key) => (
+                <button
+                  key={key}
+                  type="button"
+                  className="rounded-lg border px-1 py-2 text-[10.5px] leading-tight"
+                  style={{
+                    background: storeType === key ? 'rgba(197,139,176,0.22)' : 'rgba(255,255,255,0.04)',
+                    borderColor: storeType === key ? 'rgba(232,180,212,0.4)' : 'rgba(255,255,255,0.08)',
+                    color: storeType === key ? 'var(--text)' : 'var(--muted)',
+                  }}
+                  aria-pressed={storeType === key}
+                  onClick={() => {
+                    setShopType(key);
+                    setMoreOpen(false);
+                    navigate('/app');
+                  }}
+                >
+                  {shopLabel(key, lang)}
+                </button>
+              ))}
+            </div>
             <div className="grid grid-cols-2 gap-2">
               {[...moreItems, { to: '/store', key: 'nav.store', Icon: ShoppingCart } as const].map((item) => (
                 <NavLink key={item.to} to={item.to} className="chip justify-start" onClick={() => setMoreOpen(false)}>
                   <item.Icon size={15} strokeWidth={1.9} aria-hidden="true" /> {t(item.key)}
                 </NavLink>
               ))}
+              <NavLink to="/" className="chip justify-start" onClick={() => setMoreOpen(false)}>
+                <ArrowLeft size={15} strokeWidth={1.9} aria-hidden="true" /> {t('auth.backHome')}
+              </NavLink>
+              <button
+                type="button"
+                className="chip justify-start"
+                onClick={() => {
+                  setMoreOpen(false);
+                  void signOut().then(() => navigate('/login', { replace: true }));
+                }}
+              >
+                <LogOut size={15} strokeWidth={1.9} aria-hidden="true" /> {t('auth.signOut')}
+              </button>
             </div>
+            {user?.email ? (
+              <p className="mt-2 truncate text-[11px] text-[var(--muted)]">
+                {t('auth.signedInAs')}: {user.email}
+              </p>
+            ) : null}
           </div>
         ) : null}
       </nav>

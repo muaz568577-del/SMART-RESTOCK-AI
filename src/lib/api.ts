@@ -19,7 +19,8 @@ export interface Result<T> {
 export const DEMO_FILE: Record<StoreKey, 'supershop' | 'onlineseller' | 'small-business'> = {
   supershop: 'supershop',
   'online-seller': 'onlineseller',
-  'small-business': 'small-business',
+  'small-store': 'small-business',
+  clothing: 'small-business',
 };
 
 const DEMO_LOADERS: Record<string, () => Promise<{ default: Dataset }>> = {
@@ -245,7 +246,14 @@ async function liveDataset(storeType: StoreKey): Promise<Dataset> {
     run: { id: 'live', store_type: file, status: 'success', model_version: 'live', finished_at: today, notes: [] },
     business: {
       type: file,
-      name: storeType === 'online-seller' ? 'Nusrat Closet' : storeType === 'small-business' ? 'Karim Store' : 'Rahim Super Shop',
+      name:
+        storeType === 'online-seller'
+          ? 'Nusrat Closet'
+          : storeType === 'small-store'
+            ? 'Karim Store'
+            : storeType === 'clothing'
+              ? 'Dhaka Fashion'
+              : 'Rahim Super Shop',
       name_bn: 'আপনার দোকান',
     },
     products,

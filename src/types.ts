@@ -1,4 +1,4 @@
-export type StoreKey = 'supershop' | 'online-seller' | 'small-business';
+export type StoreKey = 'supershop' | 'online-seller' | 'small-store' | 'clothing';
 export type Lang = 'bn' | 'en';
 export type RiskStatus = 'urgent' | 'warn' | 'ok';
 export type StockClass = 'fast' | 'healthy' | 'slow' | 'dead';

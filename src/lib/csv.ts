@@ -61,7 +61,8 @@ const ALIASES: Record<Canonical, string[]> = {
 const HINTS: Record<StoreKey, string[]> = {
   supershop: ['rice', 'oil', 'milk', 'egg', 'snack'],
   'online-seller': ['lipstick', 'kurti', 'jeans', 'cable', 'earbud'],
-  'small-business': ['singara', 'paracetamol', 'stationery', 'pharmacy'],
+  'small-store': ['singara', 'paracetamol', 'stationery', 'pharmacy'],
+  clothing: ['panjabi', 'saree', 'kurti', 'shirt', 'sweater', 'hijab'],
 };
 
 const ISO_RE = /^(\d{4})-(\d{2})-(\d{2})$/;
@@ -164,7 +165,8 @@ export function parseCsv(text: string, selected: StoreKey = 'supershop'): ParseR
 const SAMPLE_FILES: Record<StoreKey, string> = {
   supershop: '/samples/demandiq-supershop.csv',
   'online-seller': '/samples/demandiq-online-seller.csv',
-  'small-business': '/samples/demandiq-small-business.csv',
+  'small-store': '/samples/demandiq-small-store.csv',
+  clothing: '/samples/demandiq-clothing.csv',
 };
 
 export function sampleUrl(storeType: StoreKey): string {

@@ -1,0 +1,561 @@
+﻿date,product,qty,price,cost,stock,category
+2026-10-05,Tea Cup (100 ml),2,20,12,38,Tea & Snacks
+2026-10-05,Singara,2,15,9,28,Tea & Snacks
+2026-10-05,Bread Loaf,2,60,46,16,Tea & Snacks
+2026-10-05,A4 Paper Ream,1,480,410,8,Stationery
+2026-10-05,Ball Pen (Blue),2,15,9,23,Stationery
+2026-10-05,Paracetamol Strip,0,25,16,20,Pharmacy
+2026-10-05,Antiseptic Liquid 100ml,1,190,150,7,Pharmacy
+2026-10-05,Hand Fan,0,120,85,16,Stationery
+2026-10-06,Tea Cup (100 ml),3,20,12,35,Tea & Snacks
+2026-10-06,Singara,1,15,9,27,Tea & Snacks
+2026-10-06,Bread Loaf,2,60,46,14,Tea & Snacks
+2026-10-06,A4 Paper Ream,0,480,410,8,Stationery
+2026-10-06,Ball Pen (Blue),1,15,9,22,Stationery
+2026-10-06,Paracetamol Strip,1,25,16,19,Pharmacy
+2026-10-06,Antiseptic Liquid 100ml,1,190,150,6,Pharmacy
+2026-10-06,Hand Fan,0,120,85,16,Stationery
+2026-10-07,Tea Cup (100 ml),4,20,12,31,Tea & Snacks
+2026-10-07,Singara,3,15,9,24,Tea & Snacks
+2026-10-07,Bread Loaf,1,60,46,13,Tea & Snacks
+2026-10-07,A4 Paper Ream,0,480,410,8,Stationery
+2026-10-07,Ball Pen (Blue),1,15,9,21,Stationery
+2026-10-07,Paracetamol Strip,1,25,16,18,Pharmacy
+2026-10-07,Antiseptic Liquid 100ml,1,190,150,5,Pharmacy
+2026-10-07,Hand Fan,0,120,85,16,Stationery
+2026-10-08,Tea Cup (100 ml),3,20,12,28,Tea & Snacks
+2026-10-08,Singara,1,15,9,23,Tea & Snacks
+2026-10-08,Bread Loaf,1,60,46,12,Tea & Snacks
+2026-10-08,A4 Paper Ream,0,480,410,8,Stationery
+2026-10-08,Ball Pen (Blue),1,15,9,20,Stationery
+2026-10-08,Paracetamol Strip,1,25,16,17,Pharmacy
+2026-10-08,Antiseptic Liquid 100ml,0,190,150,5,Pharmacy
+2026-10-08,Hand Fan,0,120,85,16,Stationery
+2026-10-09,Tea Cup (100 ml),3,20,12,25,Tea & Snacks
+2026-10-09,Singara,2,15,9,21,Tea & Snacks
+2026-10-09,Bread Loaf,2,60,46,10,Tea & Snacks
+2026-10-09,A4 Paper Ream,1,480,410,7,Stationery
+2026-10-09,Ball Pen (Blue),3,15,9,17,Stationery
+2026-10-09,Paracetamol Strip,1,25,16,16,Pharmacy
+2026-10-09,Antiseptic Liquid 100ml,0,190,150,5,Pharmacy
+2026-10-09,Hand Fan,0,120,85,16,Stationery
+2026-10-10,Tea Cup (100 ml),2,20,12,23,Tea & Snacks
+2026-10-10,Singara,2,15,9,19,Tea & Snacks
+2026-10-10,Bread Loaf,1,60,46,9,Tea & Snacks
+2026-10-10,A4 Paper Ream,2,480,410,5,Stationery
+2026-10-10,Ball Pen (Blue),3,15,9,14,Stationery
+2026-10-10,Paracetamol Strip,1,25,16,15,Pharmacy
+2026-10-10,Antiseptic Liquid 100ml,1,190,150,16,Pharmacy
+2026-10-10,Hand Fan,0,120,85,16,Stationery
+2026-10-11,Tea Cup (100 ml),2,20,12,21,Tea & Snacks
+2026-10-11,Singara,1,15,9,18,Tea & Snacks
+2026-10-11,Bread Loaf,1,60,46,32,Tea & Snacks
+2026-10-11,A4 Paper Ream,1,480,410,16,Stationery
+2026-10-11,Ball Pen (Blue),2,15,9,12,Stationery
+2026-10-11,Paracetamol Strip,0,25,16,15,Pharmacy
+2026-10-11,Antiseptic Liquid 100ml,0,190,150,16,Pharmacy
+2026-10-11,Hand Fan,0,120,85,16,Stationery
+2026-10-12,Tea Cup (100 ml),2,20,12,19,Tea & Snacks
+2026-10-12,Singara,2,15,9,16,Tea & Snacks
+2026-10-12,Bread Loaf,1,60,46,31,Tea & Snacks
+2026-10-12,A4 Paper Ream,0,480,410,16,Stationery
+2026-10-12,Ball Pen (Blue),2,15,9,46,Stationery
+2026-10-12,Paracetamol Strip,0,25,16,15,Pharmacy
+2026-10-12,Antiseptic Liquid 100ml,0,190,150,16,Pharmacy
+2026-10-12,Hand Fan,0,120,85,16,Stationery
+2026-10-13,Tea Cup (100 ml),3,20,12,16,Tea & Snacks
+2026-10-13,Singara,2,15,9,14,Tea & Snacks
+2026-10-13,Bread Loaf,1,60,46,30,Tea & Snacks
+2026-10-13,A4 Paper Ream,1,480,410,15,Stationery
+2026-10-13,Ball Pen (Blue),1,15,9,45,Stationery
+2026-10-13,Paracetamol Strip,1,25,16,14,Pharmacy
+2026-10-13,Antiseptic Liquid 100ml,0,190,150,16,Pharmacy
+2026-10-13,Hand Fan,0,120,85,16,Stationery
+2026-10-14,Tea Cup (100 ml),2,20,12,74,Tea & Snacks
+2026-10-14,Singara,2,15,9,62,Tea & Snacks
+2026-10-14,Bread Loaf,1,60,46,29,Tea & Snacks
+2026-10-14,A4 Paper Ream,1,480,410,14,Stationery
+2026-10-14,Ball Pen (Blue),2,15,9,43,Stationery
+2026-10-14,Paracetamol Strip,2,25,16,12,Pharmacy
+2026-10-14,Antiseptic Liquid 100ml,1,190,150,15,Pharmacy
+2026-10-14,Hand Fan,0,120,85,16,Stationery
+2026-10-15,Tea Cup (100 ml),3,20,12,71,Tea & Snacks
+2026-10-15,Singara,2,15,9,60,Tea & Snacks
+2026-10-15,Bread Loaf,2,60,46,27,Tea & Snacks
+2026-10-15,A4 Paper Ream,1,480,410,13,Stationery
+2026-10-15,Ball Pen (Blue),2,15,9,41,Stationery
+2026-10-15,Paracetamol Strip,1,25,16,11,Pharmacy
+2026-10-15,Antiseptic Liquid 100ml,1,190,150,14,Pharmacy
+2026-10-15,Hand Fan,0,120,85,16,Stationery
+2026-10-16,Tea Cup (100 ml),3,20,12,68,Tea & Snacks
+2026-10-16,Singara,3,15,9,57,Tea & Snacks
+2026-10-16,Bread Loaf,2,60,46,25,Tea & Snacks
+2026-10-16,A4 Paper Ream,1,480,410,12,Stationery
+2026-10-16,Ball Pen (Blue),2,15,9,39,Stationery
+2026-10-16,Paracetamol Strip,1,25,16,10,Pharmacy
+2026-10-16,Antiseptic Liquid 100ml,1,190,150,13,Pharmacy
+2026-10-16,Hand Fan,0,120,85,16,Stationery
+2026-10-17,Tea Cup (100 ml),3,20,12,65,Tea & Snacks
+2026-10-17,Singara,2,15,9,55,Tea & Snacks
+2026-10-17,Bread Loaf,2,60,46,23,Tea & Snacks
+2026-10-17,A4 Paper Ream,1,480,410,11,Stationery
+2026-10-17,Ball Pen (Blue),3,15,9,36,Stationery
+2026-10-17,Paracetamol Strip,2,25,16,38,Pharmacy
+2026-10-17,Antiseptic Liquid 100ml,1,190,150,12,Pharmacy
+2026-10-17,Hand Fan,0,120,85,16,Stationery
+2026-10-18,Tea Cup (100 ml),2,20,12,63,Tea & Snacks
+2026-10-18,Singara,1,15,9,54,Tea & Snacks
+2026-10-18,Bread Loaf,1,60,46,22,Tea & Snacks
+2026-10-18,A4 Paper Ream,0,480,410,11,Stationery
+2026-10-18,Ball Pen (Blue),2,15,9,34,Stationery
+2026-10-18,Paracetamol Strip,0,25,16,38,Pharmacy
+2026-10-18,Antiseptic Liquid 100ml,0,190,150,12,Pharmacy
+2026-10-18,Hand Fan,0,120,85,16,Stationery
+2026-10-19,Tea Cup (100 ml),2,20,12,61,Tea & Snacks
+2026-10-19,Singara,2,15,9,52,Tea & Snacks
+2026-10-19,Bread Loaf,2,60,46,20,Tea & Snacks
+2026-10-19,A4 Paper Ream,1,480,410,10,Stationery
+2026-10-19,Ball Pen (Blue),1,15,9,33,Stationery
+2026-10-19,Paracetamol Strip,1,25,16,37,Pharmacy
+2026-10-19,Antiseptic Liquid 100ml,1,190,150,11,Pharmacy
+2026-10-19,Hand Fan,0,120,85,16,Stationery
+2026-10-20,Tea Cup (100 ml),3,20,12,58,Tea & Snacks
+2026-10-20,Singara,2,15,9,50,Tea & Snacks
+2026-10-20,Bread Loaf,2,60,46,18,Tea & Snacks
+2026-10-20,A4 Paper Ream,1,480,410,9,Stationery
+2026-10-20,Ball Pen (Blue),1,15,9,32,Stationery
+2026-10-20,Paracetamol Strip,1,25,16,36,Pharmacy
+2026-10-20,Antiseptic Liquid 100ml,1,190,150,10,Pharmacy
+2026-10-20,Hand Fan,0,120,85,16,Stationery
+2026-10-21,Tea Cup (100 ml),3,20,12,55,Tea & Snacks
+2026-10-21,Singara,2,15,9,48,Tea & Snacks
+2026-10-21,Bread Loaf,1,60,46,17,Tea & Snacks
+2026-10-21,A4 Paper Ream,0,480,410,9,Stationery
+2026-10-21,Ball Pen (Blue),1,15,9,31,Stationery
+2026-10-21,Paracetamol Strip,1,25,16,35,Pharmacy
+2026-10-21,Antiseptic Liquid 100ml,1,190,150,9,Pharmacy
+2026-10-21,Hand Fan,0,120,85,16,Stationery
+2026-10-22,Tea Cup (100 ml),2,20,12,53,Tea & Snacks
+2026-10-22,Singara,2,15,9,46,Tea & Snacks
+2026-10-22,Bread Loaf,1,60,46,16,Tea & Snacks
+2026-10-22,A4 Paper Ream,1,480,410,8,Stationery
+2026-10-22,Ball Pen (Blue),2,15,9,29,Stationery
+2026-10-22,Paracetamol Strip,2,25,16,33,Pharmacy
+2026-10-22,Antiseptic Liquid 100ml,0,190,150,9,Pharmacy
+2026-10-22,Hand Fan,0,120,85,16,Stationery
+2026-10-23,Tea Cup (100 ml),3,20,12,50,Tea & Snacks
+2026-10-23,Singara,2,15,9,44,Tea & Snacks
+2026-10-23,Bread Loaf,1,60,46,15,Tea & Snacks
+2026-10-23,A4 Paper Ream,1,480,410,7,Stationery
+2026-10-23,Ball Pen (Blue),3,15,9,26,Stationery
+2026-10-23,Paracetamol Strip,2,25,16,31,Pharmacy
+2026-10-23,Antiseptic Liquid 100ml,1,190,150,8,Pharmacy
+2026-10-23,Hand Fan,0,120,85,16,Stationery
+2026-10-24,Tea Cup (100 ml),3,20,12,47,Tea & Snacks
+2026-10-24,Singara,3,15,9,41,Tea & Snacks
+2026-10-24,Bread Loaf,2,60,46,13,Tea & Snacks
+2026-10-24,A4 Paper Ream,1,480,410,6,Stationery
+2026-10-24,Ball Pen (Blue),3,15,9,23,Stationery
+2026-10-24,Paracetamol Strip,2,25,16,29,Pharmacy
+2026-10-24,Antiseptic Liquid 100ml,0,190,150,8,Pharmacy
+2026-10-24,Hand Fan,0,120,85,16,Stationery
+2026-10-25,Tea Cup (100 ml),2,20,12,45,Tea & Snacks
+2026-10-25,Singara,2,15,9,39,Tea & Snacks
+2026-10-25,Bread Loaf,2,60,46,11,Tea & Snacks
+2026-10-25,A4 Paper Ream,1,480,410,5,Stationery
+2026-10-25,Ball Pen (Blue),2,15,9,21,Stationery
+2026-10-25,Paracetamol Strip,0,25,16,29,Pharmacy
+2026-10-25,Antiseptic Liquid 100ml,0,190,150,8,Pharmacy
+2026-10-25,Hand Fan,0,120,85,16,Stationery
+2026-10-26,Tea Cup (100 ml),2,20,12,43,Tea & Snacks
+2026-10-26,Singara,2,15,9,37,Tea & Snacks
+2026-10-26,Bread Loaf,1,60,46,10,Tea & Snacks
+2026-10-26,A4 Paper Ream,1,480,410,16,Stationery
+2026-10-26,Ball Pen (Blue),1,15,9,20,Stationery
+2026-10-26,Paracetamol Strip,1,25,16,28,Pharmacy
+2026-10-26,Antiseptic Liquid 100ml,1,190,150,7,Pharmacy
+2026-10-26,Hand Fan,0,120,85,16,Stationery
+2026-10-27,Tea Cup (100 ml),3,20,12,40,Tea & Snacks
+2026-10-27,Singara,2,15,9,35,Tea & Snacks
+2026-10-27,Bread Loaf,1,60,46,9,Tea & Snacks
+2026-10-27,A4 Paper Ream,0,480,410,16,Stationery
+2026-10-27,Ball Pen (Blue),1,15,9,19,Stationery
+2026-10-27,Paracetamol Strip,1,25,16,27,Pharmacy
+2026-10-27,Antiseptic Liquid 100ml,1,190,150,6,Pharmacy
+2026-10-27,Hand Fan,0,120,85,16,Stationery
+2026-10-28,Tea Cup (100 ml),2,20,12,38,Tea & Snacks
+2026-10-28,Singara,2,15,9,33,Tea & Snacks
+2026-10-28,Bread Loaf,2,60,46,31,Tea & Snacks
+2026-10-28,A4 Paper Ream,0,480,410,16,Stationery
+2026-10-28,Ball Pen (Blue),2,15,9,17,Stationery
+2026-10-28,Paracetamol Strip,2,25,16,25,Pharmacy
+2026-10-28,Antiseptic Liquid 100ml,0,190,150,6,Pharmacy
+2026-10-28,Hand Fan,0,120,85,16,Stationery
+2026-10-29,Tea Cup (100 ml),3,20,12,35,Tea & Snacks
+2026-10-29,Singara,2,15,9,31,Tea & Snacks
+2026-10-29,Bread Loaf,1,60,46,30,Tea & Snacks
+2026-10-29,A4 Paper Ream,1,480,410,15,Stationery
+2026-10-29,Ball Pen (Blue),2,15,9,15,Stationery
+2026-10-29,Paracetamol Strip,1,25,16,24,Pharmacy
+2026-10-29,Antiseptic Liquid 100ml,1,190,150,5,Pharmacy
+2026-10-29,Hand Fan,0,120,85,16,Stationery
+2026-10-30,Tea Cup (100 ml),3,20,12,32,Tea & Snacks
+2026-10-30,Singara,2,15,9,29,Tea & Snacks
+2026-10-30,Bread Loaf,1,60,46,29,Tea & Snacks
+2026-10-30,A4 Paper Ream,1,480,410,14,Stationery
+2026-10-30,Ball Pen (Blue),3,15,9,12,Stationery
+2026-10-30,Paracetamol Strip,2,25,16,22,Pharmacy
+2026-10-30,Antiseptic Liquid 100ml,0,190,150,5,Pharmacy
+2026-10-30,Hand Fan,0,120,85,16,Stationery
+2026-10-31,Tea Cup (100 ml),3,20,12,29,Tea & Snacks
+2026-10-31,Singara,3,15,9,26,Tea & Snacks
+2026-10-31,Bread Loaf,2,60,46,27,Tea & Snacks
+2026-10-31,A4 Paper Ream,1,480,410,13,Stationery
+2026-10-31,Ball Pen (Blue),2,15,9,46,Stationery
+2026-10-31,Paracetamol Strip,2,25,16,20,Pharmacy
+2026-10-31,Antiseptic Liquid 100ml,0,190,150,5,Pharmacy
+2026-10-31,Hand Fan,0,120,85,16,Stationery
+2026-11-01,Tea Cup (100 ml),3,20,12,26,Tea & Snacks
+2026-11-01,Singara,2,15,9,24,Tea & Snacks
+2026-11-01,Bread Loaf,1,60,46,26,Tea & Snacks
+2026-11-01,A4 Paper Ream,1,480,410,12,Stationery
+2026-11-01,Ball Pen (Blue),1,15,9,45,Stationery
+2026-11-01,Paracetamol Strip,1,25,16,19,Pharmacy
+2026-11-01,Antiseptic Liquid 100ml,0,190,150,5,Pharmacy
+2026-11-01,Hand Fan,0,120,85,16,Stationery
+2026-11-02,Tea Cup (100 ml),2,20,12,24,Tea & Snacks
+2026-11-02,Singara,2,15,9,22,Tea & Snacks
+2026-11-02,Bread Loaf,2,60,46,24,Tea & Snacks
+2026-11-02,A4 Paper Ream,0,480,410,12,Stationery
+2026-11-02,Ball Pen (Blue),1,15,9,44,Stationery
+2026-11-02,Paracetamol Strip,1,25,16,18,Pharmacy
+2026-11-02,Antiseptic Liquid 100ml,0,190,150,5,Pharmacy
+2026-11-02,Hand Fan,0,120,85,16,Stationery
+2026-11-03,Tea Cup (100 ml),3,20,12,21,Tea & Snacks
+2026-11-03,Singara,3,15,9,19,Tea & Snacks
+2026-11-03,Bread Loaf,1,60,46,23,Tea & Snacks
+2026-11-03,A4 Paper Ream,0,480,410,12,Stationery
+2026-11-03,Ball Pen (Blue),2,15,9,42,Stationery
+2026-11-03,Paracetamol Strip,1,25,16,17,Pharmacy
+2026-11-03,Antiseptic Liquid 100ml,1,190,150,16,Pharmacy
+2026-11-03,Hand Fan,0,120,85,16,Stationery
+2026-11-04,Tea Cup (100 ml),2,20,12,19,Tea & Snacks
+2026-11-04,Singara,3,15,9,16,Tea & Snacks
+2026-11-04,Bread Loaf,1,60,46,22,Tea & Snacks
+2026-11-04,A4 Paper Ream,1,480,410,11,Stationery
+2026-11-04,Ball Pen (Blue),1,15,9,41,Stationery
+2026-11-04,Paracetamol Strip,2,25,16,15,Pharmacy
+2026-11-04,Antiseptic Liquid 100ml,0,190,150,16,Pharmacy
+2026-11-04,Hand Fan,0,120,85,16,Stationery
+2026-11-05,Tea Cup (100 ml),3,20,12,16,Tea & Snacks
+2026-11-05,Singara,1,15,9,15,Tea & Snacks
+2026-11-05,Bread Loaf,1,60,46,21,Tea & Snacks
+2026-11-05,A4 Paper Ream,1,480,410,10,Stationery
+2026-11-05,Ball Pen (Blue),2,15,9,39,Stationery
+2026-11-05,Paracetamol Strip,1,25,16,14,Pharmacy
+2026-11-05,Antiseptic Liquid 100ml,1,190,150,15,Pharmacy
+2026-11-05,Hand Fan,0,120,85,16,Stationery
+2026-11-06,Tea Cup (100 ml),2,20,12,74,Tea & Snacks
+2026-11-06,Singara,3,15,9,62,Tea & Snacks
+2026-11-06,Bread Loaf,2,60,46,19,Tea & Snacks
+2026-11-06,A4 Paper Ream,1,480,410,9,Stationery
+2026-11-06,Ball Pen (Blue),3,15,9,36,Stationery
+2026-11-06,Paracetamol Strip,1,25,16,13,Pharmacy
+2026-11-06,Antiseptic Liquid 100ml,1,190,150,14,Pharmacy
+2026-11-06,Hand Fan,0,120,85,16,Stationery
+2026-11-07,Tea Cup (100 ml),2,20,12,72,Tea & Snacks
+2026-11-07,Singara,2,15,9,60,Tea & Snacks
+2026-11-07,Bread Loaf,2,60,46,17,Tea & Snacks
+2026-11-07,A4 Paper Ream,1,480,410,8,Stationery
+2026-11-07,Ball Pen (Blue),2,15,9,34,Stationery
+2026-11-07,Paracetamol Strip,1,25,16,12,Pharmacy
+2026-11-07,Antiseptic Liquid 100ml,1,190,150,13,Pharmacy
+2026-11-07,Hand Fan,0,120,85,16,Stationery
+2026-11-08,Tea Cup (100 ml),3,20,12,69,Tea & Snacks
+2026-11-08,Singara,3,15,9,57,Tea & Snacks
+2026-11-08,Bread Loaf,1,60,46,16,Tea & Snacks
+2026-11-08,A4 Paper Ream,1,480,410,7,Stationery
+2026-11-08,Ball Pen (Blue),1,15,9,33,Stationery
+2026-11-08,Paracetamol Strip,1,25,16,11,Pharmacy
+2026-11-08,Antiseptic Liquid 100ml,0,190,150,13,Pharmacy
+2026-11-08,Hand Fan,0,120,85,16,Stationery
+2026-11-09,Tea Cup (100 ml),3,20,12,66,Tea & Snacks
+2026-11-09,Singara,1,15,9,56,Tea & Snacks
+2026-11-09,Bread Loaf,1,60,46,15,Tea & Snacks
+2026-11-09,A4 Paper Ream,1,480,410,6,Stationery
+2026-11-09,Ball Pen (Blue),2,15,9,31,Stationery
+2026-11-09,Paracetamol Strip,1,25,16,10,Pharmacy
+2026-11-09,Antiseptic Liquid 100ml,1,190,150,12,Pharmacy
+2026-11-09,Hand Fan,0,120,85,16,Stationery
+2026-11-10,Tea Cup (100 ml),3,20,12,63,Tea & Snacks
+2026-11-10,Singara,2,15,9,54,Tea & Snacks
+2026-11-10,Bread Loaf,2,60,46,13,Tea & Snacks
+2026-11-10,A4 Paper Ream,0,480,410,6,Stationery
+2026-11-10,Ball Pen (Blue),2,15,9,29,Stationery
+2026-11-10,Paracetamol Strip,1,25,16,9,Pharmacy
+2026-11-10,Antiseptic Liquid 100ml,1,190,150,11,Pharmacy
+2026-11-10,Hand Fan,0,120,85,16,Stationery
+2026-11-11,Tea Cup (100 ml),3,20,12,60,Tea & Snacks
+2026-11-11,Singara,2,15,9,52,Tea & Snacks
+2026-11-11,Bread Loaf,1,60,46,12,Tea & Snacks
+2026-11-11,A4 Paper Ream,1,480,410,5,Stationery
+2026-11-11,Ball Pen (Blue),1,15,9,28,Stationery
+2026-11-11,Paracetamol Strip,1,25,16,38,Pharmacy
+2026-11-11,Antiseptic Liquid 100ml,1,190,150,10,Pharmacy
+2026-11-11,Hand Fan,0,120,85,16,Stationery
+2026-11-12,Tea Cup (100 ml),3,20,12,57,Tea & Snacks
+2026-11-12,Singara,1,15,9,51,Tea & Snacks
+2026-11-12,Bread Loaf,1,60,46,11,Tea & Snacks
+2026-11-12,A4 Paper Ream,1,480,410,16,Stationery
+2026-11-12,Ball Pen (Blue),2,15,9,26,Stationery
+2026-11-12,Paracetamol Strip,1,25,16,37,Pharmacy
+2026-11-12,Antiseptic Liquid 100ml,1,190,150,9,Pharmacy
+2026-11-12,Hand Fan,0,120,85,16,Stationery
+2026-11-13,Tea Cup (100 ml),3,20,12,54,Tea & Snacks
+2026-11-13,Singara,2,15,9,49,Tea & Snacks
+2026-11-13,Bread Loaf,1,60,46,10,Tea & Snacks
+2026-11-13,A4 Paper Ream,1,480,410,15,Stationery
+2026-11-13,Ball Pen (Blue),3,15,9,23,Stationery
+2026-11-13,Paracetamol Strip,2,25,16,35,Pharmacy
+2026-11-13,Antiseptic Liquid 100ml,1,190,150,8,Pharmacy
+2026-11-13,Hand Fan,0,120,85,16,Stationery
+2026-11-14,Tea Cup (100 ml),3,20,12,51,Tea & Snacks
+2026-11-14,Singara,1,15,9,48,Tea & Snacks
+2026-11-14,Bread Loaf,2,60,46,32,Tea & Snacks
+2026-11-14,A4 Paper Ream,1,480,410,14,Stationery
+2026-11-14,Ball Pen (Blue),2,15,9,21,Stationery
+2026-11-14,Paracetamol Strip,1,25,16,34,Pharmacy
+2026-11-14,Antiseptic Liquid 100ml,1,190,150,7,Pharmacy
+2026-11-14,Hand Fan,0,120,85,16,Stationery
+2026-11-15,Tea Cup (100 ml),2,20,12,49,Tea & Snacks
+2026-11-15,Singara,1,15,9,47,Tea & Snacks
+2026-11-15,Bread Loaf,1,60,46,31,Tea & Snacks
+2026-11-15,A4 Paper Ream,0,480,410,14,Stationery
+2026-11-15,Ball Pen (Blue),2,15,9,19,Stationery
+2026-11-15,Paracetamol Strip,1,25,16,33,Pharmacy
+2026-11-15,Antiseptic Liquid 100ml,1,190,150,6,Pharmacy
+2026-11-15,Hand Fan,0,120,85,16,Stationery
+2026-11-16,Tea Cup (100 ml),2,20,12,47,Tea & Snacks
+2026-11-16,Singara,2,15,9,45,Tea & Snacks
+2026-11-16,Bread Loaf,1,60,46,30,Tea & Snacks
+2026-11-16,A4 Paper Ream,0,480,410,14,Stationery
+2026-11-16,Ball Pen (Blue),2,15,9,17,Stationery
+2026-11-16,Paracetamol Strip,1,25,16,32,Pharmacy
+2026-11-16,Antiseptic Liquid 100ml,1,190,150,5,Pharmacy
+2026-11-16,Hand Fan,0,120,85,16,Stationery
+2026-11-17,Tea Cup (100 ml),3,20,12,44,Tea & Snacks
+2026-11-17,Singara,1,15,9,44,Tea & Snacks
+2026-11-17,Bread Loaf,2,60,46,28,Tea & Snacks
+2026-11-17,A4 Paper Ream,0,480,410,14,Stationery
+2026-11-17,Ball Pen (Blue),1,15,9,16,Stationery
+2026-11-17,Paracetamol Strip,1,25,16,31,Pharmacy
+2026-11-17,Antiseptic Liquid 100ml,0,190,150,5,Pharmacy
+2026-11-17,Hand Fan,0,120,85,16,Stationery
+2026-11-18,Tea Cup (100 ml),4,20,12,40,Tea & Snacks
+2026-11-18,Singara,2,15,9,42,Tea & Snacks
+2026-11-18,Bread Loaf,1,60,46,27,Tea & Snacks
+2026-11-18,A4 Paper Ream,1,480,410,13,Stationery
+2026-11-18,Ball Pen (Blue),1,15,9,15,Stationery
+2026-11-18,Paracetamol Strip,2,25,16,29,Pharmacy
+2026-11-18,Antiseptic Liquid 100ml,1,190,150,16,Pharmacy
+2026-11-18,Hand Fan,0,120,85,16,Stationery
+2026-11-19,Tea Cup (100 ml),2,20,12,38,Tea & Snacks
+2026-11-19,Singara,2,15,9,40,Tea & Snacks
+2026-11-19,Bread Loaf,2,60,46,25,Tea & Snacks
+2026-11-19,A4 Paper Ream,0,480,410,13,Stationery
+2026-11-19,Ball Pen (Blue),1,15,9,14,Stationery
+2026-11-19,Paracetamol Strip,2,25,16,27,Pharmacy
+2026-11-19,Antiseptic Liquid 100ml,0,190,150,16,Pharmacy
+2026-11-19,Hand Fan,0,120,85,16,Stationery
+2026-11-20,Tea Cup (100 ml),2,20,12,36,Tea & Snacks
+2026-11-20,Singara,1,15,9,39,Tea & Snacks
+2026-11-20,Bread Loaf,2,60,46,23,Tea & Snacks
+2026-11-20,A4 Paper Ream,1,480,410,12,Stationery
+2026-11-20,Ball Pen (Blue),3,15,9,11,Stationery
+2026-11-20,Paracetamol Strip,1,25,16,26,Pharmacy
+2026-11-20,Antiseptic Liquid 100ml,0,190,150,16,Pharmacy
+2026-11-20,Hand Fan,0,120,85,16,Stationery
+2026-11-21,Tea Cup (100 ml),2,20,12,34,Tea & Snacks
+2026-11-21,Singara,2,15,9,37,Tea & Snacks
+2026-11-21,Bread Loaf,2,60,46,21,Tea & Snacks
+2026-11-21,A4 Paper Ream,1,480,410,11,Stationery
+2026-11-21,Ball Pen (Blue),2,15,9,45,Stationery
+2026-11-21,Paracetamol Strip,2,25,16,24,Pharmacy
+2026-11-21,Antiseptic Liquid 100ml,1,190,150,15,Pharmacy
+2026-11-21,Hand Fan,0,120,85,16,Stationery
+2026-11-22,Tea Cup (100 ml),2,20,12,32,Tea & Snacks
+2026-11-22,Singara,2,15,9,35,Tea & Snacks
+2026-11-22,Bread Loaf,1,60,46,20,Tea & Snacks
+2026-11-22,A4 Paper Ream,1,480,410,10,Stationery
+2026-11-22,Ball Pen (Blue),2,15,9,43,Stationery
+2026-11-22,Paracetamol Strip,1,25,16,23,Pharmacy
+2026-11-22,Antiseptic Liquid 100ml,0,190,150,15,Pharmacy
+2026-11-22,Hand Fan,0,120,85,16,Stationery
+2026-11-23,Tea Cup (100 ml),2,20,12,30,Tea & Snacks
+2026-11-23,Singara,2,15,9,33,Tea & Snacks
+2026-11-23,Bread Loaf,1,60,46,19,Tea & Snacks
+2026-11-23,A4 Paper Ream,1,480,410,9,Stationery
+2026-11-23,Ball Pen (Blue),1,15,9,42,Stationery
+2026-11-23,Paracetamol Strip,1,25,16,22,Pharmacy
+2026-11-23,Antiseptic Liquid 100ml,0,190,150,15,Pharmacy
+2026-11-23,Hand Fan,0,120,85,16,Stationery
+2026-11-24,Tea Cup (100 ml),2,20,12,28,Tea & Snacks
+2026-11-24,Singara,2,15,9,31,Tea & Snacks
+2026-11-24,Bread Loaf,1,60,46,18,Tea & Snacks
+2026-11-24,A4 Paper Ream,1,480,410,8,Stationery
+2026-11-24,Ball Pen (Blue),1,15,9,41,Stationery
+2026-11-24,Paracetamol Strip,1,25,16,21,Pharmacy
+2026-11-24,Antiseptic Liquid 100ml,0,190,150,15,Pharmacy
+2026-11-24,Hand Fan,0,120,85,16,Stationery
+2026-11-25,Tea Cup (100 ml),3,20,12,25,Tea & Snacks
+2026-11-25,Singara,2,15,9,29,Tea & Snacks
+2026-11-25,Bread Loaf,1,60,46,17,Tea & Snacks
+2026-11-25,A4 Paper Ream,0,480,410,8,Stationery
+2026-11-25,Ball Pen (Blue),1,15,9,40,Stationery
+2026-11-25,Paracetamol Strip,1,25,16,20,Pharmacy
+2026-11-25,Antiseptic Liquid 100ml,1,190,150,14,Pharmacy
+2026-11-25,Hand Fan,0,120,85,16,Stationery
+2026-11-26,Tea Cup (100 ml),3,20,12,22,Tea & Snacks
+2026-11-26,Singara,2,15,9,27,Tea & Snacks
+2026-11-26,Bread Loaf,2,60,46,15,Tea & Snacks
+2026-11-26,A4 Paper Ream,0,480,410,8,Stationery
+2026-11-26,Ball Pen (Blue),1,15,9,39,Stationery
+2026-11-26,Paracetamol Strip,1,25,16,19,Pharmacy
+2026-11-26,Antiseptic Liquid 100ml,1,190,150,13,Pharmacy
+2026-11-26,Hand Fan,0,120,85,16,Stationery
+2026-11-27,Tea Cup (100 ml),2,20,12,20,Tea & Snacks
+2026-11-27,Singara,2,15,9,25,Tea & Snacks
+2026-11-27,Bread Loaf,1,60,46,14,Tea & Snacks
+2026-11-27,A4 Paper Ream,1,480,410,7,Stationery
+2026-11-27,Ball Pen (Blue),2,15,9,37,Stationery
+2026-11-27,Paracetamol Strip,1,25,16,18,Pharmacy
+2026-11-27,Antiseptic Liquid 100ml,1,190,150,12,Pharmacy
+2026-11-27,Hand Fan,0,120,85,16,Stationery
+2026-11-28,Tea Cup (100 ml),2,20,12,18,Tea & Snacks
+2026-11-28,Singara,2,15,9,23,Tea & Snacks
+2026-11-28,Bread Loaf,2,60,46,12,Tea & Snacks
+2026-11-28,A4 Paper Ream,1,480,410,6,Stationery
+2026-11-28,Ball Pen (Blue),2,15,9,35,Stationery
+2026-11-28,Paracetamol Strip,1,25,16,17,Pharmacy
+2026-11-28,Antiseptic Liquid 100ml,0,190,150,12,Pharmacy
+2026-11-28,Hand Fan,0,120,85,16,Stationery
+2026-11-29,Tea Cup (100 ml),2,20,12,16,Tea & Snacks
+2026-11-29,Singara,2,15,9,21,Tea & Snacks
+2026-11-29,Bread Loaf,2,60,46,10,Tea & Snacks
+2026-11-29,A4 Paper Ream,1,480,410,5,Stationery
+2026-11-29,Ball Pen (Blue),2,15,9,33,Stationery
+2026-11-29,Paracetamol Strip,1,25,16,16,Pharmacy
+2026-11-29,Antiseptic Liquid 100ml,0,190,150,12,Pharmacy
+2026-11-29,Hand Fan,0,120,85,16,Stationery
+2026-11-30,Tea Cup (100 ml),3,20,12,73,Tea & Snacks
+2026-11-30,Singara,1,15,9,20,Tea & Snacks
+2026-11-30,Bread Loaf,2,60,46,32,Tea & Snacks
+2026-11-30,A4 Paper Ream,1,480,410,16,Stationery
+2026-11-30,Ball Pen (Blue),2,15,9,31,Stationery
+2026-11-30,Paracetamol Strip,1,25,16,15,Pharmacy
+2026-11-30,Antiseptic Liquid 100ml,0,190,150,12,Pharmacy
+2026-11-30,Hand Fan,0,120,85,16,Stationery
+2026-12-01,Tea Cup (100 ml),2,20,12,71,Tea & Snacks
+2026-12-01,Singara,3,15,9,17,Tea & Snacks
+2026-12-01,Bread Loaf,1,60,46,31,Tea & Snacks
+2026-12-01,A4 Paper Ream,0,480,410,16,Stationery
+2026-12-01,Ball Pen (Blue),2,15,9,29,Stationery
+2026-12-01,Paracetamol Strip,1,25,16,14,Pharmacy
+2026-12-01,Antiseptic Liquid 100ml,0,190,150,12,Pharmacy
+2026-12-01,Hand Fan,0,120,85,16,Stationery
+2026-12-02,Tea Cup (100 ml),3,20,12,68,Tea & Snacks
+2026-12-02,Singara,3,15,9,14,Tea & Snacks
+2026-12-02,Bread Loaf,2,60,46,29,Tea & Snacks
+2026-12-02,A4 Paper Ream,1,480,410,15,Stationery
+2026-12-02,Ball Pen (Blue),2,15,9,27,Stationery
+2026-12-02,Paracetamol Strip,1,25,16,13,Pharmacy
+2026-12-02,Antiseptic Liquid 100ml,1,190,150,11,Pharmacy
+2026-12-02,Hand Fan,0,120,85,16,Stationery
+2026-12-03,Tea Cup (100 ml),3,20,12,65,Tea & Snacks
+2026-12-03,Singara,1,15,9,13,Tea & Snacks
+2026-12-03,Bread Loaf,2,60,46,27,Tea & Snacks
+2026-12-03,A4 Paper Ream,0,480,410,15,Stationery
+2026-12-03,Ball Pen (Blue),1,15,9,26,Stationery
+2026-12-03,Paracetamol Strip,2,25,16,11,Pharmacy
+2026-12-03,Antiseptic Liquid 100ml,1,190,150,10,Pharmacy
+2026-12-03,Hand Fan,0,120,85,16,Stationery
+2026-12-04,Tea Cup (100 ml),3,20,12,62,Tea & Snacks
+2026-12-04,Singara,1,15,9,62,Tea & Snacks
+2026-12-04,Bread Loaf,2,60,46,25,Tea & Snacks
+2026-12-04,A4 Paper Ream,1,480,410,14,Stationery
+2026-12-04,Ball Pen (Blue),3,15,9,23,Stationery
+2026-12-04,Paracetamol Strip,1,25,16,10,Pharmacy
+2026-12-04,Antiseptic Liquid 100ml,0,190,150,10,Pharmacy
+2026-12-04,Hand Fan,0,120,85,16,Stationery
+2026-12-05,Tea Cup (100 ml),3,20,12,59,Tea & Snacks
+2026-12-05,Singara,1,15,9,61,Tea & Snacks
+2026-12-05,Bread Loaf,2,60,46,23,Tea & Snacks
+2026-12-05,A4 Paper Ream,2,480,410,12,Stationery
+2026-12-05,Ball Pen (Blue),3,15,9,20,Stationery
+2026-12-05,Paracetamol Strip,2,25,16,38,Pharmacy
+2026-12-05,Antiseptic Liquid 100ml,1,190,150,9,Pharmacy
+2026-12-05,Hand Fan,0,120,85,16,Stationery
+2026-12-06,Tea Cup (100 ml),2,20,12,57,Tea & Snacks
+2026-12-06,Singara,1,15,9,60,Tea & Snacks
+2026-12-06,Bread Loaf,2,60,46,21,Tea & Snacks
+2026-12-06,A4 Paper Ream,1,480,410,11,Stationery
+2026-12-06,Ball Pen (Blue),1,15,9,19,Stationery
+2026-12-06,Paracetamol Strip,1,25,16,37,Pharmacy
+2026-12-06,Antiseptic Liquid 100ml,0,190,150,9,Pharmacy
+2026-12-06,Hand Fan,0,120,85,16,Stationery
+2026-12-07,Tea Cup (100 ml),3,20,12,54,Tea & Snacks
+2026-12-07,Singara,2,15,9,58,Tea & Snacks
+2026-12-07,Bread Loaf,2,60,46,19,Tea & Snacks
+2026-12-07,A4 Paper Ream,0,480,410,11,Stationery
+2026-12-07,Ball Pen (Blue),1,15,9,18,Stationery
+2026-12-07,Paracetamol Strip,1,25,16,36,Pharmacy
+2026-12-07,Antiseptic Liquid 100ml,0,190,150,9,Pharmacy
+2026-12-07,Hand Fan,0,120,85,16,Stationery
+2026-12-08,Tea Cup (100 ml),2,20,12,52,Tea & Snacks
+2026-12-08,Singara,2,15,9,56,Tea & Snacks
+2026-12-08,Bread Loaf,2,60,46,17,Tea & Snacks
+2026-12-08,A4 Paper Ream,1,480,410,10,Stationery
+2026-12-08,Ball Pen (Blue),2,15,9,16,Stationery
+2026-12-08,Paracetamol Strip,1,25,16,35,Pharmacy
+2026-12-08,Antiseptic Liquid 100ml,1,190,150,8,Pharmacy
+2026-12-08,Hand Fan,0,120,85,16,Stationery
+2026-12-09,Tea Cup (100 ml),2,20,12,50,Tea & Snacks
+2026-12-09,Singara,2,15,9,54,Tea & Snacks
+2026-12-09,Bread Loaf,2,60,46,15,Tea & Snacks
+2026-12-09,A4 Paper Ream,0,480,410,10,Stationery
+2026-12-09,Ball Pen (Blue),2,15,9,14,Stationery
+2026-12-09,Paracetamol Strip,1,25,16,34,Pharmacy
+2026-12-09,Antiseptic Liquid 100ml,0,190,150,8,Pharmacy
+2026-12-09,Hand Fan,0,120,85,16,Stationery
+2026-12-10,Tea Cup (100 ml),2,20,12,48,Tea & Snacks
+2026-12-10,Singara,2,15,9,52,Tea & Snacks
+2026-12-10,Bread Loaf,0,60,46,15,Tea & Snacks
+2026-12-10,A4 Paper Ream,1,480,410,9,Stationery
+2026-12-10,Ball Pen (Blue),1,15,9,13,Stationery
+2026-12-10,Paracetamol Strip,1,25,16,33,Pharmacy
+2026-12-10,Antiseptic Liquid 100ml,0,190,150,8,Pharmacy
+2026-12-10,Hand Fan,0,120,85,16,Stationery
+2026-12-11,Tea Cup (100 ml),3,20,12,45,Tea & Snacks
+2026-12-11,Singara,2,15,9,50,Tea & Snacks
+2026-12-11,Bread Loaf,2,60,46,13,Tea & Snacks
+2026-12-11,A4 Paper Ream,1,480,410,8,Stationery
+2026-12-11,Ball Pen (Blue),2,15,9,11,Stationery
+2026-12-11,Paracetamol Strip,1,25,16,32,Pharmacy
+2026-12-11,Antiseptic Liquid 100ml,1,190,150,7,Pharmacy
+2026-12-11,Hand Fan,0,120,85,16,Stationery
+2026-12-12,Tea Cup (100 ml),1,20,12,44,Tea & Snacks
+2026-12-12,Singara,2,15,9,48,Tea & Snacks
+2026-12-12,Bread Loaf,2,60,46,11,Tea & Snacks
+2026-12-12,A4 Paper Ream,1,480,410,7,Stationery
+2026-12-12,Ball Pen (Blue),3,15,9,44,Stationery
+2026-12-12,Paracetamol Strip,1,25,16,31,Pharmacy
+2026-12-12,Antiseptic Liquid 100ml,0,190,150,7,Pharmacy
+2026-12-12,Hand Fan,0,120,85,16,Stationery
+2026-12-13,Tea Cup (100 ml),2,20,12,42,Tea & Snacks
+2026-12-13,Singara,2,15,9,46,Tea & Snacks
+2026-12-13,Bread Loaf,2,60,46,9,Tea & Snacks
+2026-12-13,A4 Paper Ream,1,480,410,6,Stationery
+2026-12-13,Ball Pen (Blue),1,15,9,43,Stationery
+2026-12-13,Paracetamol Strip,2,25,16,29,Pharmacy
+2026-12-13,Antiseptic Liquid 100ml,0,190,150,7,Pharmacy
+2026-12-13,Hand Fan,0,120,85,16,Stationery

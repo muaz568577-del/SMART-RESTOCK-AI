@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Check } from 'lucide-react';
 import './BusinessModelSection.css';
 
@@ -18,7 +19,7 @@ const PLANS = [
     tagline: 'For very small shops trying it out.',
     features: ['1 store', 'Up to 50 products', 'Basic stock alerts', 'Bangla output'],
     cta: 'Get started free',
-    href: '#',
+    href: '/app',
     popular: false,
   },
   {
@@ -28,7 +29,7 @@ const PLANS = [
     tagline: 'For small shops and new online sellers.',
     features: ['1 store', 'Up to 500 products', 'Demand forecast', 'Reorder advice'],
     cta: 'Start Starter',
-    href: '#',
+    href: '/app',
     popular: false,
   },
   {
@@ -45,7 +46,7 @@ const PLANS = [
       'Report export',
     ],
     cta: 'Go Pro',
-    href: '#',
+    href: '/app',
     popular: true,
   },
   {
@@ -175,14 +176,25 @@ export function BusinessModelSection() {
                     ))}
                   </ul>
 
-                  <a
-                    href={plan.href}
-                    className={`bm-btn${plan.popular ? ' bm-btn--pro' : ''}${
-                      plan.id === 'enterprise' ? ' bm-btn--ghost' : ''
-                    }`}
-                  >
-                    {plan.cta}
-                  </a>
+                  {plan.href.startsWith('#') ? (
+                    <a
+                      href={plan.href}
+                      className={`bm-btn${plan.popular ? ' bm-btn--pro' : ''}${
+                        plan.id === 'enterprise' ? ' bm-btn--ghost' : ''
+                      }`}
+                    >
+                      {plan.cta}
+                    </a>
+                  ) : (
+                    <Link
+                      to={plan.href}
+                      className={`bm-btn${plan.popular ? ' bm-btn--pro' : ''}${
+                        plan.id === 'enterprise' ? ' bm-btn--ghost' : ''
+                      }`}
+                    >
+                      {plan.cta}
+                    </Link>
+                  )}
                 </article>
               </li>
             );
