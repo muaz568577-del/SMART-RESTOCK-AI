@@ -1,99 +1,133 @@
-# DemandIQ Smart Restock
+# Smart Restock AI
 
-Bangla-first inventory decision app for small shops. It shows which product runs out and when,
-how much to order, and how much money is at risk. Built from the DemandIQ Master PRD v2.1.
+**Demand forecasting and restock decisions for small shops, in Bangla and English.**
 
-## Quick start
+[**Live app**](https://smart-restock-ai.vercel.app) · [Report an issue](https://github.com/muaz568577-del/SMART-RESTOCK-AI/issues)
+
+![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.6-3178C6?logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-6-646CFF?logo=vite&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase-Postgres%20%2B%20Auth-3ECF8E?logo=supabase&logoColor=white)
+
+## The problem
+
+Small shops often restock by guesswork. Popular items run out while slow items tie up cash. Smart Restock AI uses sales history to answer three questions:
+
+1. Which product will run out, and when?
+2. How much should I order?
+3. How much money is at risk?
+
+## Features
+
+| Area | What you get |
+| --- | --- |
+| Overview | Key figures, products at risk, sales against forecast |
+| Forecast | Forecast band and model card (WAPE, bias, baseline) |
+| Restock | Order list with the calculation behind each number, CSV export |
+| Money at risk | Lost sales, lost margin and stuck cash |
+| Stock health | Fast, healthy, slow and dead stock |
+| Events | Eid and Pohela Boishakh calendar with measured uplift |
+| Upload | CSV import with row-level errors in Bangla |
+| Demo store | Sample storefront where an order lowers stock |
+
+## Design principles
+
+- Forecasts and risk figures come from the forecasting engine, not from a language model.
+- The app says so when a model performs worse than the seasonal-naive baseline.
+- Revenue at risk and stuck cash (at cost) are never added together.
+
+## How it works
+
+```mermaid
+flowchart LR
+  CSV[Sales CSV] --> Local[Browser engine]
+  Local --> App[React app]
+  Engine[Node.js forecast engine] --> Demo[Demo JSON]
+  Demo --> App
+  DB[(Supabase Postgres + Auth)] <--> App
+  App --> AI[ask-ai Edge Function]
+  AI --> Gemini[Google Gemini]
+```
+
+## Tech stack
+
+- **Frontend:** React, TypeScript, Vite, Tailwind CSS, TanStack Query, Recharts
+- **Backend:** Supabase (Postgres, Auth, Edge Functions) and a Node.js forecasting engine
+- **AI assistant (optional):** Google Gemini through the `ask-ai` Edge Function
+- **Hosting:** Vercel
+
+## Getting started
+
+You need Node.js (tested with 22) and a Supabase project.
 
 ```bash
+git clone https://github.com/muaz568577-del/SMART-RESTOCK-AI.git
+cd SMART-RESTOCK-AI
 npm install
-npm run demo:data   # writes data/demo/*.json (already committed, re-run if you change the engine)
-npm run dev         # http://127.0.0.1:5173
 ```
 
-Demo data is synthetic and labelled as such in the UI. No sign-in is needed.
+Create `.env.local` from `.env.example`:
 
-## Scripts
+```env
+VITE_SUPABASE_URL=https://<project-ref>.supabase.co
+VITE_SUPABASE_ANON_KEY=<anon-or-publishable-key>
+VITE_DEMO_MODE=false
+```
 
-| Command | What it does |
+In the Supabase SQL Editor, run these files in order:
+
+1. `supabase/schema.sql`
+2. `supabase/phase1_foundation.sql`
+3. `supabase/phase_auth_google.sql`
+4. `supabase/docs_docs.sql` (only for the `/docs` module)
+
+Then start the app:
+
+```bash
+npm run dev
+```
+
+Open http://127.0.0.1:5173. The `/app` dashboard requires sign-in.
+
+For the AI assistant, deploy `supabase/functions/ask-ai` and set `GEMINI_API_KEY` as a Supabase secret.
+
+## Commands
+
+| Command | Purpose |
 | --- | --- |
-| `npm run dev` | Vite dev server on 127.0.0.1:5173 |
-| `npm run build` | TypeScript check plus production build |
-| `npm run preview` | Serve the production build |
-| `npm run demo:data` | Regenerate the three demo datasets from the seeded generator |
-| `npm run backend` | Backend HTTP API on 127.0.0.1:8787 |
-| `npm run test:backend` | Formula tests (hand-calculated examples from the PRD) |
+| `npm run dev` | Start the development server |
+| `npm run build` | Type-check and build for production |
+| `npm run preview` | Preview the production build |
+| `node --test backend/tests/*.test.mjs` | Run the engine tests |
+| `npm run demo:data` | Regenerate the demo datasets |
+| `npm run backend` | Start the local HTTP API |
 
-## Pages
+## Project structure
 
-- `/`, `/supershop`, `/online-seller`, `/small-business` — landing pages, one template, three configs
-- `/app` — overview: decision line, 4 KPIs, products at risk, sales vs forecast, ask bar
-- `/app/restock` — order table, filter and sort, "Why?" calculation panel, copy order list, CSV export
-- `/app/money-at-risk` — lost sales, lost margin, stuck cash, top-10 chart, assumptions
-- `/app/forecast` — sales, forecast, band, model card (WAPE, bias, baseline), WAPE table
-- `/app/stock-health` — fast / healthy / slow / dead, with the rule behind each class
-- `/app/events` — Eid and Pohela Boishakh calendar, measured uplift, add-event form
-- `/app/upload` — CSV dropzone, row-level Bangla errors, data quality card, analysis
-- `/store`, `/store/product/:id`, `/store/cart` — ShopIQ demo store; an order lowers stock
-
-## Architecture
-
-```
-src/lib/engine.ts      local engine for uploaded CSV files (browser)
-src/lib/api.ts         single data entry point: demo JSON, or Supabase with demo fallback
-backend/engine/        forecast, backtest, restock, risk, stock class, advisory (Node, no deps)
-backend/generate_demo.mjs   seeded synthetic data generator
-backend/server.mjs     small HTTP API: /api/health, /api/demo/:type, /api/analyze
-supabase/schema.sql    tables, views (latest run only), RLS, stock trigger, event seed
+```text
+src/              React app: pages, components, client logic
+backend/engine/   Forecast, backtest, restock and risk logic
+backend/tests/    Engine tests
+supabase/         SQL files and Edge Functions
+data/demo/        Synthetic demo datasets
+public/samples/   Sample CSV files
 ```
 
-Rules kept everywhere:
+## CSV format
 
-- The UI never invents a number. Forecasts and risk come from the engine.
-- Every recommendation has a Bangla and an English message, built from a template.
-- If the model is worse than the seasonal-naive baseline, the UI says so.
-- Money at risk (revenue) and stuck cash (cost) are never added together.
-- Eid dates come from the events table, because the lunar calendar moves each year.
+| Columns | Required |
+| --- | --- |
+| `date`, `product`, `qty` | Yes |
+| `price`, `cost`, `stock`, `category` | No |
 
-## Supabase (optional)
+With less than 56 days of history, the app warns that advice is less reliable.
 
-Free plan, no card needed. The app has two data paths:
+## Data and security
 
-- **Demo** — `data/demo/*.json`, works offline. UI shows a "Demo" badge.
-- **Live** — reads Supabase via `src/lib/api.ts` (`getDataset`). If anything fails (no keys, no run, empty store), it falls back to demo and logs the reason in the console.
+- Demo data is synthetic. It is not real shop data.
+- Only the anon or publishable key belongs in the frontend.
+- Never commit `.env.local`, a `service_role` key or a Gemini key.
 
-### Connect it (5 steps)
+## Author
 
-1. Create the project: [Supabase dashboard](https://supabase.com/dashboard) → New project. Pick a name and a strong DB password, then wait for "Restore ready".
-2. Run the schema: **SQL Editor → New query**, paste all of [`supabase/schema.sql`](supabase/schema.sql), then **Run**.
-3. Load test rows: **SQL Editor → New query**, paste all of [`supabase/seed.sql`](supabase/seed.sql), then **Run**. (`npm run supabase:seed` rebuilds it from `data/demo/*.json`.)
-4. Copy the keys: **Project Settings → API** → `Project URL` and `anon public` key.
-5. Create `.env.local` in the project root (never commit it):
-
-   ```text
-   VITE_SUPABASE_URL=https://<project-ref>.supabase.co
-   VITE_SUPABASE_ANON_KEY=<anon public key>
-   VITE_DEMO_MODE=false
-   ```
-
-Then restart the app (`npm run dev`). The dashboard badge switches from "Demo" to live.
-
-> Seed data is the same synthetic data as demo mode, loaded into your project so you can test the live path. It is safe to re-run: it deletes old demo rows first.
-
-### Check
-
-- **Table Editor** → `products`, `sales`, `forecast_runs`, `latest_recommendations`. If a table is empty, re-run `supabase/seed.sql`.
-- **SQL Editor** check:
-
-  ```sql
-  select store_type, count(*) as products from products group by 1;
-  select * from latest_recommendations limit 3;
-  ```
-
-Only the anon key goes in the browser. The `service_role` key stays in the worker and must never be committed.
-## Data notes
-
-- Demo history: 1 Dec 2025 to 11 Dec 2026, three stores, seeded so results do not drift.
-- The demo data hides a known event uplift on purpose; the pipeline recovers it from history.
-- Uploaded CSV: `date, product, qty` required; `price, cost, stock, category` optional.
-- Under 56 days of history the UI warns that advice is less reliable.
+**Muhtadi Alam Maaz** · [GitHub](https://github.com/muaz568577-del)
