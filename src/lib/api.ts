@@ -8,32 +8,21 @@ import type {
   RecommendationInputs,
   StoreKey,
 } from '../types';
-import { FORCE_DEMO, supabase } from './supabase';
+import { supabase } from './supabase';
 
-export type Source = 'live' | 'demo';
+export type Source = 'live' | 'empty';
 export interface Result<T> {
   data: T;
   source: Source;
 }
 
-export const DEMO_FILE: Record<StoreKey, 'supershop' | 'onlineseller' | 'small-business'> = {
+// Legacy shared tables store the shop type under these keys.
+const DB_STORE_TYPE: Record<StoreKey, 'supershop' | 'onlineseller' | 'small-business'> = {
   supershop: 'supershop',
   'online-seller': 'onlineseller',
   'small-store': 'small-business',
   clothing: 'small-business',
 };
-
-const DEMO_LOADERS: Record<string, () => Promise<{ default: Dataset }>> = {
-  supershop: () => import('../../data/demo/supershop.json') as Promise<{ default: Dataset }>,
-  onlineseller: () => import('../../data/demo/onlineseller.json') as Promise<{ default: Dataset }>,
-  'small-business': () => import('../../data/demo/small-business.json') as Promise<{ default: Dataset }>,
-};
-
-export async function loadDemo(storeType: StoreKey): Promise<Dataset> {
-  const loader = DEMO_LOADERS[DEMO_FILE[storeType]] ?? DEMO_LOADERS.supershop;
-  const mod = await loader();
-  return mod.default;
-}
 
 type Row = Record<string, unknown>;
 
@@ -194,9 +183,9 @@ function buildForecasts(fcRows: Row[], recs: Recommendation[]): Record<string, F
   return out;
 }
 
-async function liveDataset(storeType: StoreKey): Promise<Dataset> {
+async function liveDataset(storeType: StoreKey, businessName: string): Promise<Dataset | null> {
   if (!supabase) throw new Error('Supabase is not configured');
-  const file = DEMO_FILE[storeType];
+  const file = DB_STORE_TYPE[storeType];
   const salesFrom = addDays(new Date().toISOString().slice(0, 10), -730);
 
   const [productsRes, recsRes, metricsRes, forecastsRes, salesRes, eventsRes] = await Promise.all([
@@ -215,11 +204,11 @@ async function liveDataset(storeType: StoreKey): Promise<Dataset> {
   if (salesRes.error) throw salesRes.error;
 
   const products = ((productsRes.data ?? []) as Row[]).map(toProduct).filter((p) => p.id);
-  if (!products.length) throw new Error('No products for this store type');
+  if (!products.length) return null;
   const productIds = new Set(products.map((p) => p.id));
 
   const recs = ((recsRes.data ?? []) as Row[]).map(toRec).filter((r) => productIds.has(r.product_id));
-  if (!recs.length) throw new Error('No successful forecast run yet — run supabase/seed.sql, or wait for the worker.');
+  if (!recs.length) return null;
 
   const metrics = ((metricsRes.data ?? []) as Row[]).map(toMetric).filter((m) => productIds.has(m.product_id));
   const fcRows = ((forecastsRes.data ?? []) as Row[]).filter((r) => productIds.has(str(r.product_id)));
@@ -246,15 +235,8 @@ async function liveDataset(storeType: StoreKey): Promise<Dataset> {
     run: { id: 'live', store_type: file, status: 'success', model_version: 'live', finished_at: today, notes: [] },
     business: {
       type: file,
-      name:
-        storeType === 'online-seller'
-          ? 'Nusrat Closet'
-          : storeType === 'small-store'
-            ? 'Karim Store'
-            : storeType === 'clothing'
-              ? 'Dhaka Fashion'
-              : 'Rahim Super Shop',
-      name_bn: 'আপনার দোকান',
+      name: businessName || 'Your shop',
+      name_bn: businessName || 'আপনার দোকান',
     },
     products,
     meta: {
@@ -283,15 +265,14 @@ async function liveDataset(storeType: StoreKey): Promise<Dataset> {
   };
 }
 
-// One data entry point. If Supabase is missing or fails, the demo data is used
-// and the UI shows an honest "Demo" badge.
-export async function getDataset(storeType: StoreKey): Promise<Result<Dataset>> {
-  if (FORCE_DEMO || !supabase) return { data: await loadDemo(storeType), source: 'demo' };
+// One data entry point. Reads Supabase only. With no rows, data is null and
+// every screen shows its empty state. There is no demo fallback.
+export async function getDataset(storeType: StoreKey, businessName: string): Promise<Result<Dataset | null>> {
+  if (!supabase) return { data: null, source: 'empty' };
   try {
-    const data = await liveDataset(storeType);
-    return { data, source: 'live' };
+    const data = await liveDataset(storeType, businessName);
+    return { data, source: data ? 'live' : 'empty' };
   } catch (err) {
-    console.warn('[api] live data failed, using demo data:', err instanceof Error ? err.message : err);
-    return { data: await loadDemo(storeType), source: 'demo' };
+    throw err instanceof Error ? err : new Error('Could not load data.');
   }
 }

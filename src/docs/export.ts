@@ -42,7 +42,7 @@ export function buildMarkdown(content: DocsContent, live: LiveSnapshot | null): 
   if (live) {
     lines.push('## Live system snapshot');
     lines.push('');
-    lines.push(`Data source: **${live.source === 'live' ? 'Live Supabase' : 'Demo dataset (fallback)'}** · Docs store: **${live.docsBackend === 'cloud' ? 'Supabase cloud' : 'Browser-local preview'}** · Data as of ${live.dataAsOf}`);
+    lines.push(`Data source: **${live.source === 'live' ? 'Live Supabase' : 'No data yet'}** · Docs store: **${live.docsBackend === 'cloud' ? 'Supabase cloud' : 'Browser-local preview'}** · Data as of ${live.dataAsOf}`);
     lines.push('');
     lines.push('| Metric | Value |');
     lines.push('| --- | --- |');

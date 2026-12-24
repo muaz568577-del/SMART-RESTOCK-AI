@@ -5,8 +5,6 @@ type Entry = { bn: string; en: string };
 export const TEXT = {
   'app.name': { bn: 'Smart Restock AI', en: 'Smart Restock AI' },
   'app.tagline': { bn: 'চাহিদার পূর্বাভাস', en: 'Demand forecast' },
-  'app.synthetic': { bn: 'সিন্থেটিক ডেমো ডেটা', en: 'Synthetic demo data' },
-  'app.demoBadge': { bn: 'ডেমো', en: 'Demo' },
   'app.liveBadge': { bn: 'লাইভ', en: 'Live' },
 
   'nav.dashboard': { bn: 'ড্যাশবোর্ড', en: 'Dashboard' },
@@ -121,8 +119,8 @@ export const TEXT = {
   'upload.subtitle': { bn: 'সাতটি কলামই লাগবে। প্রতিদিন প্রতিটি পণ্যের একটি সারি দিন।', en: 'All seven columns are needed. One row per product per day.' },
   'upload.sampleNamed': { bn: '{type} স্যাম্পল নামান', en: 'Download {type} sample' },
   'upload.samplePreview': { bn: 'স্যাম্পল টেমপ্লেট', en: 'Template preview' },
-  'upload.samplePreviewHint': { bn: '{type} ফাইলের প্রথম ৫ সারি।', en: 'First 5 rows of the {type} file.' },
-  'upload.sampleFailed': { bn: 'স্যাম্পল ফাইল পাওয়া যায়নি।', en: 'Could not load the sample file.' },
+  'upload.samplePreviewHint': { bn: '{type} ফাইলের নমুনা।', en: 'Template for the {type} file.' },
+  'upload.sampleEmpty': { bn: 'স্যাম্পল ফাইল স্বয়ংক্রিয়ভাবে লোড হয় না। উপরের বাটন দিয়ে টেমপ্লেট নামান।', en: 'The sample file is not loaded automatically. Use the button above to download the template.' },
   'upload.drop': { bn: 'CSV ফাইল এখানে ছেড়ে দিন', en: 'Drop your CSV here' },
   'upload.dropHint': { bn: 'বা ক্লিক করে ফাইল বাছুন · সর্বোচ্চ ৫ MB', en: 'or click to choose · max 5 MB' },
   'upload.analyze': { bn: 'বিশ্লেষণ চালান', en: 'Run analysis' },
@@ -155,7 +153,7 @@ export const TEXT = {
   'upload.badFile': { bn: 'ফাইলটি পড়া যায়নি।', en: 'Could not read the file.' },
   'upload.rowError': { bn: 'সারি', en: 'Row' },
   'upload.wrongField': { bn: 'ভুল আছে', en: 'has a wrong' },
-  'upload.allBad': { bn: 'একটি সারিও ঠিক নেই। ডেমো স্যাম্পল দেখুন।', en: 'No valid row. See the sample file.' },
+  'upload.allBad': { bn: 'একটি সারিও ঠিক নেই। স্যাম্পল ফাইল দেখুন।', en: 'No valid row. See the sample file.' },
 
   'store.demoBanner': { bn: 'এটি একটি ডেমো স্টোর। আসল কেনাকাটা নয়।', en: 'This is a demo store. Not real shopping.' },
   'store.search': { bn: 'খুঁজুন…', en: 'Search…' },
@@ -166,7 +164,7 @@ export const TEXT = {
   'store.checkout': { bn: 'অর্ডার করুন', en: 'Place order' },
   'store.empty': { bn: 'কার্ট খালি।', en: 'Your cart is empty.' },
   'store.total': { bn: 'মোট', en: 'Total' },
-  'store.orderDone': { bn: 'অর্ডার হয়েছে। ড্যাশবোর্ডে স্টক কমেছে।', en: 'Order placed. Stock is lower on the dashboard.' },
+  'store.orderDone': { bn: 'অর্ডার হয়েছে।', en: 'Order placed.' },
   'store.seeDashboard': { bn: 'ড্যাশবোর্ডে দেখুন', en: 'See on Dashboard' },
   'store.name': { bn: 'নাম', en: 'Name' },
   'store.phone': { bn: 'ফোন', en: 'Phone' },
@@ -177,7 +175,7 @@ export const TEXT = {
   'store.all': { bn: 'সব', en: 'All' },
 
   'common.loading': { bn: 'লোড হচ্ছে…', en: 'Loading…' },
-  'common.empty.noData': { bn: 'এখনো ডেটা নেই। CSV আপলোড করুন বা ডেমো ডেটা দেখুন।', en: 'No data yet. Upload a CSV or see the demo data.' },
+  'common.empty.noData': { bn: 'এখনো ডেটা নেই। শুরু করতে একটি CSV আপলোড করুন।', en: 'No data yet. Upload a CSV to start.' },
   'common.notEnough': { bn: 'যথেষ্ট ডেটা নেই', en: 'Not enough data' },
   'common.empty.category': { bn: 'এই ক্যাটাগরির জন্য এখনো কোনো ডেটা নেই।', en: 'No data for this category yet' },
   'common.sectionError': { bn: 'এই অংশটি দেখানো যায়নি।', en: 'This section could not load.' },

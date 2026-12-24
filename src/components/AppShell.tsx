@@ -24,7 +24,7 @@ import { useStoreData } from '../lib/hooks';
 import { STORE_META } from '../lib/derive';
 import { SHOP_TYPE_KEYS, shopLabel } from '../lib/shopTypes';
 import type { StoreKey } from '../types';
-import { DemoBadge } from './ui';
+import { SourceBadge } from './ui';
 import { BrandLockup } from './Brand';
 import { formatDate } from '../lib/format';
 
@@ -166,7 +166,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               <span className="tag tag-neutral">
                 {t('settings.categoryCount', { n: shop.categories.length })}
               </span>
-              {uploaded ? <span className="tag tag-ok">{t('app.yourUpload')}</span> : <DemoBadge source={source} />}
+              {uploaded ? <span className="tag tag-ok">{t('app.yourUpload')}</span> : <SourceBadge source={source} />}
             </div>
             {dataset ? (
               <p className="text-[11px] text-[var(--muted)]">

@@ -170,7 +170,7 @@ function AnalyticsPanel({ live }: { live: LiveSnapshot | null }) {
         { label: 'Docs sessions', value: formatInt(live.docsSessions) },
         { label: 'Exports (MD + PDF)', value: formatInt(live.docsExports) },
         { label: 'Docs store', value: live.docsBackend === 'cloud' ? 'Supabase cloud' : 'Browser-local' },
-        { label: 'Product data source', value: live.source === 'live' ? 'Live Supabase' : 'Demo fallback' },
+        { label: 'Product data source', value: live.source === 'live' ? 'Live Supabase' : 'No data yet' },
         { label: 'Data as of', value: live.dataAsOf || '—' },
       ]
     : [];

@@ -1,9 +1,9 @@
 import { useQuery } from '@tanstack/react-query';
 import { useMemo } from 'react';
 import { useApp } from '../context/AppContext';
+import { useAuth } from '../context/AuthContext';
 import type { Dataset } from '../types';
 import { getDataset, type Source } from './api';
-import { applyOrders } from './derive';
 import { normalizeDataset } from './normalizeDataset';
 import {
   fetchAllProducts,
@@ -22,24 +22,22 @@ export interface StoreData {
 }
 
 export function useStoreData(): StoreData {
-  const { storeType, uploaded, orders } = useApp();
+  const { storeType, uploaded, shop } = useApp();
+  const { user } = useAuth();
   const query = useQuery({
-    queryKey: ['dataset', storeType],
-    queryFn: () => getDataset(storeType),
+    queryKey: ['dataset', storeType, user?.id ?? null, shop.name],
+    queryFn: () => getDataset(storeType, shop.name),
     staleTime: 60_000,
     retry: 1,
-    enabled: uploaded === null,
+    enabled: uploaded === null && Boolean(user),
   });
 
-  const dataset = useMemo(() => {
-    const base = normalizeDataset(uploaded ?? query.data?.data);
-    return base ? applyOrders(base, orders ?? {}) : null;
-  }, [uploaded, query.data, orders]);
+  const dataset = useMemo(() => normalizeDataset(uploaded ?? query.data?.data), [uploaded, query.data]);
 
   return {
     dataset,
-    source: uploaded ? 'demo' : (query.data?.source ?? 'demo'),
-    isLoading: uploaded ? false : query.isLoading,
+    source: uploaded ? 'live' : (query.data?.source ?? 'empty'),
+    isLoading: uploaded ? false : Boolean(user) && query.isLoading,
     error: uploaded ? null : (query.error as Error | null),
     refetch: () => void query.refetch(),
   };

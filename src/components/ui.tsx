@@ -220,12 +220,13 @@ export function InfoDot({ text, label }: { text: string; label?: string }) {
   );
 }
 
-export function DemoBadge({ source }: { source: 'live' | 'demo' }) {
+export function SourceBadge({ source }: { source: 'live' | 'empty' }) {
   const { t } = useApp();
+  if (source !== 'live') return null;
   return (
-    <span className={`tag ${source === 'demo' ? 'tag-accent' : 'tag-ok'}`}>
+    <span className="tag tag-ok">
       <span className="inline-block h-1.5 w-1.5 rounded-full bg-current" aria-hidden="true" />
-      {source === 'demo' ? t('app.synthetic') : t('app.liveBadge')}
+      {t('app.liveBadge')}
     </span>
   );
 }

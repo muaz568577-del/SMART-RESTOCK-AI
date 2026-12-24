@@ -11,8 +11,6 @@ import {
   type ShopSettings,
 } from '../lib/shopTypes';
 
-const SHOP_KEY = 'demandiq.shop.v1';
-
 export interface ShopState {
   name: string;
   shop_type: StoreKey;
@@ -43,9 +41,7 @@ type ShopRow = {
 
 function readStoreType(): StoreKey {
   const fromUrl = new URLSearchParams(window.location.search).get('type');
-  const urlType = normalizeStoreKey(fromUrl);
-  if (urlType) return urlType;
-  return normalizeStoreKey(localStorage.getItem('demandiq.storeType')) ?? 'supershop';
+  return normalizeStoreKey(fromUrl) ?? 'supershop';
 }
 
 function defaultShop(type: StoreKey): ShopState {
@@ -55,27 +51,6 @@ function defaultShop(type: StoreKey): ShopState {
     settings: { ...SHOP_TYPES[type].settings },
     categories: [...SHOP_TYPES[type].categories],
   };
-}
-
-function readShop(type: StoreKey): ShopState {
-  try {
-    const raw = JSON.parse(localStorage.getItem(SHOP_KEY) ?? 'null') as Partial<ShopState> | null;
-    if (raw && typeof raw === 'object') {
-      const savedType = normalizeStoreKey(raw.shop_type) ?? type;
-      const cats = Array.isArray(raw.categories)
-        ? raw.categories.filter((c): c is string => typeof c === 'string' && c.trim().length > 0).map((c) => c.trim())
-        : [];
-      return {
-        name: typeof raw.name === 'string' && raw.name.trim() ? raw.name.trim().slice(0, 120) : 'Your shop',
-        shop_type: savedType,
-        settings: sanitizeSettings(raw.settings, SHOP_TYPES[savedType].settings),
-        categories: cats.length ? Array.from(new Set(cats)).slice(0, 40) : [...SHOP_TYPES[savedType].categories],
-      };
-    }
-  } catch {
-    /* ignore corrupt local data */
-  }
-  return defaultShop(type);
 }
 
 function readLang(): Lang {
@@ -89,19 +64,6 @@ function readCart(): CartLine[] {
     return Array.isArray(raw) ? raw.filter((l) => typeof l?.productId === 'string' && Number.isFinite(l?.qty)) : [];
   } catch {
     return [];
-  }
-}
-
-function readOrders(): Record<string, number> {
-  try {
-    const raw = JSON.parse(localStorage.getItem('demandiq.orders') ?? '{}') as Record<string, unknown>;
-    const out: Record<string, number> = {};
-    for (const [key, value] of Object.entries(raw)) {
-      if (typeof value === 'number' && value > 0) out[key] = value;
-    }
-    return out;
-  } catch {
-    return {};
   }
 }
 
@@ -152,9 +114,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const { user, loading: authLoading } = useAuth();
   const [lang, setLangState] = useState<Lang>(readLang);
   const [initialType] = useState<StoreKey>(readStoreType);
-  const [shop, setShop] = useState<ShopState>(() => readShop(initialType));
+  const [shop, setShop] = useState<ShopState>(() => defaultShop(initialType));
   const [uploaded, setUploaded] = useState<Dataset | null>(null);
-  const [orders, setOrders] = useState<Record<string, number>>(readOrders);
+  const [orders, setOrders] = useState<Record<string, number>>({});
   const [cart, setCart] = useState<CartLine[]>(readCart);
 
   // Signed-in shop state: loaded from Supabase, one row per auth user.
@@ -175,14 +137,16 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   const toggleLang = useCallback(() => setLang(lang === 'bn' ? 'en' : 'bn'), [lang, setLang]);
 
+  // Remove old local shop/order caches from earlier demo versions.
   useEffect(() => {
     try {
-      localStorage.setItem(SHOP_KEY, JSON.stringify(shop));
-      localStorage.setItem('demandiq.storeType', shop.shop_type);
+      localStorage.removeItem('demandiq.shop.v1');
+      localStorage.removeItem('demandiq.storeType');
+      localStorage.removeItem('demandiq.orders');
     } catch {
-      /* storage full or blocked: the app still works in memory */
+      /* storage blocked: nothing to clear */
     }
-  }, [shop]);
+  }, []);
 
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -191,10 +155,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     localStorage.setItem('demandiq.cart', JSON.stringify(cart));
   }, [cart]);
-
-  useEffect(() => {
-    localStorage.setItem('demandiq.orders', JSON.stringify(orders));
-  }, [orders]);
 
   // Load (or create once) the shop for the signed-in user.
   useEffect(() => {
@@ -205,7 +165,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       setRemoteShopId(null);
       setSetupDone(true);
       setShopError(null);
-      setShop(readShop(readStoreType()));
+      setShop(defaultShop(readStoreType()));
       return undefined;
     }
 

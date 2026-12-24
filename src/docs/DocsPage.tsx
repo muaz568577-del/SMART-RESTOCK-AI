@@ -397,8 +397,8 @@ export default function DocsPage() {
             <div className="dx-live-card">
               <span className="dx-live-label">
                 Live system snapshot
-                <span className={`dx-source ${snapshot?.source === 'live' ? 'is-live' : 'is-demo'}`}>
-                  {liveLoading || !snapshot ? 'Loading…' : snapshot.source === 'live' ? 'Live Supabase' : 'Demo dataset (labelled fallback)'}
+                <span className={`dx-source ${snapshot?.source === 'live' ? 'is-live' : 'is-empty'}`}>
+                  {liveLoading || !snapshot ? 'Loading…' : snapshot.source === 'live' ? 'Live Supabase' : 'No data yet'}
                 </span>
               </span>
               <div className="dx-live-grid">

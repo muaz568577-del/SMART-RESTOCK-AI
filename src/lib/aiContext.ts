@@ -116,7 +116,7 @@ export function suggestedQuestions(ctx: AiContext, lang: Lang): string[] {
   ];
 }
 
-// Numbers-only answers for the demo path: used when the edge function or the
+// Numbers-only answers for the offline path: used when the edge function or the
 // model is not available. All values come from the computed context.
 export function localAnswer(question: string, ctx: AiContext, lang: Lang): AiReply {
   const q = question.toLowerCase();

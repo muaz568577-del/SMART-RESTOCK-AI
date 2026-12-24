@@ -3,7 +3,6 @@ import { SmoothScrollProvider } from '../landing/context/SmoothScrollProvider';
 import ScrollVideo from '../landing/components/ScrollVideo';
 import { NavBar } from '../landing/components/NavBar';
 import { MenuOverlay } from '../landing/components/MenuOverlay';
-import { LoadingIntro } from '../landing/components/LoadingIntro';
 import {
   HeroSection,
   ManifestoSection,
@@ -19,7 +18,6 @@ import { BusinessModelSection } from '../landing/components/BusinessModelSection
 /** Marketing landing page (from the demandiq-website repo). */
 export default function Landing() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [canvasReady, setCanvasReady] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
@@ -30,10 +28,8 @@ export default function Landing() {
   return (
     <SmoothScrollProvider>
       <div className="lnd relative min-h-screen bg-[#06070c] text-[#f5f6fa]">
-        <LoadingIntro ready={canvasReady} />
-
         {/* Fixed frame animation driven by the whole page scroll */}
-        <ScrollVideo onReady={() => setCanvasReady(true)} />
+        <ScrollVideo onReady={() => {}} />
 
         {/* Fixed minimal navigation and accessible overlay */}
         <NavBar

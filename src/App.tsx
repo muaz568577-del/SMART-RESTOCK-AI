@@ -50,14 +50,14 @@ function PageFallback() {
 export function App() {
   return (
     <Suspense fallback={<div className="p-6"><PageFallback /></div>}>
-      <Routes>
-        <Route path="/" element={<Landing />} />
-        <Route path="/supershop" element={<Landing />} />
-        <Route path="/online-seller" element={<Landing />} />
-        <Route path="/small-store" element={<Landing />} />
-        <Route path="/clothing" element={<Landing />} />
-        {/* Old landing URL stays valid. */}
-        <Route path="/small-business" element={<Landing />} />
+        <Routes>
+          <Route path="/" element={<Landing />} />
+          <Route path="/supershop" element={<Landing />} />
+          <Route path="/online-seller" element={<Landing />} />
+          <Route path="/small-store" element={<Landing />} />
+          <Route path="/clothing" element={<Landing />} />
+          {/* Old landing URL stays valid. */}
+          <Route path="/small-business" element={<Landing />} />
 
         {/* Email + Google sign-in */}
         <Route path="/login" element={<AuthPage mode="signin" />} />
@@ -105,8 +105,8 @@ export function App() {
 
         <Route path="/docs" element={<DocsPage />} />
         <Route path="/docs/admin" element={<DocsAdminPage />} />
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
     </Suspense>
   );
 }

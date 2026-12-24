@@ -168,44 +168,6 @@ export function orderListText(dataset: Dataset, lang: 'bn' | 'en'): string {
   return [head, ...lines].join('\n');
 }
 
-// Apply demo-store orders: stock down, today's sales up, status and cover recalculated.
-export function applyOrders(dataset: Dataset, orders: Record<string, number>): Dataset {
-  if (!orders || !Object.keys(orders).length) return dataset;
-  const dates = historyDates(dataset);
-  const todayIdx = dates.length - 1;
-  const series = { ...(dataset.history?.series ?? {}) };
-  const products = (dataset.products ?? []).map((p) => ({ ...p }));
-  const recommendations = (dataset.recommendations ?? []).map((r) => ({ ...r }));
-
-  for (const [productId, qty] of Object.entries(orders)) {
-    if (!qty) continue;
-    const product = products.find((p) => p.id === productId);
-    if (!product) continue;
-    product.stock = Math.max(0, product.stock - qty);
-    const s = [...(series[productId] ?? [])];
-    if (s.length) s[todayIdx] = (s[todayIdx] ?? 0) + qty;
-    series[productId] = s;
-
-    const rec = recommendations.find((r) => r.product_id === productId);
-    if (rec) {
-      const avg = (rec.inputs_json?.daily_forecast_avg ?? 0) > 0 ? rec.inputs_json.daily_forecast_avg : 1;
-      rec.days_of_cover = round(product.stock / avg);
-      const lt = product.lead_time_days ?? 0;
-      const review = rec.inputs_json?.reviewDays ?? 7;
-      rec.status = rec.days_of_cover <= lt ? 'urgent' : rec.days_of_cover <= lt + review ? 'warn' : 'ok';
-      rec.lost_sales_exposure = round(Math.max(0, (rec.inputs_json?.daily_forecast_avg ?? 0) * 14 - product.stock) * product.price);
-      rec.inputs_json = { ...(rec.inputs_json ?? {}), onHand: product.stock };
-    }
-  }
-
-  return {
-    ...dataset,
-    products,
-    recommendations,
-    history: { ...dataset.history, series },
-  };
-}
-
 export function filterRows(rows: JoinedRow[], status: RiskStatus | 'all'): JoinedRow[] {
   return status === 'all' ? rows : rows.filter((r) => r.rec.status === status);
 }

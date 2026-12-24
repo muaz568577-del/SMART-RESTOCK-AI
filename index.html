@@ -11,9 +11,214 @@
     <link rel="icon" type="image/png" href="/logo.png" />
     <link rel="apple-touch-icon" href="/logo.png" />
     <title>Smart Restock AI — Demand forecast</title>
+    <style>
+      /* Intro splash shown before the landing page. */
+      #sri {
+        position: fixed;
+        inset: 0;
+        z-index: 99999;
+        background: radial-gradient(circle at 50% 45%, #0b1f5c 0, #050a1f 45%, #000 80%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 28px;
+        overflow: hidden;
+        transition: opacity 0.5s;
+        cursor: pointer;
+      }
+      #sri.out {
+        opacity: 0;
+        pointer-events: none;
+      }
+      #sri .m {
+        position: relative;
+        width: min(52vw, 280px);
+        animation: sri-zoom 0.9s 3.2s cubic-bezier(0.7, 0, 0.9, 0.4) forwards;
+      }
+      #sri img.i {
+        width: 100%;
+        display: block;
+        opacity: 0;
+        animation: sri-show 0.6s 2s forwards;
+      }
+      #sri svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+        fill: none;
+        stroke-width: 6;
+        stroke-linejoin: round;
+        animation: sri-fade 0.5s 2.3s forwards;
+      }
+      #sri polyline {
+        stroke-dasharray: 1 1;
+        stroke-dashoffset: 1;
+        filter: drop-shadow(0 0 5px #00cfff);
+        animation: sri-draw 1.2s ease-in-out forwards;
+      }
+      #sri u {
+        position: absolute;
+        top: -5%;
+        height: 110%;
+        opacity: 0;
+        animation: sri-fly 0.8s 3.4s ease-in forwards;
+      }
+      #sri .t {
+        width: 100%;
+        clip-path: inset(0 100% 0 0);
+        animation: sri-wipe 0.7s 2.3s ease-out forwards, sri-fade 0.3s 3.2s forwards;
+      }
+      #sri::before,
+      #sri::after {
+        content: '';
+        position: absolute;
+        width: 45vmin;
+        height: 45vmin;
+        border-radius: 50%;
+        filter: blur(50px);
+        opacity: 0.55;
+        background: #1b3fd0;
+        left: 8%;
+        top: 10%;
+        animation: sri-drift 6s ease-in-out infinite alternate;
+      }
+      #sri::after {
+        background: #0077b6;
+        left: auto;
+        top: auto;
+        right: 8%;
+        bottom: 10%;
+        animation-direction: alternate-reverse;
+      }
+      #sri .g {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 28px;
+        padding: 48px 24px 32px;
+        width: min(90vw, 620px);
+        box-sizing: border-box;
+      }
+      #sri .g::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        border-radius: 32px;
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.03));
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        box-shadow: 0 24px 70px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+        -webkit-backdrop-filter: blur(18px);
+        backdrop-filter: blur(18px);
+        animation: sri-fade 0.4s 3.2s forwards;
+      }
+      #sri .m::before {
+        content: '';
+        position: absolute;
+        inset: 8%;
+        border-radius: 50%;
+        background: #4f8dff;
+        filter: blur(45px);
+        opacity: 0.35;
+        animation: sri-fade 0.4s 3.2s forwards;
+      }
+      @keyframes sri-drift {
+        to {
+          transform: translate(8vmin, 6vmin);
+        }
+      }
+      @keyframes sri-draw {
+        to {
+          stroke-dashoffset: 0;
+        }
+      }
+      @keyframes sri-show {
+        to {
+          opacity: 1;
+        }
+      }
+      @keyframes sri-fly {
+        0% {
+          opacity: 0;
+          transform: none;
+        }
+        25% {
+          opacity: 0.9;
+        }
+        100% {
+          opacity: 0;
+          transform: translateX(var(--x)) scaleX(5);
+        }
+      }
+      @keyframes sri-wipe {
+        to {
+          clip-path: inset(0 0 0 0);
+        }
+      }
+      @keyframes sri-fade {
+        to {
+          opacity: 0;
+        }
+      }
+      @keyframes sri-zoom {
+        to {
+          transform: scale(14);
+          opacity: 0;
+        }
+      }
+    </style>
   </head>
   <body>
     <div id="root"></div>
+    <script>
+      (function () {
+        var path = window.location.pathname.replace(/\/+$/, '') || '/';
+        var landing = ['/', '/supershop', '/online-seller', '/small-store', '/clothing', '/small-business'];
+        if (landing.indexOf(path) === -1) return;
+
+        var el = document.createElement('div');
+        el.id = 'sri';
+        el.title = 'Click to skip';
+        el.innerHTML =
+          '<div class="g"><div class="m"><img class="i" src="/intro-mark.webp" alt=""><svg viewBox="684 483 643 683">' +
+          '<polyline pathLength="1" points="684,645 965,483 1096,557 986,621 965,610 788,712 1002,835 948,867 684,715 684,645" stroke="#2250d0" style="animation-delay:0.00s"/>' +
+          '<polyline pathLength="1" points="965,547 733,680 788,712" stroke="#00cfff" style="animation-delay:0.12s"/>' +
+          '<polyline pathLength="1" points="1040,589 965,547" stroke="#0bf5cc" style="animation-delay:0.24s"/>' +
+          '<polyline pathLength="1" points="856,723 1154,551 1109,506 1327,506 1223,696 1201,635 952,778 856,723" stroke="#1a86dd" style="animation-delay:0.36s"/>' +
+          '<polyline pathLength="1" points="952,778 1000,778 1042,815 1038,845 1010,868 1064,901 1098,850 1098,795 1066,744 1038,729" stroke="#2250d0" style="animation-delay:0.48s"/>' +
+          '<polyline pathLength="1" points="1066,744 1247,848 1247,1004 965,1166 684,1005 684,881 750,843 861,907 798,943 966,1039 1161,928 1083,882" stroke="#00cfff" style="animation-delay:0.60s"/>' +
+          '<polyline pathLength="1" points="684,715 684,779 1026,975 1082,944 948,867" stroke="#0bf5cc" style="animation-delay:0.72s"/>' +
+          '<polyline pathLength="1" points="965,1039 965,1166 1247,878" stroke="#1a86dd" style="animation-delay:0.84s"/>' +
+          '<polyline pathLength="1" points="684,881 740,912 805,875" stroke="#2250d0" style="animation-delay:0.96s"/>' +
+          '</svg></div><img class="t" src="/intro-wordmark.webp" alt="Smart Restock AI by Demand IQ"></div>';
+        var colors = ['#2250d0', '#00cfff', '#0bf5cc', '#0d1b30'];
+        for (var k = 0; k < 40; k++) {
+          var u = document.createElement('u');
+          var x = k * 2.5;
+          u.style.cssText =
+            'left:' + x + '%;width:' + (3 + ((k * 7) % 9)) + 'px;background:' + colors[k % 4] + ';--x:' + (x - 50) + 'vw';
+          el.appendChild(u);
+        }
+        document.body.appendChild(el);
+
+        var ended = false;
+        function end() {
+          if (ended) return;
+          ended = true;
+          el.classList.add('out');
+          setTimeout(function () {
+            el.remove();
+          }, 500);
+        }
+        el.onclick = end;
+        setTimeout(end, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 300 : 4300);
+      })();
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

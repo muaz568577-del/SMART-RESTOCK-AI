@@ -8,9 +8,7 @@ import {
   WARN_HISTORY_DAYS,
   downloadSampleCsv,
   parseCsv,
-  sampleUrl,
   type ParseResult,
-  type UploadRow,
 } from '../lib/csv';
 import { buildDatasetFromRows } from '../lib/engine';
 import { STORE_META } from '../lib/derive';
@@ -32,31 +30,14 @@ export default function Upload() {
   const [result, setResult] = useState<ParseResult | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  const [sample, setSample] = useState<UploadRow[] | null>(null);
-  const [sampleError, setSampleError] = useState(false);
 
   const typeLabel = LABEL[lang](storeType);
 
-  // A new category means a new template and a new file. Drop the old analysis
-  // and show the first rows of the template that matches the category.
+  // A new shop type uses a new template. Drop the old file analysis.
   useEffect(() => {
-    let alive = true;
     setResult(null);
     setFilename(null);
     setError(null);
-    setSample(null);
-    setSampleError(false);
-    fetch(sampleUrl(storeType))
-      .then((res) => (res.ok ? res.text() : Promise.reject(new Error('sample'))))
-      .then((text) => {
-        if (alive) setSample(parseCsv(text, storeType).rows.slice(0, 5));
-      })
-      .catch(() => {
-        if (alive) setSampleError(true);
-      });
-    return () => {
-      alive = false;
-    };
   }, [storeType]);
 
   const handleFile = async (file: File) => {
@@ -243,34 +224,9 @@ export default function Upload() {
           <GlassCard className="p-4 sm:p-5">
             <h2 className="text-[15px] font-semibold">{t('upload.samplePreview')}</h2>
             <p className="mt-1 text-[12px] text-[var(--muted)]">{t('upload.samplePreviewHint', { type: typeLabel })}</p>
-            {sampleError ? (
-              <p className="mt-2 text-[11.5px] text-[var(--muted)]">{t('upload.sampleFailed')}</p>
-            ) : sample === null ? (
-              <p className="mt-2 text-[11.5px] text-[var(--muted)]">{t('common.loading')}</p>
-            ) : (
-              <div className="scroll-x mt-2 rounded-xl border border-white/[0.07]">
-                <table className="data-table">
-                  <thead>
-                    <tr>
-                      <th>{t('common.date')}</th>
-                      <th>{t('common.product')}</th>
-                      <th className="text-right">{t('common.qty')}</th>
-                      <th className="text-right">{t('common.stock')}</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {sample.map((r) => (
-                      <tr key={`${r.row}-${r.product}`}>
-                        <td className="whitespace-nowrap">{r.date}</td>
-                        <td className="max-w-[160px] truncate">{r.product}</td>
-                        <td className="num text-right">{number(r.qty, lang)}</td>
-                        <td className="num text-right">{number(r.stock, lang)}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            )}
+            <p className="mt-3 rounded-xl border border-white/[0.07] bg-white/[0.02] p-3 text-[11.5px] leading-relaxed text-[var(--muted)]">
+              {t('upload.sampleEmpty')}
+            </p>
           </GlassCard>
 
           <GlassCard className="p-4 sm:p-5">

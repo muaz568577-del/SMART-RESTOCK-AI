@@ -172,7 +172,7 @@ export interface AdminSnapshot {
 
 export interface LiveSnapshot {
   generatedAt: string;
-  source: 'live' | 'demo';
+  source: 'live' | 'empty';
   dataAsOf: string;
   storeType: string;
   businessName: string;

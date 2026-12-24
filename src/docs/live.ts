@@ -82,7 +82,7 @@ export function useLiveSnapshot(content: DocsContent): { snapshot: LiveSnapshot 
 
     return {
       generatedAt: new Date().toISOString(),
-      source: source === 'live' ? 'live' : 'demo',
+      source: source === 'live' ? 'live' : 'empty',
       dataAsOf,
       storeType: dataset.business.type,
       businessName: dataset.business.name,
